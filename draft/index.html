@@ -644,6 +644,26 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 #hint button{display:inline-flex;align-items:center;line-height:1;padding:4px 4px 6px}
 #hint kbd{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:30px;line-height:1;padding:0 9px 2px}
 
+
+/* ---------- 內頁背景比較（草稿用）：data-bg = a 卡片加實／b 深色遮罩／c 內頁專用背景 ---------- */
+#inner{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1s ease;
+  background:linear-gradient(180deg,#120E1C 0%,#16173A 45%,#1B2862 82%,#22357A 100%)}
+#inner svg{position:absolute;inset:0;width:1920px;height:1080px}
+#stage[data-bg="c"]:not([data-view="title"]) #inner{opacity:1}
+#stage[data-bg="c"]:not([data-view="title"]) #cover svg,#stage[data-bg="c"]:not([data-view="title"]) #cover::after{opacity:0}
+#stage[data-bg="c"] #cover{background:transparent;transition:background 1s}
+#stage[data-bg="c"][data-view="title"] #cover{background:linear-gradient(180deg,#141019 0%,#18204E 36.5%,#2563C4 66.5%,#7DBBEE 80.56%,#4A8FDC 80.57%,#1E4FA8 90.5%,#0E2560 100%)}
+#stage[data-bg="b"]:not([data-view="title"]) #cover::after{background:rgba(14,12,32,.62)}
+#stage[data-bg="a"] .rule,#stage[data-bg="a"] .cell,#stage[data-bg="a"] .opt,#stage[data-bg="a"] .aud,#stage[data-bg="a"] .photo,#stage[data-bg="a"] #q-vid,
+#stage[data-bg="a"] .shout .stp,#stage[data-bg="a"] .bonus .card,#stage[data-bg="a"] .cnt .pt{background-color:rgba(22,20,52,.8)}
+
+/* ---------- 介面深粉比較（草稿用）：data-ui="deep" → 壓白字的亮格、正解、按鈕改深粉 #C93A78 ---------- */
+#stage[data-ui="deep"] .cell.lit,#stage[data-ui="deep"] #s-q.reveal .opt.ok,#stage[data-ui="deep"] .icon.flip,#stage[data-ui="deep"] .res,#stage[data-ui="deep"] .order .no,#stage[data-ui="deep"] .vid .react .tag,#stage[data-ui="deep"] #louder.pass .stamp,#stage[data-ui="deep"] .bonus .tm,#stage[data-ui="deep"] #setp button.pri{--ink:#FFFFFF;--gold:#C93A78;background:radial-gradient(120% 140% at 30% 0%,#E2559A 0%,#C93A78 55%,#A82C63 100%);color:#FFFFFF;border-color:#C93A78}
+#stage[data-ui="deep"] .cell.lit{box-shadow:0 0 44px rgba(201,58,120,.7),0 0 150px rgba(201,58,120,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+#stage[data-ui="deep"] .cell.lit .n{box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.7)}
+#stage[data-ui="deep"] .cell.lit .p,#stage[data-ui="deep"] .cell.lit .p .st{color:rgba(255,255,255,.85)}
+#stage[data-ui="deep"] #mode[aria-checked="true"] .sw{background:#C93A78}
+#stage[data-ui="deep"] #setp input[type=checkbox]{accent-color:#C93A78}
 /* ---------- 封面（12/9 暫行版：新配色＋下移＋桃花枝） ---------- */
 #cover{position:absolute;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(180deg,#141019 0%,#18204E 36.5%,#2563C4 66.5%,#7DBBEE 80.56%,#4A8FDC 80.57%,#1E4FA8 90.5%,#0E2560 100%)}
@@ -666,7 +686,18 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @media (prefers-reduced-motion:reduce){#cover canvas{display:none}}
 </style>
 
-<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/09 01:14</div>
+<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/09 01:38</div>
+<div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;gap:4px;align-items:center;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)">內頁背景
+<button data-bg="">原本</button><button data-bg="a">A 卡片加實</button><button data-bg="b">B 深色遮罩</button><button data-bg="c">C 內頁專用</button><span style="margin-left:10px">介面粉</span><button data-ui="">淺粉</button><button data-ui="deep">深粉 #C93A78</button></div>
+<style>#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
+<script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage');
+function set(v){ if(v) st().dataset.bg=v; else delete st().dataset.bg; try{localStorage.setItem('ng-draft-bg',v)}catch(e){}
+ bar.querySelectorAll('button[data-bg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===v)); }
+['click','mousedown','pointerdown','keydown'].forEach(t=>bar.addEventListener(t,e=>e.stopPropagation()));
+function setUI(v){ if(v) st().dataset.ui=v; else delete st().dataset.ui; try{localStorage.setItem('ng-draft-ui',v)}catch(e){}
+ bar.querySelectorAll('button[data-ui]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===v)); }
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; if('ui' in b.dataset) setUI(b.dataset.ui); else set(b.dataset.bg); b.blur();});
+addEventListener('DOMContentLoaded',()=>{let v='';try{v=localStorage.getItem('ng-draft-bg')||''}catch(e){} const q=new URLSearchParams(location.search); set(q.get('bg')??v); let u='';try{u=localStorage.getItem('ng-draft-ui')||''}catch(e){} setUI(q.get('ui')??u);});})();</script>
 <div id="viewport">
 <div id="stage" data-view="title">
   <canvas id="sky" width="1920" height="1080"></canvas>
@@ -712,6 +743,19 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
     </svg>
     <canvas class="pet" width="1920" height="1080"></canvas>
     <div class="grain"></div>
+  </div>
+  <div id="inner" aria-hidden="true">
+    <svg viewBox="0 0 1920 1080">
+      <defs>
+        <radialGradient id="iHalo"><stop offset="0" stop-color="#FF9EC4" stop-opacity=".16"/><stop offset="1" stop-color="#FF9EC4" stop-opacity="0"/></radialGradient>
+        <linearGradient id="iH1" x1="0" y1="470" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22397F" stop-opacity=".7"/><stop offset="1" stop-color="#22397F" stop-opacity="0"/></linearGradient>
+        <linearGradient id="iH2" x1="0" y1="600" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#121838" stop-opacity=".95"/><stop offset="1" stop-color="#1A2A66" stop-opacity=".2"/></linearGradient>
+        <filter id="iBlur"><feGaussianBlur stdDeviation="40"/></filter>
+      </defs>
+      <circle cx="1640" cy="120" r="620" fill="url(#iHalo)"/>
+      <ellipse cx="1460" cy="1010" rx="520" ry="60" fill="#FF9EC4" opacity=".14" filter="url(#iBlur)"/>
+      <g transform="translate(0 250)"><path d="M-20 470.0 L-12 470.1 L-4 470.5 L4 471.1 L12 471.9 L20 473.0 L28 474.2 L36 475.7 L44 477.4 L52 479.3 L60 481.3 L68 483.5 L76 485.8 L84 488.2 L92 490.7 L100 493.3 L108 496.0 L116 498.7 L124 501.3 L132 504.0 L140 506.7 L148 509.3 L156 511.8 L164 514.2 L172 516.5 L180 518.7 L188 520.7 L196 522.6 L204 524.3 L212 525.8 L220 527.0 L228 528.1 L236 528.9 L244 529.5 L252 529.9 L260 530.0 L268 530.2 L276 530.7 L284 531.6 L292 532.8 L300 534.3 L308 536.2 L316 538.4 L324 540.8 L332 543.6 L340 546.5 L348 549.8 L356 553.2 L364 556.8 L372 560.6 L380 564.5 L388 568.6 L396 572.7 L404 576.9 L412 581.0 L420 585.2 L428 589.4 L436 593.4 L444 597.4 L452 601.3 L460 605.0 L468 608.5 L476 611.9 L484 615.0 L492 617.8 L500 620.5 L508 622.8 L516 624.8 L524 626.5 L532 627.9 L540 628.9 L548 629.6 L556 630.0 L564 630.0 L572 630.3 L580 630.7 L588 631.4 L596 632.3 L604 633.4 L612 634.8 L620 636.3 L628 638.1 L636 640.0 L644 642.0 L652 644.3 L660 646.7 L668 649.2 L676 651.8 L684 654.5 L692 657.3 L700 660.2 L708 663.1 L716 666.0 L724 669.0 L732 671.9 L740 674.8 L748 677.7 L756 680.5 L764 683.2 L772 685.8 L780 688.3 L788 690.7 L796 693.0 L804 695.0 L812 696.9 L820 698.7 L828 700.2 L836 701.6 L844 702.7 L852 703.6 L860 704.3 L868 704.7 L876 705.0 L884 705.0 L892 705.2 L900 705.5 L908 705.9 L916 706.5 L924 707.3 L932 708.2 L940 709.2 L948 710.4 L956 711.6 L964 713.0 L972 714.5 L980 716.1 L988 717.8 L996 719.5 L1004 721.3 L1012 723.2 L1020 725.1 L1028 727.1 L1036 729.0 L1044 731.0 L1052 732.9 L1060 734.9 L1068 736.8 L1076 738.7 L1084 740.5 L1092 742.2 L1100 743.9 L1108 745.5 L1116 747.0 L1124 748.4 L1132 749.6 L1140 750.8 L1148 751.8 L1156 752.7 L1164 753.5 L1172 754.1 L1180 754.5 L1188 754.8 L1196 755.0 L1204 755.0 L1212 755.1 L1220 755.2 L1228 755.4 L1236 755.7 L1244 756.0 L1252 756.4 L1260 756.9 L1268 757.4 L1276 757.9 L1284 758.5 L1292 759.2 L1300 759.8 L1308 760.5 L1316 761.2 L1324 762.0 L1332 762.7 L1340 763.4 L1348 764.1 L1356 764.8 L1364 765.5 L1372 766.1 L1380 766.8 L1388 767.3 L1396 767.9 L1404 768.3 L1412 768.8 L1420 769.1 L1428 769.4 L1436 769.7 L1444 769.9 L1452 770.0 L1460 770.0 L1468 769.9 L1476 769.8 L1484 769.5 L1492 769.2 L1500 768.7 L1508 768.1 L1516 767.5 L1524 766.8 L1532 765.9 L1540 765.0 L1548 764.1 L1556 763.0 L1564 761.9 L1572 760.8 L1580 759.6 L1588 758.4 L1596 757.2 L1604 755.9 L1612 754.7 L1620 753.4 L1628 752.2 L1636 751.0 L1644 749.8 L1652 748.6 L1660 747.5 L1668 746.4 L1676 745.4 L1684 744.5 L1692 743.6 L1700 742.9 L1708 742.2 L1716 741.6 L1724 741.1 L1732 740.6 L1740 740.3 L1748 740.1 L1756 740.0 L1764 739.9 L1772 738.8 L1780 736.7 L1788 733.6 L1796 729.5 L1804 724.6 L1812 718.9 L1820 712.5 L1828 705.6 L1836 698.3 L1844 690.7 L1852 683.1 L1860 675.4 L1868 668.0 L1876 660.9 L1884 654.2 L1892 648.2 L1900 642.9 L1908 638.4 L1916 634.8 L1924 632.1 L1932 630.5 L1940 630.0 V802 H-20Z" fill="url(#iH1)"/><path d="M-20 610.0 L-12 610.0 L-4 609.9 L4 609.9 L12 609.8 L20 609.7 L28 609.5 L36 609.3 L44 609.2 L52 608.9 L60 608.7 L68 608.4 L76 608.2 L84 607.9 L92 607.6 L100 607.2 L108 606.9 L116 606.5 L124 606.2 L132 605.8 L140 605.5 L148 605.1 L156 604.7 L164 604.4 L172 604.0 L180 603.6 L188 603.3 L196 602.9 L204 602.6 L212 602.3 L220 602.0 L228 601.7 L236 601.4 L244 601.2 L252 601.0 L260 600.7 L268 600.6 L276 600.4 L284 600.3 L292 600.2 L300 600.1 L308 600.0 L316 600.0 L324 600.0 L332 600.3 L340 600.9 L348 601.7 L356 602.8 L364 604.1 L372 605.7 L380 607.6 L388 609.7 L396 612.0 L404 614.5 L412 617.1 L420 620.0 L428 623.0 L436 626.2 L444 629.4 L452 632.8 L460 636.2 L468 639.7 L476 643.2 L484 646.8 L492 650.3 L500 653.8 L508 657.2 L516 660.6 L524 663.8 L532 667.0 L540 670.0 L548 672.9 L556 675.5 L564 678.0 L572 680.3 L580 682.4 L588 684.3 L596 685.9 L604 687.2 L612 688.3 L620 689.1 L628 689.7 L636 690.0 L644 690.0 L652 690.2 L660 690.5 L668 690.9 L676 691.5 L684 692.2 L692 693.1 L700 694.1 L708 695.3 L716 696.5 L724 697.9 L732 699.4 L740 700.9 L748 702.6 L756 704.3 L764 706.2 L772 708.0 L780 710.0 L788 711.9 L796 714.0 L804 716.0 L812 718.0 L820 720.0 L828 722.1 L836 724.0 L844 726.0 L852 727.9 L860 729.8 L868 731.5 L876 733.3 L884 734.9 L892 736.4 L900 737.8 L908 739.1 L916 740.3 L924 741.4 L932 742.3 L940 743.1 L948 743.8 L956 744.3 L964 744.7 L972 744.9 L980 745.0 L988 745.0 L996 745.2 L1004 745.4 L1012 745.7 L1020 746.1 L1028 746.6 L1036 747.2 L1044 747.9 L1052 748.6 L1060 749.4 L1068 750.3 L1076 751.2 L1084 752.2 L1092 753.2 L1100 754.3 L1108 755.4 L1116 756.5 L1124 757.7 L1132 758.8 L1140 760.0 L1148 761.2 L1156 762.3 L1164 763.5 L1172 764.6 L1180 765.7 L1188 766.8 L1196 767.8 L1204 768.8 L1212 769.7 L1220 770.6 L1228 771.4 L1236 772.1 L1244 772.8 L1252 773.4 L1260 773.9 L1268 774.3 L1276 774.6 L1284 774.8 L1292 775.0 L1300 775.0 L1308 775.0 L1316 775.2 L1324 775.4 L1332 775.7 L1340 776.0 L1348 776.4 L1356 776.9 L1364 777.4 L1372 778.0 L1380 778.5 L1388 779.0 L1396 779.6 L1404 780.1 L1412 780.6 L1420 781.0 L1428 781.3 L1436 781.6 L1444 781.8 L1452 782.0 L1460 782.0 L1468 782.0 L1476 781.9 L1484 781.7 L1492 781.5 L1500 781.3 L1508 780.9 L1516 780.6 L1524 780.2 L1532 779.7 L1540 779.2 L1548 778.6 L1556 778.1 L1564 777.4 L1572 776.8 L1580 776.1 L1588 775.4 L1596 774.7 L1604 774.0 L1612 773.3 L1620 772.6 L1628 771.9 L1636 771.2 L1644 770.5 L1652 769.9 L1660 769.2 L1668 768.6 L1676 768.1 L1684 767.6 L1692 767.1 L1700 766.6 L1708 766.2 L1716 765.9 L1724 765.6 L1732 765.4 L1740 765.2 L1748 765.1 L1756 765.0 L1764 764.9 L1772 764.3 L1780 763.2 L1788 761.5 L1796 759.3 L1804 756.6 L1812 753.5 L1820 750.0 L1828 746.2 L1836 742.3 L1844 738.1 L1852 734.0 L1860 729.8 L1868 725.7 L1876 721.8 L1884 718.2 L1892 714.9 L1900 712.0 L1908 709.6 L1916 707.6 L1924 706.2 L1932 705.3 L1940 705.0 V802 H-20Z" fill="url(#iH2)"/></g>
+    </svg>
   </div>
 
   <!-- 封面 -->

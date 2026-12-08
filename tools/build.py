@@ -20,7 +20,18 @@ def stamp(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(h
 def draft():
     s=src()
     tag=f'<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 {stamp()}</div>'
-    s=s.replace('<div id="viewport">',tag+'\n<div id="viewport">',1)
+    cmp='''<div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;gap:4px;align-items:center;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)">內頁背景
+<button data-bg="">原本</button><button data-bg="a">A 卡片加實</button><button data-bg="b">B 深色遮罩</button><button data-bg="c">C 內頁專用</button><span style="margin-left:10px">介面粉</span><button data-ui="">淺粉</button><button data-ui="deep">深粉 #C93A78</button></div>
+<style>#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
+<script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage');
+function set(v){ if(v) st().dataset.bg=v; else delete st().dataset.bg; try{localStorage.setItem('ng-draft-bg',v)}catch(e){}
+ bar.querySelectorAll('button[data-bg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===v)); }
+['click','mousedown','pointerdown','keydown'].forEach(t=>bar.addEventListener(t,e=>e.stopPropagation()));
+function setUI(v){ if(v) st().dataset.ui=v; else delete st().dataset.ui; try{localStorage.setItem('ng-draft-ui',v)}catch(e){}
+ bar.querySelectorAll('button[data-ui]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===v)); }
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; if('ui' in b.dataset) setUI(b.dataset.ui); else set(b.dataset.bg); b.blur();});
+addEventListener('DOMContentLoaded',()=>{let v='';try{v=localStorage.getItem('ng-draft-bg')||''}catch(e){} const q=new URLSearchParams(location.search); set(q.get('bg')??v); let u='';try{u=localStorage.getItem('ng-draft-ui')||''}catch(e){} setUI(q.get('ui')??u);});})();</script>'''
+    s=s.replace('<div id="viewport">',tag+'\n'+cmp+'\n<div id="viewport">',1)
     write('draft/index.html',s)
 def offline(s):
     tmp=os.path.join(C,'deck.html'); open(tmp,'w',encoding='utf-8').write(s)
