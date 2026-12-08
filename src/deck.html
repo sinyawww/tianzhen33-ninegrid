@@ -743,7 +743,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
         <linearGradient id="nH2" x1="0" y1="600" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#121A45" stop-opacity="1"/><stop offset=".6" stop-color="#1A3180" stop-opacity=".7"/><stop offset="1" stop-color="#6FAEE8" stop-opacity=".05"/></linearGradient>
         <filter id="nBlur60" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
         <filter id="nBlur14" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
-        <filter id="nRip" x="-5%" y="0" width="110%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".002 .08" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="nRip" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".002 .08" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2"/></filter>
         <linearGradient id="nFade" x1="0" y1="800" x2="0" y2="1080" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".55" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <mask id="nMask" maskUnits="userSpaceOnUse" x="0" y="800" width="1920" height="280"><rect x="0" y="800" width="1920" height="280" fill="url(#nFade)"/></mask>
       </defs>
