@@ -730,6 +730,17 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 #s-seg h1{animation-delay:.15s}#s-seg .sg-s{animation-delay:.4s}
 #stage[data-seg]:not([data-seg="0"]) #mode,#stage[data-seg]:not([data-seg="0"]) #gear{display:none}   /* 模式開關只在第一頁和九宮格封面 */
 
+/* ===== 全螢幕影片 ===== */
+#s-vid{padding:0;background:#000;z-index:20;display:grid;place-items:center}
+#s-vid[hidden]{display:none}
+#s-vid video{width:1920px;height:1080px;object-fit:contain;background:#000}
+#s-vid .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:rgba(233,230,255,.55);font-size:30px;letter-spacing:.1em}
+#s-vid .ph b{font-family:var(--serif);font-size:72px;color:#FFF4F8}
+#s-vid .ph[hidden]{display:none}
+#s-vid .tip{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);padding:14px 30px;border-radius:999px;font-size:24px;color:#fff;background:rgba(20,20,50,.85);box-shadow:inset 0 0 0 1.5px rgba(255,196,216,.5);opacity:0;transition:opacity .4s;white-space:nowrap}
+#s-vid .tip.on{opacity:1}
+#stage[data-view="vid"] .wordmark,#stage[data-view="vid"] #hint{display:none}
+
 /* ===== 九大主題 ===== */
 #s-topics{align-items:center;padding-top:76px}
 #s-topics .head{align-self:stretch}
@@ -896,6 +907,13 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
     <div class="sg-s" id="sg-s"></div>
   </section>
 
+  <!-- 全螢幕影片 -->
+  <section class="screen" id="s-vid" hidden>
+    <video id="fv" playsinline preload="auto"></video>
+    <div class="ph" id="fv-ph"><b id="fv-t"></b><span>影片位置：檔案還沒放進來</span></div>
+    <div class="tip" id="fv-tip"></div>
+  </section>
+
   <!-- 九宮格 -->
   <section class="screen" id="s-grid" hidden>
     <div class="head"><h2>九宮格挑戰賽</h2></div>
@@ -968,6 +986,7 @@ const FLOW = [
   {id:'speech', tm:'14:02',nm:'長官致詞',k:'天鎮堂 33 周年堂慶',t:'長官致詞'},
   {id:'r1',     tm:'14:15',nm:'九宮格 R1',round:1},   // 九宮格封面 → 遊戲規則 → 九大主題 → 九宮格
   {id:'review', tm:'14:25',nm:'成果回顧',k:'天鎮堂 33 周年堂慶',t:'成果回顧',s:'2026 年度成果發表'},
+  {id:'reviewv',tm:'14:27',nm:'▶ 成果影片',video:'',vt:'2026 年度成果'},   // video：影片檔名或網址（檔案放進來後填）
   {id:'award',  tm:'14:35',nm:'貢獻獎',k:'天鎮堂 33 周年堂慶',t:'貢獻獎',s:'頒獎'},
   {id:'draw1',  tm:'14:40',nm:'摸彩 第一輪',k:'天鎮堂 33 周年堂慶',t:'幸運摸彩',s:'第一輪'},
   {id:'break',  tm:'14:50',nm:'中場休息',k:'天鎮堂 33 周年堂慶',t:'中場休息',s:'稍作休息，下半場馬上開始'},
@@ -975,6 +994,7 @@ const FLOW = [
   {id:'r2',     tm:'15:15',nm:'九宮格 R2',round:2,k:'九宮格小組積分賽',t:'R2'},
   {id:'draw2',  tm:'15:25',nm:'摸彩 第二輪',k:'天鎮堂 33 周年堂慶',t:'幸運摸彩',s:'第二輪'},
   {id:'talent', tm:'15:35',nm:'才藝表演',k:'天鎮堂 33 周年堂慶',t:'才藝表演'},
+  {id:'mv',     tm:'15:45',nm:'▶ 開導師 MV',video:'',vt:'才藝表演・開導師 MV'},
   {id:'r3',     tm:'15:50',nm:'九宮格 R3',round:3,k:'九宮格小組積分賽',t:'R3'},
   {id:'prize',  tm:'16:00',nm:'小組優勝獎頒獎',k:'九宮格小組積分賽',t:'小組優勝獎',s:'頒獎'},
   {id:'draw3',  tm:'16:05',nm:'壓軸摸彩',k:'天鎮堂 33 周年堂慶',t:'壓軸摸彩'},
@@ -1155,16 +1175,17 @@ function pushHist(){ const b={fi:S.fi,round:S.round}; HIST.push(Object.assign(b,
 function popHist(){ const h=HIST.pop(); if(!h) return false;
   if(h.fi!=null){ S.fi=h.fi; S.round=h.round||1; }
   stopAud(); clearTimers(); hideCount(); $('miss').hidden=true;
-  if(h.v==='q') openQ(h.cell,h.qi,h.ans); else if(h.v==='grid') goGrid(); else if(h.v==='seg') showSeg(h.fi); else { if(h.v==='rules'||h.v==='topics') S.armed=false; show(h.v); }
+  if(h.v==='q') openQ(h.cell,h.qi,h.ans); else if(h.v==='grid') goGrid(); else if(h.v==='seg') showSeg(h.fi); else if(h.v==='vid') showVid(h.fi); else { if(h.v==='rules'||h.v==='topics') S.armed=false; show(h.v); }
   return true; }
 const $=id=>document.getElementById(id);
-const screens={title:$('s-title'),rules:$('s-rules'),topics:$('s-topics'),seg:$('s-seg'),grid:$('s-grid'),q:$('s-q')};
+const screens={title:$('s-title'),rules:$('s-rules'),topics:$('s-topics'),seg:$('s-seg'),vid:$('s-vid'),grid:$('s-grid'),q:$('s-q')};
 let timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms)); const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];};
 
 function show(v){
   S.view=v; stage.dataset.view=v==='seg'?'title':v;   // 環節畫面用封面的場景
   if(v==='seg') stage.dataset.seg=S.fi; else delete stage.dataset.seg;
   for(const k in screens) screens[k].hidden=(k!==v);
+  if(v!=='vid'){ const fv=$('fv'); if(!fv.paused) fv.pause(); }
   if(v==='topics') buildTopics();
   if(v==='seg'){ const el=$('s-seg'); [...el.children].forEach(c=>{c.style.animation='none';c.offsetHeight;c.style.animation='';}); }
   savePos();
@@ -1499,6 +1520,10 @@ $('gear').addEventListener('click',e=>{ e.stopPropagation(); openSettings(); e.c
 /* ---------- 前進／後退 ---------- */
 function next(){
   ac();
+  if(S.view==='vid'){ const fv=$('fv');
+    if(FLOW[S.fi].video&&fv.paused&&!fv.ended&&fv.currentTime<.2){ fv.play().catch(()=>{}); vidTip(''); return; }   // 第一次按 → 開始播
+    if(FLOW[S.fi].video&&!fv.paused&&!vidArm){ vidArm=setTimeout(()=>{ vidArm=0; vidTip(''); },3000); vidTip('影片播放中：再按一次 → 結束影片'); return; }   // 播放中誤按不會中斷
+    clearTimeout(vidArm); vidArm=0; pushHist(); goFlow(S.fi+1); return; }
   if(S.view==='seg'){ const f=FLOW[S.fi]; pushHist(); if(f.round){ S.round=f.round; S.armed=true; goGrid(true); return; } goFlow(S.fi+1); SFX.shimmer(); return; }   // R2、R3 標題頁 → 九宮格（亮下一格）
   if(S.view==='title'){ pushHist(); S.round=1; show('rules'); SFX.shimmer(); return; }
   if(S.view==='rules'){ pushHist(); show('topics'); SFX.shimmer(); return; }
@@ -1530,7 +1555,8 @@ function next(){
 }
 function prev(){
   ac();
-  if(S.view==='seg'||S.view==='title'){ if(!popHist()&&S.fi>0) goFlow(S.fi-1,true); return; }
+  if(S.view==='vid'){ const fv=$('fv'); if(!fv.paused){ fv.pause(); clearTimeout(vidArm); vidArm=0; vidTip('已暫停　按 P 繼續播放，再按 ← 回上一頁'); return; } }
+  if(S.view==='seg'||S.view==='title'||S.view==='vid'){ if(!popHist()&&S.fi>0) goFlow(S.fi-1,true); return; }
   if(S.view==='rules'){ if(!popHist()) show('title'); return; }
   if(S.view==='topics'){ if(!popHist()) show('rules'); return; }
   if(S.view==='grid'){ const top=HIST[HIST.length-1]; if(!S.practice&&S.armed&&S.done.size===0&&(!top||top.v==='topics')){ S.armed=false; buildBoard(); return; } if(!popHist()){ if(S.round>1) showSeg(S.fi); else show('topics'); } return; }
@@ -1554,6 +1580,7 @@ addEventListener('keydown',e=>{
   else if((k==='c'||k==='C')&&S.view==='q'&&qType()==='count'&&!hasOpts()) toChoice();
   else if(/^[1-9]$/.test(k)&&S.view==='grid'){ const el=document.querySelector(`#board .cell[data-n="${k}"]`); if(el) el.click(); }   // 九宮格：按 1～9 直接開那一格（跟點格子一樣）
   else if(/^[123]$/.test(k)) pick(+k-1);   // 選答案只用數字鍵 1／2／3（＝畫面上的 A／B／C）
+  else if((k==='p'||k==='P')&&S.view==='vid'){ const fv=$('fv'); if(!FLOW[S.fi].video) return; clearTimeout(vidArm); vidArm=0; if(fv.paused){ fv.play().catch(()=>{}); vidTip(''); } else { fv.pause(); vidTip('已暫停　按 P 繼續播放'); } }
   else if(k==='p'||k==='P') playAud();
   else if((k==='s'||k==='S')&&S.view==='q') skipQ();
   else if(k==='g'||k==='G'){ if(S.view!=='grid'){ pushHist(); goGrid(); } }
@@ -1588,8 +1615,16 @@ function showSeg(i){ const f=FLOW[i]; S.fi=i; $('sg-k').textContent=f.k||''; con
 // back＝往回走：回到九宮格那一段時，直接回九宮格畫面
 function goFlow(i,back){ i=Math.max(0,Math.min(FLOW.length-1,i)); const f=FLOW[i]; S.fi=i;
   stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; $('s-q').classList.remove('opts-on','reveal','answering');
+  if(f.video!=null){ showVid(i); return; }
   if(f.round){ S.round=f.round; if(back){ S.armed=true; goGrid(); return; } if(f.round===1){ show('title'); return; } }
   showSeg(i); }
+let vidArm=0;
+function vidTip(t){ const el=$('fv-tip'); el.textContent=t; el.classList.toggle('on',!!t); }
+function showVid(i){ const f=FLOW[i], fv=$('fv'); S.fi=i; clearTimeout(vidArm); vidArm=0;
+  $('fv-t').textContent=f.vt||f.nm; $('fv-ph').hidden=!!f.video; fv.hidden=!f.video;
+  if(f.video){ if(fv.dataset.src!==f.video){ fv.src=f.video; fv.dataset.src=f.video; } fv.pause(); try{ fv.currentTime=0; }catch(e){} }
+  show('vid'); vidTip(f.video?'按 → 開始播放影片':''); }
+$('fv').addEventListener('ended',()=>vidTip('影片結束　按 → 繼續'));
 const roundStart=r=>FLOW.findIndex(f=>f.round===r);
 
 /* ---------- 九大主題（兩版比較：A 弧線燈／B 三輪串線） ---------- */
@@ -1624,6 +1659,7 @@ function restorePos(){ let p=null; try{ p=JSON.parse(localStorage.getItem('ng-po
   if(p.v==='q'&&p.cell&&qs(p.cell)[p.qi||0]) openQ(p.cell,p.qi||0,!S.practice&&S.done.has(p.cell));
   else if(p.v==='grid'||p.v==='q') goGrid();
   else if(p.v==='seg') showSeg(S.fi);
+  else if(p.v==='vid') showVid(S.fi);
   else show(p.v in screens?p.v:'title');
   toast('已接續上次的畫面　按 M 可開目錄');
   return true; }
