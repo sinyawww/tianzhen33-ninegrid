@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1A55">
+<title>主持稿｜天鎮 33・桃源光影</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1A55; --navy2:#24359A; --pink:#FE9CB6; --pinkUI:#DF5A85; --pinkBtn:#C1436E;
+  --pinkBg:#FFF1F4; --pinkBg2:#FFDEE5; --ink:#1B2240; --sub:#5A6070; --line:#E3E4E9; --paper:#FAFAFC;
+  --fs:19px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- 頂部 ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 14px 8px;padding-top:max(10px,env(safe-area-inset-top));box-shadow:0 2px 10px rgba(15,26,85,.25)}
+.top .row{display:flex;align-items:center;gap:8px}
+.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.04em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 small{font-weight:400;color:var(--pink);margin-left:6px;font-size:14px}
+.upd{font-size:13px;color:#C9CEEA;margin-top:2px}
+.upd b{color:#fff;font-weight:500}
+.ibtn{background:rgba(255,255,255,.12);border:0;border-radius:10px;color:#fff;height:36px;min-width:40px;padding:0 10px;font-size:15px}
+.ibtn:active{background:rgba(255,255,255,.25)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips .lab{font-size:14px;color:#C9CEEA;align-self:center;flex:none}
+.chip{flex:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:2px 14px;font-size:16px;line-height:30px}
+.chip.on{background:var(--pinkUI);border-color:var(--pinkUI);font-weight:700}
+
+/* ---------- 內容 ---------- */
+main{max-width:760px;margin:0 auto;padding:12px 12px 120px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;color:var(--sub);font-size:16px}
+.msg.warn{border-color:var(--pinkUI);color:var(--pinkBtn)}
+.info{background:#fff;border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+.info>summary{list-style:none;padding:12px 16px;font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.info>summary::-webkit-details-marker{display:none}
+.info>summary::after{content:"＋";margin-left:auto;color:var(--sub);font-weight:400}
+.info[open]>summary::after{content:"－"}
+.info .in{padding:0 16px 14px;font-size:.88em;color:var(--ink)}
+.info .in p{margin:.4em 0}
+table{border-collapse:collapse;width:100%;font-size:.84em;line-height:1.5}
+td{border:1px solid var(--line);padding:6px 8px;vertical-align:middle}
+tr:first-child td{background:var(--navy);color:#fff;font-weight:700;border-color:var(--navy)}
+
+.seg{background:#fff;border:1px solid var(--line);border-radius:16px;margin:14px 0;scroll-margin-top:150px;overflow:hidden}
+.seg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:12px 16px 10px;border-bottom:1px solid var(--line);background:linear-gradient(#fff,#FBFBFD)}
+.seg-time{font-weight:700;color:var(--pinkUI);font-size:.82em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg-title{font-weight:700;font-size:1.02em;flex:1}
+.seg-who{font-size:13px;color:var(--sub);white-space:nowrap;width:100%}
+.seg-b{padding:6px 16px 12px}
+.note{font-size:.8em;line-height:1.6;color:var(--sub);background:#F3F4F8;border-radius:10px;padding:8px 12px;margin:8px 0}
+body.nonote .note{display:none}
+.ln{display:block;padding:10px 0;border-top:1px dashed var(--line)}
+.ln:first-of-type{border-top:0}
+.who{display:inline-block;font-weight:700;font-size:15px;color:#fff;background:var(--navy2);border-radius:7px;text-align:center;align-self:start;line-height:26px;padding:0 10px;margin-bottom:2px}
+.say{display:block;white-space:pre-wrap}
+.ph{color:var(--pinkBtn);background:var(--pinkBg);border-radius:4px;padding:0 2px}
+.p{margin:8px 0}
+.new{position:relative}
+.new::before{content:"";position:absolute;left:-16px;top:6px;bottom:6px;width:4px;border-radius:2px;background:var(--pink)}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pinkUI);border-radius:999px;padding:0 8px;line-height:20px;vertical-align:middle;margin-left:4px}
+
+/* 選了主持人 */
+body.me .ln{opacity:.42}
+body.me .ln.mine{opacity:1;background:var(--pinkBg);margin:0 -10px;padding:8px 10px;border-radius:10px;border-top-color:transparent}
+body.me .ln.mine .who{background:var(--pinkUI)}
+body.me .seg.notmine .seg-b{display:none}
+body.me .seg.notmine{opacity:.6}
+body.me .seg.notmine .seg-h::after{content:"本段沒有你的台詞・點開看";font-size:12px;color:var(--sub);margin-left:auto;white-space:nowrap}
+body.me .seg.notmine.force .seg-b{display:block}
+body.me .seg.notmine.force{opacity:1}
+
+/* 目錄 */
+.toc{position:fixed;inset:0;z-index:40;background:rgba(15,26,85,.45);display:none}
+.toc.on{display:block}
+.toc .pan{position:absolute;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:10px 10px max(16px,env(safe-area-inset-bottom))}
+.toc a{display:flex;gap:12px;padding:10px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:17px}
+.toc a:active{background:var(--pinkBg)}
+.toc a .t{color:var(--pinkUI);font-weight:700;font-variant-numeric:tabular-nums;width:6.2em;flex:none;font-size:15px;padding-top:2px}
+.toc a.dim{opacity:.4}
+.fab{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;background:var(--pinkUI);color:#fff;border:0;border-radius:999px;padding:0 20px;height:50px;font-size:17px;font-weight:700;box-shadow:0 6px 18px rgba(193,67,110,.4)}
+
+/* ---------- 列印工具列（螢幕上） ---------- */
+.ptool{display:none}
+body.print .top,body.print .fab,body.print .toc{display:none!important}
+body.print{background:#E9EAF0;font-size:13.5pt;--fs:13.5pt}
+body.print .ptool{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 16px;font-size:14px;line-height:1.5}
+.ptool select,.ptool input{font:inherit;font-size:14px;border-radius:6px;border:0;padding:3px 6px}
+.ptool label{display:flex;gap:6px;align-items:center}
+.ptool .go{background:var(--pinkUI);border:0;border-radius:8px;color:#fff;padding:6px 16px;font-weight:700}
+.ptool .hint{width:100%;color:#C9CEEA;font-size:12.5px}
+
+/* ---------- A5 紙張 ---------- */
+body.print main{max-width:none;padding:20px 0 60px}
+body.print .sheet{width:148mm;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12);padding:12mm 11mm 14mm 13mm}
+body.print .seg{border:0;border-radius:0;margin:0;overflow:visible;break-before:page}
+body.print .seg+.seg{border-top:2px dashed #C8CAD6;margin-top:10mm;padding-top:8mm}
+body.print .seg-h{background:none;border-bottom:2px solid var(--navy);padding:0 0 2mm;margin-bottom:2mm}
+body.print .seg-time{font-size:12pt}
+body.print .seg-title{font-size:15pt}
+body.print .seg-who{font-size:10pt}
+body.print .seg-upd{font-size:9pt;color:var(--sub);white-space:nowrap}
+body.print .seg-b{padding:0}
+body.print .ln{display:grid;grid-template-columns:3.3em 1fr;gap:0 3mm;padding:2.2mm 0;break-inside:avoid;border-top:1px solid #ECEDF2;opacity:1!important}
+body.print .who{display:block;font-size:10.5pt;line-height:1.75;border-radius:5px;padding:0;margin:.2em 0 0}
+body.print .say{display:inline}
+body.print .seg-who{width:auto}
+body.print .note{font-size:10pt;break-inside:avoid;background:#F3F4F8}
+body.print .new::before{display:none}
+body.print .ln.new,body.print .p.new{box-shadow:inset 3px 0 0 var(--pinkUI);padding-left:2mm}
+body.print .info{border:0;border-radius:0;margin:0 0 6mm}
+body.print .info>summary{padding:0 0 2mm;border-bottom:2px solid var(--navy);font-size:14pt;margin-bottom:2mm}
+body.print .info>summary::after{display:none}
+body.print .info .in{padding:0;font-size:11pt}
+body.print .info.src{display:none}
+body.print .seg.notmine .seg-b{display:block}
+body.print .seg.notmine{opacity:1}
+body.print .seg.notmine .seg-h::after{content:none}
+body.print.me .ln{opacity:1}
+body.print.me .ln.mine{margin:0;padding:2.2mm 1.5mm;border-radius:0;background:var(--pinkBg)}
+.cover{display:none}
+body.print .cover{display:block;text-align:center;padding:16mm 0 8mm}
+.cover .c1{font-size:13pt;color:var(--sub);letter-spacing:.2em}
+.cover .c2{font-size:26pt;font-weight:700;letter-spacing:.1em;margin:4mm 0 2mm;color:var(--navy)}
+.cover .c3{font-size:12pt;color:var(--pinkUI);font-weight:700}
+.cover .c4{font-size:10pt;color:var(--sub);margin-top:6mm;line-height:1.8}
+.cover .c5{display:inline-block;margin-top:5mm;border:1.5px solid var(--navy);border-radius:6px;padding:1mm 4mm;font-size:12pt;font-weight:700;color:var(--navy)}
+/* 寫字版：行距、右側留白加大 */
+body.print.write .ln{grid-template-columns:3.3em 1fr 16mm}
+body.print.write .say{line-height:2.25}
+body.print.write .ln::after{content:"";border-left:1px dashed #C8CAD6}
+body.print.write .sheet{padding-right:6mm}
+
+@page{size:A5 portrait;margin:11mm 10mm 13mm 12mm;
+  @bottom-left{content:var(--foot,"");font-family:"Noto Sans TC",sans-serif;font-size:8pt;color:#8A8FA3}
+  @bottom-right{content:counter(page) " / " counter(pages);font-family:"Noto Sans TC",sans-serif;font-size:8.5pt;color:#5A6070}
+}
+@media print{
+  body.print{background:#fff}
+  body.print .ptool{display:none}
+  body.print main{padding:0}
+  body.print .sheet{width:auto;box-shadow:none;padding:0;margin:0}
+  body.print .seg+.seg{border-top:0;margin-top:0;padding-top:0}
+  body.print .seg-h{break-after:avoid}
+  .ph{background:none;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="row">
+    <h1>主持稿<small>天鎮 33・桃源光影</small></h1>
+    <button class="ibtn" id="fsDown" aria-label="字變小">A−</button>
+    <button class="ibtn" id="fsUp" aria-label="字變大">A＋</button>
+    <button class="ibtn" id="noteBtn" aria-label="顯示或隱藏執行提示">提示</button>
+  </div>
+  <div class="upd" id="upd">讀取中…</div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="ptool" id="ptool">
+  <b>A5 列印</b>
+  <label>標出主持人 <select id="pMe"><option value="">不標</option></select></label>
+  <label><input type="checkbox" id="pWrite"> 寫字版（行距加大、右側留白）</label>
+  <label>只印 <input type="date" id="pSince"> 之後改過的段落</label>
+  <label><input type="checkbox" id="pMark" checked> 標出改過的句子</label>
+  <button class="go" onclick="window.print()">列印／存成 PDF</button>
+  <span class="hint">印表機設定選 A5、縮放 100%、取消「頁首和頁尾」。每個環節從新的一頁開始，只改了某段時，用「只印…之後改過的段落」重印那幾頁即可。</span>
+</div>
+
+<main><div class="sheet" id="app"><div class="msg">讀取講稿中…</div></div></main>
+
+<button class="fab" id="tocBtn">目錄</button>
+<div class="toc" id="toc"><div class="pan" id="tocList"></div></div>
+
+<script>
+/* Apps Script 網頁應用程式網址（部署後填入；也可用 ?api= 暫時指定） */
+const API = '';
+const NEW_DAYS = 3;
+
+const qs = new URLSearchParams(location.search);
+const PRINT = qs.has('print');
+const SRC = qs.get('api') || qs.get('src') || API;
+const LS = k => 'host33-' + k;
+let DATA = null;
+let ME = qs.get('me') ?? (localStorage.getItem(LS('me')) || '');
+let FS = +localStorage.getItem(LS('fs')) || 19;
+
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => esc(s).replace(/〔([^〕]*)〕/g, '<span class="ph">〔$1〕</span>');
+const two = n => String(n).padStart(2, '0');
+function when(d) { d = new Date(d); return `${d.getMonth()+1}/${d.getDate()} ${two(d.getHours())}:${two(d.getMinutes())}`; }
+function day(d) { d = new Date(d); return `${d.getMonth()+1}/${d.getDate()}`; }
+
+/* ---- 把文件段落整理成：封面、說明區、環節 ---- */
+const LINE = /^([^\s　【〔（(]{1,4})[　\t]+(.+)$/s;
+function parse(blocks) {
+  const cover = [], infos = [], segs = [];
+  let h1 = null, info = null, seg = null, inScript = false;
+  for (const b of blocks) {
+    if (b.k === 'h1') {
+      h1 = b.t; inScript = /主持稿|流程|台詞/.test(b.t) && !/速覽|小抄|確認|依據/.test(b.t);
+      seg = null; info = null;
+      if (!inScript) { info = { title: b.t, items: [], src: /依據|參考/.test(b.t) }; infos.push(info); }
+      continue;
+    }
+    if (b.k === 'h2' && inScript) {
+      const m = b.t.match(/^([0-9０-９:：–\-~～至 ]+?)[　\s]+(.+)$/);
+      seg = { time: m ? m[1].trim() : '', title: m ? m[2].trim() : b.t, items: [], s: b.s || 0 };
+      segs.push(seg); continue;
+    }
+    if (!h1) { if (b.t) cover.push(b.t); continue; }
+    if (inScript && seg) {
+      const s = b.s || 0;
+      if (b.k === 'table') { seg.items.push({ type: 'table', rows: b.rows, s }); continue; }
+      if (/^【/.test(b.t)) { seg.items.push({ type: 'note', text: b.t.replace(/^【執行提示】\s*/, ''), s }); continue; }
+      const m = b.t.match(LINE);
+      if (m) seg.items.push({ type: 'line', who: m[1], text: m[2], s });
+      else seg.items.push({ type: 'p', text: b.t, s });
+    } else if (info) {
+      info.items.push(b);
+    }
+  }
+  segs.forEach(g => {
+    g.who = [...new Set(g.items.filter(i => i.type === 'line').map(i => i.who))];
+    g.last = Math.max(g.s, ...g.items.map(i => i.s || 0));
+  });
+  const hosts = [];
+  segs.forEach(g => g.who.forEach(w => hosts.includes(w) || hosts.push(w)));
+  return { cover, infos, segs, hosts };
+}
+
+function tableHTML(rows) {
+  return '<table>' + rows.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('') + '</table>';
+}
+
+function render() {
+  const D = parse(DATA.blocks);
+  const now = Date.now();
+  const sinceVal = PRINT && document.getElementById('pSince').value;
+  const since = sinceVal ? new Date(sinceVal + 'T00:00:00').getTime() : 0;
+  const mark = PRINT ? document.getElementById('pMark').checked : true;
+  const markFrom = PRINT ? (since || now - NEW_DAYS * 864e5) : now - NEW_DAYS * 864e5;
+  const isNew = s => mark && s && s >= markFrom;
+  const sel = document.getElementById('pMe');
+  if (sel.options.length === 1) sel.insertAdjacentHTML('beforeend', D.hosts.map(w => `<option${w === ME ? ' selected' : ''}>${esc(w)}</option>`).join(''));
+  const me = PRINT ? sel.value : ME;
+  document.body.classList.toggle('me', !!me);
+
+  let h = '';
+  if (PRINT) {
+    const c = D.cover;
+    h += `<div class="cover"><div class="c1">${esc(c[0] || '')}</div><div class="c2">${esc(c[1] || '主持稿')}</div>
+      <div class="c3">${esc(c[2] || '')}</div>
+      <div class="c4">文件最後修改 ${when(DATA.updated)}<br>列印 ${when(now)}${since ? `<br>本次只印 ${day(since)} 之後改過的段落` : ''}</div>
+      ${me ? `<div class="c5">${esc(me)} 的稿</div>` : ''}</div>`;
+  }
+  if (!since) {
+    for (const f of D.infos) {
+      const body = f.items.map(b => b.k === 'table' ? tableHTML(b.rows) : `<p>${fmt(b.t)}</p>`).join('');
+      h += `<details class="info${f.src ? ' src' : ''}"${PRINT && !f.src ? ' open' : ''}><summary>${esc(f.title)}</summary><div class="in">${body}</div></details>`;
+    }
+  }
+  let shown = 0;
+  D.segs.forEach((g, i) => {
+    if (since && !(g.last >= since)) return;
+    shown++;
+    const mine = !me || g.who.includes(me);
+    const segNew = isNew(g.last);
+    h += `<section class="seg${mine ? '' : ' notmine'}" id="s${i}">
+      <div class="seg-h"><span class="seg-time">${esc(g.time)}</span><span class="seg-title">${esc(g.title)}${segNew && !PRINT ? '<span class="badge">新</span>' : ''}</span>
+      ${PRINT ? `<span class="seg-upd">${g.last ? '更新 ' + day(g.last) : ''}</span>` : `<span class="seg-who">${esc(g.who.join('・'))}</span>`}</div>
+      <div class="seg-b">`;
+    for (const it of g.items) {
+      const n = isNew(it.s) ? ' new' : '';
+      if (it.type === 'note') h += `<div class="note${n}">${fmt(it.text)}</div>`;
+      else if (it.type === 'line') h += `<div class="ln${it.who === me ? ' mine' : ''}${n}"><span class="who">${esc(it.who)}</span><span class="say">${fmt(it.text)}</span></div>`;
+      else if (it.type === 'table') h += tableHTML(it.rows);
+      else h += `<p class="p${n}">${fmt(it.text)}</p>`;
+    }
+    h += '</div></section>';
+  });
+  if (since && !shown) h += `<div class="msg">${day(since)} 之後沒有改過的段落。</div>`;
+  if (!D.segs.length) h += `<div class="msg warn">找不到環節。請確認文件裡有「現場主持稿」標題 1，以及每個環節用標題 2。</div>`;
+  document.getElementById('app').innerHTML = h;
+
+  // 頂部
+  document.getElementById('upd').innerHTML = `文件最後修改 <b>${when(DATA.updated)}</b>` + (DATA.cached ? '　<span style="color:#FE9CB6">（離線，顯示上次讀到的版本）</span>' : '');
+  const chips = document.getElementById('chips');
+  chips.innerHTML = '<span class="lab">我是</span>' + ['', ...D.hosts].map(w => `<button class="chip${w === ME ? ' on' : ''}" data-w="${esc(w)}">${w ? esc(w) : '全部'}</button>`).join('');
+  document.getElementById('tocList').innerHTML = D.segs.map((g, i) =>
+    `<a href="#s${i}" class="${me && !g.who.includes(me) ? 'dim' : ''}"><span class="t">${esc(g.time)}</span><span>${esc(g.title)}${isNew(g.last) ? '<span class="badge">新</span>' : ''}</span></a>`).join('');
+  document.documentElement.style.setProperty('--foot', `"天鎮 33・桃源光影｜主持稿${me ? '（' + me + '）' : ''}｜列印 ${when(now)}"`);
+}
+
+/* ---- 事件 ---- */
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  ME = b.dataset.w; localStorage.setItem(LS('me'), ME); render();
+});
+document.getElementById('app').addEventListener('click', e => {
+  const s = e.target.closest('.seg.notmine'); if (s && e.target.closest('.seg-h')) s.classList.toggle('force');
+});
+function setFS(v) { FS = Math.max(15, Math.min(28, v)); localStorage.setItem(LS('fs'), FS); if (!PRINT) document.documentElement.style.setProperty('--fs', FS + 'px'); }
+document.getElementById('fsUp').onclick = () => setFS(FS + 2);
+document.getElementById('fsDown').onclick = () => setFS(FS - 2);
+document.getElementById('noteBtn').onclick = () => { const off = document.body.classList.toggle('nonote'); localStorage.setItem(LS('nonote'), off ? '1' : ''); };
+if (localStorage.getItem(LS('nonote'))) document.body.classList.add('nonote');
+const toc = document.getElementById('toc');
+document.getElementById('tocBtn').onclick = () => toc.classList.add('on');
+toc.onclick = () => toc.classList.remove('on');
+['pMe', 'pWrite', 'pSince', 'pMark'].forEach(id => document.getElementById(id).addEventListener('change', () => {
+  document.body.classList.toggle('write', document.getElementById('pWrite').checked); render();
+}));
+setFS(FS);
+if (PRINT) {
+  document.body.classList.add('print');
+  if (qs.has('write')) { document.getElementById('pWrite').checked = true; document.body.classList.add('write'); }
+  if (qs.get('since')) document.getElementById('pSince').value = qs.get('since');
+}
+
+/* ---- 讀取：先顯示上次存的，再抓最新 ---- */
+async function load() {
+  const app = document.getElementById('app');
+  const saved = localStorage.getItem(LS('data'));
+  if (saved && !qs.has('src')) { try { DATA = JSON.parse(saved); DATA.cached = true; render(); } catch (e) {} }
+  if (!SRC) { if (!DATA) app.innerHTML = '<div class="msg warn">還沒設定講稿來源（Apps Script 網址）。</div>'; return; }
+  try {
+    const r = await fetch(SRC + (SRC.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const j = await r.json();
+    if (!j.blocks) throw new Error('格式不對');
+    DATA = j;
+    if (!qs.has('src')) localStorage.setItem(LS('data'), JSON.stringify(j));
+    render();
+  } catch (e) {
+    if (DATA) { DATA.cached = true; render(); }
+    else app.innerHTML = `<div class="msg warn">讀不到講稿，請確認網路後重新整理。<br><small>${esc(String(e.message || e))}</small></div>`;
+  }
+}
+load();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !PRINT) load(); });
+</script>
+</body>
+</html>
