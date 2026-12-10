@@ -136,8 +136,8 @@ body.print .use-p{display:inline-block;margin:0 2mm 0 0}
 .toc{position:fixed;inset:0;z-index:40;background:rgba(15,26,85,.45);display:none}
 .toc.on{display:block}
 .toc .pan{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:18px 18px 0 0}
-.toc .lst{flex:1;min-height:0;overflow-y:auto;padding:6px 6px max(16px,env(safe-area-inset-bottom));scrollbar-width:thin;scrollbar-color:#D5D8E0 transparent}
-.toc .lst::-webkit-scrollbar{width:6px}.toc .lst::-webkit-scrollbar-thumb{background:#D5D8E0;border-radius:3px}
+.toc .lst{flex:1;min-height:0;overflow-y:auto;padding:6px 6px max(16px,env(safe-area-inset-bottom));scrollbar-width:none}
+.toc .lst::-webkit-scrollbar{display:none}
 .toc a{display:flex;gap:12px;padding:10px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:17px}
 .toc a:active{background:var(--pinkBg)}
 .toc a .t{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;width:6.4em;flex:none}
