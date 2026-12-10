@@ -140,7 +140,7 @@ body.print .use-p{display:inline-block;margin:0 2mm 0 0}
 
 /* 目錄 */
 /* 目錄：從右下角按鈕往上彈出的小面板；按鈕變成 ✕ */
-.toc{position:fixed;inset:0;z-index:40;background:rgba(15,26,85,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none}
+.toc{position:fixed;inset:0;z-index:40;background:rgba(15,26,85,.35);display:none}
 .toc.on{display:block}
 .toc .pan{position:fixed;right:max(16px,calc(50% - 380px - 76px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 170px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:20px;box-shadow:0 12px 40px rgba(15,26,85,.25);transform-origin:bottom right;animation:pop .16s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
