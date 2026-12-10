@@ -50,7 +50,6 @@ body.compact .top h1 small{display:none}
 body.compact .upd{max-height:0;margin:0;opacity:0}
 body.compact .fsz{height:30px}
 body.compact .row2{max-height:0;padding-top:0;opacity:0;pointer-events:none}
-body.compact .row2{padding-top:6px}
 body.print.compact .top{display:none}
 /* 第二列：主持人膠囊（可左右滑）＋字級膠囊固定在右邊，按鈕跟按鈕同一列對齊 */
 .row2{display:flex;align-items:center;gap:10px;padding-top:10px}
@@ -85,7 +84,8 @@ tr:first-child td{background:var(--navy);color:#fff;font-weight:700;border-color
 .seg-meta{display:flex;align-items:center;gap:10px;width:100%;margin-top:4px}
 .seg-tm{font-size:15px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg-title{line-height:1.4}
-.seg-b{padding:6px 16px 12px}
+.seg-b{padding:0 16px 12px}
+.seg-b>.note:first-child{margin-top:4px}
 .note{position:relative;font-size:.92em;line-height:1.65;color:#4A5064;background:#F3F4F8;border-radius:10px;padding:10px 40px 10px 14px;margin:8px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .note::after{content:"✕";position:absolute;right:13px;top:9px;font-size:15px;color:#9AA0B5}
 .note::before{content:"提示　＋";display:none}
