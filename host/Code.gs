@@ -36,7 +36,10 @@ function buildData_() {
       const h = p.getHeading();
       const k = h === H.HEADING1 ? 'h1' : h === H.HEADING2 ? 'h2' : h === H.HEADING3 ? 'h3'
               : h === H.TITLE ? 'title' : h === H.SUBTITLE ? 'subtitle' : 'p';
-      blocks.push({ k: k, t: text });
+      const blk = { k: k, t: text };
+      const bo = boldRanges_(p, text.length);
+      if (bo.length) blk.bo = bo;
+      blocks.push(blk);
     } else if (type === DocumentApp.ElementType.TABLE) {
       const tb = el.asTable(), rows = [];
       for (let r = 0; r < tb.getNumRows(); r++) {
@@ -54,6 +57,17 @@ function buildData_() {
     fetched: new Date().toISOString(),
     blocks: blocks
   };
+}
+
+/** 找出段落裡的粗體區段，回傳 [[起, 迄], …]（迄不含）。網頁只把台詞部分的粗體顯示出來。 */
+function boldRanges_(p, len) {
+  const t = p.editAsText(), idx = t.getTextAttributeIndices(), out = [];
+  for (let j = 0; j < idx.length; j++) {
+    const a = idx[j], z = Math.min(j + 1 < idx.length ? idx[j + 1] : len, len);
+    if (a >= z || !t.isBold(a)) continue;
+    if (out.length && out[out.length - 1][1] === a) out[out.length - 1][1] = z; else out.push([a, z]);
+  }
+  return out;
 }
 
 /** 每句記下「第一次出現的時間」（s，毫秒）。第一次建立時全部當作舊句（s=0）。 */
