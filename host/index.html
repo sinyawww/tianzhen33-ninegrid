@@ -16,7 +16,7 @@
   --fs:19px;
   /* 可調設計值（?edit=1 面板） */
   --barC:#FE9CB6; --barW:4px; --barX:-16px; --barInset:6px;
-  --kTitle:1.2; --kBar:1; --kSay:1; --kUse:1; --kNote:.92; --kWho:16px;
+  --kTitle:1.2; --kBar:1; --kSay:1; --kUse:.92; --kNote:.92; --kWho:14px;
   --noteBg:#F3F4F8; --noteC:#4A5064; --lnPad:10px;
 }
 *{box-sizing:border-box}
@@ -222,6 +222,41 @@ body.print.write .sheet{padding-right:6mm}
   @bottom-left{content:var(--foot,"");font-family:"Noto Sans TC",sans-serif;font-size:8pt;color:#8A8FA3}
   @bottom-right{content:counter(page) " / " counter(pages);font-family:"Noto Sans TC",sans-serif;font-size:8.5pt;color:#5A6070}
 }
+/* ===== 12/11 改版：白色頂部、無框卡片、圓形主持人頭像、提示 ⓘ ===== */
+body:not(.print){--paper:#F4F4F7;--ink:#151A33;--sub:#6B7085;--line:#ECEDF2;background:var(--paper)}
+body:not(.print) .top{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+body:not(.print) .top h1{color:var(--ink);font-size:22px;letter-spacing:.02em}
+body:not(.print) .upd{color:var(--sub)}
+body:not(.print) .fsz button{color:var(--ink)}
+body:not(.print) .fsz button:active{background:#EEF0F5}
+body:not(.print) .fsz button+button::before{background:#D9DBE3}
+body:not(.print) .chips .lab{color:var(--sub)}
+body:not(.print) .chip{border:0;background:#EEF0F5;color:var(--ink);font-weight:500}
+body:not(.print) .chip.on{background:var(--navy);color:#fff;font-weight:700}
+body:not(.print) .chip.on .dot{background:#fff!important}
+body:not(.print) .seg,body:not(.print) .info{border:0;border-radius:22px;box-shadow:0 1px 2px rgba(21,26,51,.04),0 6px 20px rgba(21,26,51,.05)}
+body:not(.print) .seg{margin:16px 0}
+body:not(.print) .seg-h{padding:18px 20px 6px;padding-right:48px!important}
+body:not(.print) .seg-h::before{right:20px;top:26px}
+body:not(.print) .seg-title{font-size:1.3em;letter-spacing:.01em}
+body:not(.print) .seg-meta{margin-top:6px;gap:12px}
+body:not(.print) .seg-tm{color:var(--sub);font-weight:500}
+body:not(.print) .hc{width:26px;height:26px;min-width:26px;padding:0 0 1px;margin-right:-5px;border:2px solid #fff;font-size:12px}
+body:not(.print) .seg-b{padding:0 20px 18px}
+body:not(.print) .info>summary{padding:16px 20px}
+body:not(.print) .info .in{padding:0 20px 16px}
+body:not(.print):not(.nonote) .note{border-radius:14px;padding:12px 40px 12px 44px}
+body:not(.print):not(.nonote) .note::before{content:"";display:block;position:absolute;left:16px;top:17px;width:18px;height:18px;background:no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7085' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E")}
+body:not(.print):not(.nonote) .note::after{top:12px}
+body:not(.print) .facts{border-radius:14px}
+body:not(.print) .ln{border-top:0;padding:14px 0 6px}
+body:not(.print) .ln::before{display:none}
+body:not(.print) .who{position:relative;width:30px;height:30px;padding:0 0 2px;border-radius:50%;margin-right:2px}
+body:not(.print) .ln.new .who::after{position:absolute;right:-3px;top:-3px;margin:0;width:10px;height:10px;background:var(--pinkUI);border:2px solid #fff}
+body:not(.print) .ln>.use{margin-left:8px}
+body:not(.print) .say{margin-top:6px;line-height:1.8}
+/* 選了自己：整段淺粉底，左右跟提示區切齊 */
+body.me:not(.print) .ln.mine{background:var(--pinkBg);border-radius:14px;margin:8px 0;padding:14px 16px 12px}
 @media print{
   body.print{background:#fff}
   body.print .ptool{display:none}
@@ -518,11 +553,11 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !P
     ['側邊線位置（負＝往卡片邊）', '--barX', 'range', -16, -16, 8, 1, 'px'],
     ['側邊線上下內縮', '--barInset', 'range', 6, 0, 24, 1, 'px'],
     ['句與句間距', '--lnPad', 'range', 10, 4, 24, 1, 'px'],
-    ['主持人標籤字級', '--kWho', 'range', 16, 12, 24, 1, 'px'],
+    ['主持人標籤字級', '--kWho', 'range', 14, 12, 24, 1, 'px'],
     ['字級（倍數，跟著 A−／A＋ 一起縮放）', null],
     ['卡片標題', '--kTitle', 'range', 1.2, .8, 1.4, .02, ''],
     ['時間節點', '--kBar', 'range', 1, .7, 1.4, .02, ''],
-    ['行動提示', '--kUse', 'range', 1, .7, 1.4, .02, ''],
+    ['行動提示', '--kUse', 'range', .92, .7, 1.4, .02, ''],
     ['台詞', '--kSay', 'range', 1, .8, 1.4, .02, ''],
     ['提示區', '--kNote', 'range', .92, .7, 1.2, .02, ''],
     ['提示區', null],
