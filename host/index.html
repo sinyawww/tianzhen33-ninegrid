@@ -85,7 +85,7 @@ tr:first-child td{background:var(--navy);color:#fff;font-weight:700;border-color
 .seg-tm{font-size:15px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg-title{line-height:1.4}
 .seg-b{padding:0 16px 12px}
-.seg-b>.note:first-child{margin-top:4px}
+.seg-b>:first-child{margin-top:4px}
 .note{position:relative;font-size:.92em;line-height:1.65;color:#4A5064;background:#F3F4F8;border-radius:10px;padding:10px 40px 10px 14px;margin:8px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .note::after{content:"✕";position:absolute;right:13px;top:9px;font-size:15px;color:#9AA0B5}
 .note::before{content:"提示　＋";display:none}
@@ -134,7 +134,7 @@ body.print .use-p{display:inline-block;margin:0 2mm 0 0}
 .usebar{font-size:1em;font-weight:700;color:var(--ink);margin:14px 0 0;display:flex;align-items:center;gap:8px}
 .usebar::before{content:"▶";font-size:.7em;color:var(--ink)}
 .say b{font-weight:700}
-.facts{background:#FFF7E8;border:1px solid #F3DDB0;border-radius:10px;padding:8px 12px;margin:10px 0 4px;font-size:.8em;line-height:1.6}
+.facts{background:#FFF7E8;border:1px solid #F3DDB0;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.92em;line-height:1.65}
 .facts b{color:#8A5A00;font-weight:700;margin-right:4px}
 .facts .tbd{color:var(--pinkBtn);font-weight:700}
 
@@ -149,7 +149,7 @@ body.print .use-p{display:inline-block;margin:0 2mm 0 0}
 .toc .lst::-webkit-scrollbar{display:none}
 .toc a{display:flex;align-items:baseline;gap:12px;padding:9px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:17px;line-height:1.45}
 .toc a:active{background:var(--pinkBg)}
-.toc a .t{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;width:6.4em;flex:none}
+.toc a .t{color:var(--sub);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;width:7em;flex:none}
 .toc a.dim{opacity:.4}
 .tools{flex:none;display:flex;gap:8px;padding:12px;background:#F6F7FA;border-top:1px solid var(--line)}
 .tools button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;height:44px;font-size:15px;font-weight:700;line-height:1;padding-bottom:1px;color:var(--ink)}
