@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- 頂部 ---------- */
 /* 導航列固定在頂端；內容寬度跟下方卡片對齊（電腦版不會貼邊） */
-.top{position:fixed;left:0;right:0;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px max(14px,calc((100% - 736px)/2)) 12px;padding-top:max(12px,env(safe-area-inset-top));box-shadow:0 2px 10px rgba(15,26,85,.25)}
+.top{--padX:max(14px,calc((100% - 736px)/2));position:fixed;left:0;right:0;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px max(14px,calc((100% - 736px)/2)) 12px;padding-top:max(12px,env(safe-area-inset-top));box-shadow:0 2px 10px rgba(15,26,85,.25)}
 body:not(.print){padding-top:var(--topH,125px)}
 .top .row{display:flex;align-items:center;gap:8px}
 .top h1{font-size:21px;margin:0;font-weight:700;letter-spacing:.04em;line-height:1.3;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -289,6 +289,14 @@ body.compact:not(.print) .fsz button:active{background:rgba(255,255,255,.15)}
 .tr .c2{grid-column:2;color:var(--sub);font-size:15px}
 .tr .c2.hs{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin-top:4px;color:var(--sub);font-size:14px}
 .tr .c2.hs .hc{width:24px;height:24px;min-width:24px;font-size:12px}
+/* 目前環節列（12/11 Sinya）：捲到某環節內，導航列下方多一條環節名稱＋時間 */
+.cur{display:flex;align-items:center;gap:10px;width:calc(100% + 2*var(--padX));margin:0 calc(-1*var(--padX));padding:0 var(--padX);border:0;border-top:1px solid #E6E8EF;background:#fff;color:var(--ink);text-align:left;max-height:0;opacity:0;overflow:hidden;transition:max-height .2s ease,opacity .2s ease,margin .2s ease;pointer-events:none;-webkit-tap-highlight-color:transparent}
+body.curon:not(.print) .cur{max-height:44px;height:40px;opacity:1;pointer-events:auto;margin-top:12px;margin-bottom:-12px}
+body.curon.compact:not(.print) .cur{margin-top:8px;margin-bottom:-8px}
+.cur .ct{font-weight:700;font-size:16px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cur .ct::before{content:"";display:inline-block;width:3px;height:14px;border-radius:2px;background:var(--pink);margin-right:8px;vertical-align:-1px}
+.cur .cm{flex:none;margin-left:auto;font-size:14px;line-height:1;color:var(--sub);font-variant-numeric:tabular-nums}
+body.print .cur{display:none}
 @media print{
   body.print{background:#fff}
   body.print .ptool{display:none}
@@ -310,6 +318,7 @@ body.compact:not(.print) .fsz button:active{background:rgba(255,255,255,.15)}
   <div class="row2">
     <div class="chips" id="chips"></div>
   </div>
+  <button class="cur" id="cur" type="button" aria-label="回到這個環節開頭"><span class="ct"></span><span class="cm"></span></button>
 </div>
 
 <div class="ptool" id="ptool">
@@ -524,11 +533,31 @@ document.getElementById('fsUp').onclick = () => setFS(FS + 2);
 document.getElementById('fsDown').onclick = () => setFS(FS - 2);
 /* 導航列：往下滑縮小、往上滑恢復；頂端永遠展開 */
 { const top = document.querySelector('.top'), B = document.body;
-  const setH = () => { if (!B.classList.contains('compact')) document.documentElement.style.setProperty('--topH', top.offsetHeight + 'px'); };
+  const cur = document.getElementById('cur');
+  const setH = () => { if (!B.classList.contains('compact') && !B.classList.contains('curon')) document.documentElement.style.setProperty('--topH', top.offsetHeight + 'px'); };
+  let curI = null;
+  const upCur = () => {
+    if (PRINT) return;
+    const hb = top.getBoundingClientRect().bottom - (B.classList.contains('curon') ? cur.offsetHeight - 0 : 0);
+    let hit = null;
+    for (const sg of document.querySelectorAll('.seg')) {
+      const r = sg.getBoundingClientRect();
+      if (r.top > hb) break;
+      const h = sg.querySelector('.seg-h').getBoundingClientRect();
+      if (h.bottom < hb && r.bottom > hb + 60) { hit = sg; break; }
+    }
+    if (hit) {
+      if (curI !== hit.dataset.i) { curI = hit.dataset.i; const t = hit.querySelector('.seg-title');
+        cur.querySelector('.ct').textContent = t ? t.firstChild.textContent : ''; cur.querySelector('.cm').textContent = (hit.querySelector('.seg-tm') || {}).textContent || ''; }
+      B.classList.add('curon');
+    } else { B.classList.remove('curon'); curI = null; }
+  };
+  cur.onclick = () => { const sg = curI !== null && document.getElementById('s' + curI); if (sg) sg.scrollIntoView({ behavior: 'smooth' }); };
   new ResizeObserver(setH).observe(top); setH();
   let last = window.scrollY, acc = 0;
   const onS = () => {
     const y = window.scrollY, d = y - last; last = y;
+    upCur();
     if (y < 60) { B.classList.remove('compact'); acc = 0; return; }
     acc = (d > 0) === (acc > 0) ? acc + d : d;          // 同方向累積，換方向重算
     if (acc > 12) B.classList.add('compact');           // 往下滑 → 縮小
