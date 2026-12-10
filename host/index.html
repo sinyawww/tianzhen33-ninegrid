@@ -57,7 +57,7 @@ body.print.compact .top{display:none}
 .chips::-webkit-scrollbar{display:none}
 .chips .lab{font-size:14px;color:#C9CEEA;align-self:center;flex:none}
 .chip{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:0 15px 1px;font-size:16px;line-height:1}
-.chip.on{background:var(--pinkUI);border-color:var(--pinkUI);font-weight:700}
+.chip.on{background:#fff;border-color:#fff;color:var(--ink);font-weight:700}
 
 /* ---------- 內容 ---------- */
 main{max-width:760px;margin:0 auto;padding:12px 12px 120px}
@@ -117,7 +117,8 @@ body.me .ln.mine::before{background:var(--pinkUI);width:calc(var(--barW) + 2px)}
 .seg.closed .seg-h::before{transform:rotate(-45deg)}
 .seg.closed .seg-b{display:none}
 .seg.closed .seg-h{border-bottom-color:transparent}
-body.me .seg.notmine{opacity:.6}
+body.me .seg.notmine{opacity:.45}
+body.me .off{opacity:.4}
 body.me .seg.notmine .seg-who::after{content:"（沒有你的台詞）"}
 .hc{display:inline-flex;align-items:center;justify-content:center;height:22px;min-width:22px;border-radius:999px;color:#fff;font-weight:700;font-size:13px;line-height:1;padding:0 7px 1px;margin-right:4px;vertical-align:middle}
 .chip .dot{flex:none;width:9px;height:9px;margin:0;top:0}
@@ -188,7 +189,7 @@ body.print .seg-h{cursor:default;padding-right:0!important}
 body.print .facts{font-size:10pt;break-inside:avoid}
 body.print .use{font-size:10pt;line-height:1.4}
 body.print .usebar{font-size:9.5pt;margin-top:3mm}
-body.print .seg.notmine{opacity:1}
+body.print .seg.notmine,body.print .off{opacity:1}
 body.print .seg.notmine .seg-who::after{content:none}
 body.print.me .ln{opacity:1}
 body.print.me .ln.mine{margin:0;padding:2.2mm 1.5mm;border-radius:0;background:var(--pinkBg)}
@@ -382,10 +383,15 @@ function render() {
       ${PRINT ? `<span class="seg-upd">${g.last ? '更新 ' + day(g.last) : ''}</span>` : `<span class="seg-who">${g.who.map(w => `<span class="hc" style="background:${hcOf(w)}">${esc(short(w))}</span>`).join('')}</span>`}</div>
       <div class="seg-b">`;
     if (g.facts.length) h += `<div class="facts">${g.facts.map(r => `<div><b>${esc(r[1])}</b>${/TBD/.test(r[2] || '') || !r[2] ? `<span class="tbd">${esc(r[2] || 'TBD')}</span>` : esc(r[2])}</div>`).join('')}</div>`;
-    for (const it of g.items) {
+    // 選了主持人：某一輪（時間節點以下）完全沒有他的台詞，就把節點與提示一起變淡
+    const offIdx = new Set();
+    if (me) { let grp = null; const flush = () => { if (grp && !grp.mine) grp.idx.forEach(k => offIdx.add(k)); };
+      g.items.forEach((it, k) => { if (it.type === 'use') { flush(); grp = { idx: [k], mine: false }; } else if (grp) { grp.idx.push(k); if (it.type === 'line' && it.who === me) grp.mine = true; } }); flush(); }
+    for (const [k, it] of g.items.entries()) {
       const n = isNew(it.s) ? ' new' : '';
-      if (it.type === 'note') h += `<div class="note">${fmt(it.text)}</div>`;
-      else if (it.type === 'use') h += `<div class="usebar">${esc(it.text)}</div>`;
+      const off = offIdx.has(k) ? ' off' : '';
+      if (it.type === 'note') h += `<div class="note${off}">${fmt(it.text)}</div>`;
+      else if (it.type === 'use') h += `<div class="usebar${off}">${esc(it.text)}</div>`;
       else if (it.type === 'line') h += `<div class="ln${it.who === me ? ' mine' : ''}${n}" style="--hc:${hcOf(it.who)}"><span class="who">${esc(short(it.who))}</span>${it.use ? `<span class="use">${esc(it.use)}</span>` : ''}<span class="say">${it.use ? `<span class="use use-p">${esc(it.use)}</span>` : ''}${fmtB(it.text, it.bo, it.off)}</span></div>`;
       else if (it.type === 'table') h += tableHTML(it.rows);
       else h += `<p class="p${n}">${fmt(it.text)}</p>`;
