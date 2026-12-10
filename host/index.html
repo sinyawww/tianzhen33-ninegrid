@@ -16,7 +16,7 @@
   --fs:19px;
   /* 可調設計值（?edit=1 面板） */
   --barC:#FE9CB6; --barW:4px; --barX:-16px; --barInset:6px;
-  --kTitle:1.02; --kBar:1; --kSay:1; --kUse:1; --kNote:.92; --kWho:15px;
+  --kTitle:1.02; --kBar:1; --kSay:1; --kUse:1; --kNote:.92; --kWho:16px;
   --noteBg:#F3F4F8; --noteC:#4A5064; --lnPad:10px;
 }
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips .lab{font-size:14px;color:#C9CEEA;align-self:center;flex:none}
-.chip{flex:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:2px 14px;font-size:16px;line-height:30px}
+.chip{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:0 15px 1px;font-size:16px;line-height:1}
 .chip.on{background:var(--pinkUI);border-color:var(--pinkUI);font-weight:700}
 
 /* ---------- 內容 ---------- */
@@ -64,9 +64,9 @@ tr:first-child td{background:var(--navy);color:#fff;font-weight:700;border-color
 .note{position:relative;font-size:.92em;line-height:1.65;color:#4A5064;background:#F3F4F8;border-radius:10px;padding:10px 40px 10px 14px;margin:8px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .note::after{content:"✕";position:absolute;right:13px;top:9px;font-size:15px;color:#9AA0B5}
 .note::before{content:"提示　＋";display:none}
-body.nonote .note{display:inline-block;font-size:0;padding:0 12px;margin:6px 0 2px;border-radius:999px;line-height:30px}
-body.nonote .note::before{display:inline;font-size:14px;font-weight:700;color:var(--sub)}
-body.nonote .note::after{display:none}
+body.nonote .note{display:inline-flex;align-items:center;gap:4px;height:32px;font-size:0;padding:0 14px 1px;margin:6px 0 2px;border-radius:999px;line-height:1}
+body.nonote .note::before{content:"提示";display:block;font-size:15px;font-weight:700;color:var(--sub)}
+body.nonote .note::after{content:"＋";position:static;display:block;font-size:15px;font-weight:700;color:var(--sub)}
 body.nonote .note *{display:none}
 .ln{position:relative;display:block;padding:var(--lnPad) 0;border-top:1px dashed var(--line)}
 .ln::before{content:"";position:absolute;left:var(--barX);top:var(--barInset);bottom:var(--barInset);width:var(--barW);border-radius:2px;background:var(--barC)}
@@ -77,14 +77,14 @@ body:not(.print) .ln>.use{font-size:calc(var(--kUse)*1em)}
 body:not(.print):not(.nonote) .note{font-size:calc(var(--kNote)*1em);background:var(--noteBg);color:var(--noteC)}
 body:not(.print) .who{font-size:var(--kWho)}
 .ln:first-of-type,.usebar+.ln,.note+.ln{border-top:0}
-.who{display:inline-block;font-weight:700;font-size:15px;color:#fff;background:var(--hc,var(--navy2));border-radius:7px;text-align:center;align-self:start;line-height:26px;padding:0 10px;margin-bottom:2px}
+.who{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;height:28px;font-weight:700;font-size:16px;color:#fff;background:var(--hc,var(--navy2));border-radius:7px;line-height:1;padding:0 10px 1px;margin-bottom:2px}
 .say{display:block;white-space:pre-wrap}
 .ph{color:var(--pinkBtn);background:var(--pinkBg);border-radius:4px;padding:0 2px}
 .p{margin:8px 0}
 .new{position:relative}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pinkUI);vertical-align:middle;position:relative;top:-.18em;margin-left:6px}
-.ln.new .who::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-left:5px;vertical-align:2px}
-.badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pinkUI);border-radius:999px;padding:0 8px;line-height:20px;vertical-align:middle;margin-left:4px}
+.ln.new .who::after{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;margin-left:5px}
+.badge{display:inline-flex;align-items:center;height:22px;font-size:12px;font-weight:700;color:#fff;background:var(--pinkUI);border-radius:999px;padding:0 9px 1px;line-height:1;vertical-align:middle;margin-left:4px}
 
 /* 選了主持人 */
 body.me .ln{opacity:.42}
@@ -98,8 +98,8 @@ body.me .ln.mine::before{background:var(--pinkUI)}
 body.me .seg.notmine{opacity:.6}
 body.me .seg.notmine .seg-who::after{content:"（沒有你的台詞）"}
 .hc{display:inline-block;min-width:1.9em;text-align:center;border-radius:6px;color:#fff;font-weight:700;font-size:13px;line-height:20px;padding:0 4px;margin-right:3px}
-.chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.use{display:inline-block;font-size:1em;font-weight:700;color:var(--hc,var(--pinkBtn));line-height:1.4;margin:0 0 2px 8px;letter-spacing:.02em}
+.chip .dot{flex:none;width:9px;height:9px;margin:0;top:0}
+.use{display:inline-block;font-size:1em;font-weight:700;color:var(--ink);line-height:1.4;margin:0 0 2px 8px;vertical-align:middle;letter-spacing:.02em}
 .use-p{display:none}
 body.print .ln>.use{display:none}
 body.print .use-p{display:inline-block;margin:0 2mm 0 0}
@@ -146,7 +146,7 @@ body.print .seg-b{padding:0}
 body.print .ln{display:grid;grid-template-columns:3.3em 1fr;gap:0 3mm;padding:2.2mm 0;break-inside:avoid;border-top:1px solid #ECEDF2;opacity:1!important;box-shadow:none}
 body.print .ln.new .who::after,body.print .ln::before,body.print .note::after{display:none}
 body.print .note{padding-right:12px;cursor:default}
-body.print .who{display:block;font-size:10.5pt;line-height:1.75;border-radius:5px;padding:0;margin:.2em 0 0}
+body.print .who{display:block;height:auto;text-align:center;font-size:10.5pt;line-height:1.75;border-radius:5px;padding:0;margin:.2em 0 0}
 body.print .say{display:inline}
 body.print .seg-who{width:auto}
 body.print .note{font-size:10pt;break-inside:avoid;background:#F3F4F8}
@@ -455,7 +455,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !P
     ['側邊線位置（負＝往卡片邊）', '--barX', 'range', -16, -16, 8, 1, 'px'],
     ['側邊線上下內縮', '--barInset', 'range', 6, 0, 24, 1, 'px'],
     ['句與句間距', '--lnPad', 'range', 10, 4, 24, 1, 'px'],
-    ['主持人標籤字級', '--kWho', 'range', 15, 12, 24, 1, 'px'],
+    ['主持人標籤字級', '--kWho', 'range', 16, 12, 24, 1, 'px'],
     ['字級（倍數，跟著 A−／A＋ 一起縮放）', null],
     ['卡片標題', '--kTitle', 'range', 1.02, .8, 1.4, .02, ''],
     ['時間節點', '--kBar', 'range', 1, .7, 1.4, .02, ''],
