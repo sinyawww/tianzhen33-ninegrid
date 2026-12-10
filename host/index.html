@@ -51,26 +51,28 @@ td{border:1px solid var(--line);padding:6px 8px;vertical-align:middle}
 tr:first-child td{background:var(--navy);color:#fff;font-weight:700;border-color:var(--navy)}
 
 .seg{background:#fff;border:1px solid var(--line);border-radius:16px;margin:14px 0;scroll-margin-top:150px;overflow:hidden}
-.seg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:12px 16px 10px;background:linear-gradient(#fff,#FBFBFD)}
-.seg-time{font-weight:700;color:var(--pinkUI);font-size:.82em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;padding:12px 16px 10px;background:linear-gradient(#fff,#FBFBFD)}
+.seg-time{font-weight:700;font-size:1.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg-time:not(:empty)::after{content:"・";margin:0 2px}
 .seg-title{font-weight:700;font-size:1.02em;flex:1}
 .seg-who{font-size:13px;color:var(--sub);white-space:nowrap;width:100%}
 .seg-b{padding:6px 16px 12px}
 .note{font-size:.8em;line-height:1.6;color:var(--sub);background:#F3F4F8;border-radius:10px;padding:8px 12px;margin:8px 0}
 body.nonote .note{display:none}
-.ln{display:block;padding:10px 0;border-top:1px dashed var(--line)}
+.ln{display:block;padding:10px 0 10px 12px;border-top:1px dashed var(--line);box-shadow:inset 3px 0 0 var(--hc)}
 .ln:first-of-type,.usebar+.ln,.note+.ln{border-top:0}
 .who{display:inline-block;font-weight:700;font-size:15px;color:#fff;background:var(--hc,var(--navy2));border-radius:7px;text-align:center;align-self:start;line-height:26px;padding:0 10px;margin-bottom:2px}
 .say{display:block;white-space:pre-wrap}
 .ph{color:var(--pinkBtn);background:var(--pinkBg);border-radius:4px;padding:0 2px}
 .p{margin:8px 0}
 .new{position:relative}
-.new::before{content:"";position:absolute;left:-16px;top:6px;bottom:6px;width:4px;border-radius:2px;background:var(--pink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pinkUI);vertical-align:middle;margin-left:6px}
+.ln.new .who::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-left:5px;vertical-align:2px}
 .badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pinkUI);border-radius:999px;padding:0 8px;line-height:20px;vertical-align:middle;margin-left:4px}
 
 /* 選了主持人 */
 body.me .ln{opacity:.42}
-body.me .ln.mine{opacity:1;background:var(--pinkBg);margin:0 -10px;padding:8px 10px;border-radius:10px;border-top-color:transparent}
+body.me .ln.mine{opacity:1;background:var(--pinkBg);margin:0 -10px;padding:8px 10px 8px 14px;border-radius:10px;border-top-color:transparent}
 body.me .ln.mine{box-shadow:inset 3px 0 0 var(--hc)}
 .seg-h{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:40px!important}
 .seg-h::before{content:"";position:absolute;right:16px;top:19px;width:9px;height:9px;border-right:2px solid #9AA0B5;border-bottom:2px solid #9AA0B5;transform:rotate(45deg);transition:transform .2s}
@@ -85,8 +87,8 @@ body.me .seg.notmine .seg-who::after{content:"（沒有你的台詞）"}
 .use-p{display:none}
 body.print .ln>.use{display:none}
 body.print .use-p{display:inline-block;margin:0 2mm 0 0}
-.usebar{font-size:13px;font-weight:700;color:var(--pinkBtn);margin:12px 0 0;display:flex;align-items:center;gap:8px}
-.usebar::before{content:"▶";font-size:.8em}
+.usebar{font-size:1em;font-weight:700;color:var(--ink);margin:14px 0 0;display:flex;align-items:center;gap:8px}
+.usebar::before{content:"▶";font-size:.7em;color:var(--pinkUI)}
 .say b{font-weight:700}
 .facts{background:#FFF7E8;border:1px solid #F3DDB0;border-radius:10px;padding:8px 12px;margin:10px 0 4px;font-size:.8em;line-height:1.6}
 .facts b{color:#8A5A00;font-weight:700;margin-right:4px}
@@ -120,12 +122,13 @@ body.print .sheet{width:148mm;margin:0 auto;background:#fff;box-shadow:0 2px 12p
 body.print .seg{border:0;border-radius:0;margin:0;overflow:visible;break-before:page}
 body.print .seg+.seg{border-top:2px dashed #C8CAD6;margin-top:10mm;padding-top:8mm}
 body.print .seg-h{background:none;border-bottom:2px solid var(--navy);padding:0 0 2mm;margin-bottom:2mm}
-body.print .seg-time{font-size:12pt}
+body.print .seg-time{font-size:15pt}
 body.print .seg-title{font-size:15pt}
 body.print .seg-who{font-size:10pt}
 body.print .seg-upd{font-size:9pt;color:var(--sub);white-space:nowrap}
 body.print .seg-b{padding:0}
-body.print .ln{display:grid;grid-template-columns:3.3em 1fr;gap:0 3mm;padding:2.2mm 0;break-inside:avoid;border-top:1px solid #ECEDF2;opacity:1!important}
+body.print .ln{display:grid;grid-template-columns:3.3em 1fr;gap:0 3mm;padding:2.2mm 0;break-inside:avoid;border-top:1px solid #ECEDF2;opacity:1!important;box-shadow:none}
+body.print .ln.new .who::after{display:none}
 body.print .who{display:block;font-size:10.5pt;line-height:1.75;border-radius:5px;padding:0;margin:.2em 0 0}
 body.print .say{display:inline}
 body.print .seg-who{width:auto}
@@ -335,7 +338,7 @@ function render() {
     const segNew = isNew(g.last);
     const closed = !PRINT && (OPEN[i] === undefined ? !mine : !OPEN[i]);
     h += `<section class="seg${mine ? '' : ' notmine'}${closed ? ' closed' : ''}" id="s${i}" data-i="${i}">
-      <div class="seg-h"><span class="seg-time">${esc(g.time)}</span><span class="seg-title">${esc(g.title)}${segNew && !PRINT ? '<span class="badge">新</span>' : ''}</span>
+      <div class="seg-h"><span class="seg-time">${esc(g.time)}</span><span class="seg-title">${esc(g.title)}${segNew && !PRINT ? '<span class="dot" title="最近有更新"></span>' : ''}</span>
       ${PRINT ? `<span class="seg-upd">${g.last ? '更新 ' + day(g.last) : ''}</span>` : `<span class="seg-who">${g.who.map(w => `<span class="hc" style="background:${hcOf(w)}">${esc(short(w))}</span>`).join('')}</span>`}</div>
       <div class="seg-b">`;
     if (g.facts.length) h += `<div class="facts">${g.facts.map(r => `<div><b>${esc(r[1])}</b>${/TBD/.test(r[2] || '') || !r[2] ? `<span class="tbd">${esc(r[2] || 'TBD')}</span>` : esc(r[2])}</div>`).join('')}</div>`;
@@ -358,7 +361,7 @@ function render() {
   const chips = document.getElementById('chips');
   chips.innerHTML = '<span class="lab">我是</span>' + ['', ...D.hosts].map(w => `<button class="chip${w === ME ? ' on' : ''}" data-w="${esc(w)}">${w ? `<span class="dot" style="background:${hcOf(w)}"></span>${esc(w)}` : '全部'}</button>`).join('');
   document.getElementById('tocList').innerHTML = '<div class="tools"><button data-all="1">全部展開</button><button data-all="0">全部收合</button></div>' + D.segs.map((g, i) =>
-    `<a href="#s${i}" class="${me && !g.who.includes(me) ? 'dim' : ''}"><span class="t">${esc(g.time)}</span><span>${esc(g.title)}${isNew(g.last) ? '<span class="badge">新</span>' : ''}</span></a>`).join('');
+    `<a href="#s${i}" class="${me && !g.who.includes(me) ? 'dim' : ''}"><span class="t">${esc(g.time)}</span><span>${esc(g.title)}${isNew(g.last) ? '<span class="dot"></span>' : ''}</span></a>`).join('');
   document.documentElement.style.setProperty('--foot', `"天鎮 33・桃源光影｜主持稿${me ? '（' + me + '）' : ''}｜列印 ${when(now)}"`);
 }
 
