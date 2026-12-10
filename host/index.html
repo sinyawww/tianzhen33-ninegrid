@@ -472,7 +472,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !P
   const css = () => ':root{\n' + F.filter(f => f[1]).map(f => `  ${f[1]}:${(V[f[1]] ?? f[3])}${f[2] === 'range' ? f[7] : ''};`).join('\n') + '\n}';
   const st = document.createElement('style'); st.textContent = `
 #tw{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid #E3E4E9;box-shadow:0 -6px 20px rgba(15,26,85,.18);max-height:55vh;overflow:auto;padding:10px 14px 18px;font-size:14px;display:none}
-#tw.on{display:block}#tw h4{margin:12px 0 4px;font-size:13px;color:#C1436E}
+#tw.on{display:block}#tw.on~#twBtn{display:none}#tw input{accent-color:#DF5A85}#tw h4{margin:12px 0 4px;font-size:13px;color:#C1436E}
 #tw label{display:grid;grid-template-columns:1fr 120px 46px;align-items:center;gap:8px;padding:3px 0;color:#1B2240}
 #tw input[type=range]{width:120px}#tw input[type=color]{width:46px;height:28px;border:0;padding:0;background:none;grid-column:2}
 #tw output{font-variant-numeric:tabular-nums;color:#5A6070;font-size:12px;text-align:right}
