@@ -245,9 +245,9 @@ body:not(.print) .hc{width:26px;height:26px;min-width:26px;padding:0 0 1px;margi
 body:not(.print) .seg-b{padding:0 20px 18px}
 body:not(.print) .info>summary{padding:16px 20px}
 body:not(.print) .info .in{padding:0 20px 16px}
-body:not(.print):not(.nonote) .note{border-radius:14px;padding:12px 40px 12px 44px}
+body:not(.print):not(.nonote) .note{border-radius:14px;padding:12px 16px 12px 44px;cursor:default}
 body:not(.print):not(.nonote) .note::before{content:"";display:block;position:absolute;left:16px;top:17px;width:18px;height:18px;background:no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7085' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E")}
-body:not(.print):not(.nonote) .note::after{top:12px}
+body:not(.print) .note::after{display:none}
 body:not(.print) .facts{border-radius:14px}
 body:not(.print) .ln{border-top:0;padding:14px 0 6px}
 body:not(.print) .ln::before{display:none}
@@ -257,6 +257,23 @@ body:not(.print) .ln>.use{margin-left:8px}
 body:not(.print) .say{margin-top:6px;line-height:1.8}
 /* 選了自己：整段淺粉底，左右跟提示區切齊 */
 body.me:not(.print) .ln.mine{background:var(--pinkBg);border-radius:14px;margin:8px 0;padding:14px 16px 12px}
+/* 資訊區（活動資訊／速覽／變動資訊）：無底色的清單列，箭頭跟環節卡片同一款；表格只留底線 */
+body:not(.print) .info{background:none;box-shadow:none;border-radius:0;margin:0;border-bottom:1px solid #E3E5EC}
+body:not(.print) .info:first-of-type{margin-top:4px}
+body:not(.print) .info>summary{padding:16px 48px 16px 4px;position:relative;font-size:18px;cursor:pointer}
+body:not(.print) .info>summary::after{content:"";position:absolute;right:20px;top:50%;margin-top:-7px;width:9px;height:9px;border-right:2px solid #9AA0B5;border-bottom:2px solid #9AA0B5;transform:rotate(-45deg);transition:transform .2s}
+body:not(.print) .info[open]>summary::after{transform:rotate(45deg);margin-top:-8px}
+body:not(.print) .info .in{padding:0 4px 18px;font-size:.88em}
+body:not(.print) .info+.seg{margin-top:20px}
+body:not(.print) table{font-size:15px}
+body:not(.print) td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+body:not(.print) td{border:0;border-bottom:1px solid var(--line);padding:9px 10px 9px 0}
+body:not(.print) tr:first-child td{background:none;color:var(--sub);font-size:13px;font-weight:700;border-bottom:1.5px solid #D9DBE3;padding-top:4px}
+/* 往下滑縮小時：回到深藍版 */
+body.compact:not(.print) .top{background:var(--navy);box-shadow:0 2px 10px rgba(15,26,85,.25)}
+body.compact:not(.print) .top h1,body.compact:not(.print) .fsz button{color:#fff}
+body.compact:not(.print) .fsz button+button::before{background:rgba(255,255,255,.3)}
+body.compact:not(.print) .fsz button:active{background:rgba(255,255,255,.15)}
 @media print{
   body.print{background:#fff}
   body.print .ptool{display:none}
@@ -490,14 +507,8 @@ document.getElementById('fsDown').onclick = () => setFS(FS - 2);
     else if (acc < -24) B.classList.remove('compact');  // 往上滑 → 恢復
   };
   window.addEventListener('scroll', onS, { passive: true }); onS(); }
-/* 點提示區＝全部收起；再點「提示」小標＝全部展開（位置不跳） */
-document.addEventListener('click', e => {
-  const nt = e.target.closest('.note'); if (!nt || PRINT) return;
-  const y = nt.getBoundingClientRect().top;
-  const off = document.body.classList.toggle('nonote'); localStorage.setItem(LS('nonote'), off ? '1' : '');
-  window.scrollBy(0, nt.getBoundingClientRect().top - y);
-});
-if (!PRINT && localStorage.getItem(LS('nonote'))) document.body.classList.add('nonote');
+/* 提示區不再提供收合（12/11 Sinya） */
+localStorage.removeItem(LS('nonote'));
 const toc = document.getElementById('toc');
 const tocSet = on => { toc.classList.toggle('on', on); document.body.classList.toggle('tocon', on); };
 document.getElementById('tocBtn').onclick = () => tocSet(!toc.classList.contains('on'));
