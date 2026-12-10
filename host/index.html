@@ -14,6 +14,10 @@
   --navy:#0F1A55; --navy2:#24359A; --pink:#FE9CB6; --pinkUI:#DF5A85; --pinkBtn:#C1436E;
   --pinkBg:#FFF1F4; --pinkBg2:#FFDEE5; --ink:#1B2240; --sub:#5A6070; --line:#E3E4E9; --paper:#FAFAFC;
   --fs:19px;
+  /* 可調設計值（?edit=1 面板） */
+  --barC:#FE9CB6; --barW:4px; --barX:-16px; --barInset:6px;
+  --kTitle:1.02; --kBar:1; --kSay:1; --kUse:1; --kNote:.92; --kWho:15px;
+  --noteBg:#F3F4F8; --noteC:#4A5064; --lnPad:10px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -64,8 +68,14 @@ body.nonote .note{display:inline-block;font-size:0;padding:0 12px;margin:6px 0 2
 body.nonote .note::before{display:inline;font-size:14px;font-weight:700;color:var(--sub)}
 body.nonote .note::after{display:none}
 body.nonote .note *{display:none}
-.ln{position:relative;display:block;padding:10px 0 10px 12px;border-top:1px dashed var(--line);}
-.ln::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--pinkBg2)}
+.ln{position:relative;display:block;padding:var(--lnPad) 0;border-top:1px dashed var(--line)}
+.ln::before{content:"";position:absolute;left:var(--barX);top:var(--barInset);bottom:var(--barInset);width:var(--barW);border-radius:2px;background:var(--barC)}
+body:not(.print) .seg-time,body:not(.print) .seg-title{font-size:calc(var(--kTitle)*1em)}
+body:not(.print) .usebar{font-size:calc(var(--kBar)*1em)}
+body:not(.print) .say{font-size:calc(var(--kSay)*1em)}
+body:not(.print) .ln>.use{font-size:calc(var(--kUse)*1em)}
+body:not(.print):not(.nonote) .note{font-size:calc(var(--kNote)*1em);background:var(--noteBg);color:var(--noteC)}
+body:not(.print) .who{font-size:var(--kWho)}
 .ln:first-of-type,.usebar+.ln,.note+.ln{border-top:0}
 .who{display:inline-block;font-weight:700;font-size:15px;color:#fff;background:var(--hc,var(--navy2));border-radius:7px;text-align:center;align-self:start;line-height:26px;padding:0 10px;margin-bottom:2px}
 .say{display:block;white-space:pre-wrap}
@@ -78,8 +88,8 @@ body.nonote .note *{display:none}
 
 /* 選了主持人 */
 body.me .ln{opacity:.42}
-body.me .ln.mine{opacity:1;background:var(--pinkBg);margin:0 -10px;padding:8px 10px 8px 14px;border-radius:10px;border-top-color:transparent}
-body.me .ln.mine::before{background:var(--pink)}
+body.me .ln.mine{opacity:1;background:var(--pinkBg);margin:0 -10px;padding:8px 10px;border-radius:10px;border-top-color:transparent}
+body.me .ln.mine::before{background:var(--pinkUI)}
 .seg-h{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:40px!important}
 .seg-h::before{content:"";position:absolute;right:16px;top:19px;width:9px;height:9px;border-right:2px solid #9AA0B5;border-bottom:2px solid #9AA0B5;transform:rotate(45deg);transition:transform .2s}
 .seg.closed .seg-h::before{transform:rotate(-45deg)}
@@ -432,6 +442,70 @@ async function load(retry = 1) {
 }
 load();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !PRINT) load(); });
+</script>
+<script>
+/* ---- 調整面板：網址加 ?edit=1 ---- */
+(() => {
+  if (!new URLSearchParams(location.search).has('edit')) return;
+  const KEY = 'host33-tweak';
+  const F = [
+    ['段落與主持人', null],
+    ['側邊線顏色', '--barC', 'color', '#FE9CB6'],
+    ['側邊線粗細', '--barW', 'range', 4, 1, 8, 1, 'px'],
+    ['側邊線位置（負＝往卡片邊）', '--barX', 'range', -16, -16, 8, 1, 'px'],
+    ['側邊線上下內縮', '--barInset', 'range', 6, 0, 24, 1, 'px'],
+    ['句與句間距', '--lnPad', 'range', 10, 4, 24, 1, 'px'],
+    ['主持人標籤字級', '--kWho', 'range', 15, 12, 24, 1, 'px'],
+    ['字級（倍數，跟著 A−／A＋ 一起縮放）', null],
+    ['卡片標題', '--kTitle', 'range', 1.02, .8, 1.4, .02, ''],
+    ['時間節點', '--kBar', 'range', 1, .7, 1.4, .02, ''],
+    ['行動提示', '--kUse', 'range', 1, .7, 1.4, .02, ''],
+    ['台詞', '--kSay', 'range', 1, .8, 1.4, .02, ''],
+    ['提示區', '--kNote', 'range', .92, .7, 1.2, .02, ''],
+    ['提示區', null],
+    ['提示區底色', '--noteBg', 'color', '#F3F4F8'],
+    ['提示區文字色', '--noteC', 'color', '#4A5064'],
+  ];
+  let V = {}; try { V = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const root = document.documentElement.style;
+  const apply = () => F.forEach(f => f[1] && (V[f[1]] !== undefined ? root.setProperty(f[1], V[f[1]] + (f[2] === 'range' ? f[7] : '')) : root.removeProperty(f[1])));
+  const css = () => ':root{\n' + F.filter(f => f[1]).map(f => `  ${f[1]}:${(V[f[1]] ?? f[3])}${f[2] === 'range' ? f[7] : ''};`).join('\n') + '\n}';
+  const st = document.createElement('style'); st.textContent = `
+#tw{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid #E3E4E9;box-shadow:0 -6px 20px rgba(15,26,85,.18);max-height:55vh;overflow:auto;padding:10px 14px 18px;font-size:14px;display:none}
+#tw.on{display:block}#tw h4{margin:12px 0 4px;font-size:13px;color:#C1436E}
+#tw label{display:grid;grid-template-columns:1fr 120px 46px;align-items:center;gap:8px;padding:3px 0;color:#1B2240}
+#tw input[type=range]{width:120px}#tw input[type=color]{width:46px;height:28px;border:0;padding:0;background:none;grid-column:2}
+#tw output{font-variant-numeric:tabular-nums;color:#5A6070;font-size:12px;text-align:right}
+#tw .bt{display:flex;gap:8px;position:sticky;top:-10px;background:#fff;padding:4px 0 6px}
+#tw .bt button{flex:1;height:38px;border-radius:10px;border:1px solid #E3E4E9;background:#fff;font-size:14px}
+#tw .bt button.p{background:#DF5A85;border-color:#DF5A85;color:#fff;font-weight:700}
+#twBtn{position:fixed;left:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:61;height:50px;padding:0 18px;border-radius:999px;border:0;background:#0F1A55;color:#fff;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(15,26,85,.35)}`;
+  document.head.appendChild(st);
+  const box = document.createElement('div'); box.id = 'tw';
+  box.innerHTML = '<div class="bt"><button class="p" id="twCopy">複製設定</button><button id="twReset">全部重設</button><button id="twClose">收起</button></div>' +
+    F.map((f, i) => f[1] ? (f[2] === 'color'
+      ? `<label>${f[0]}<input type="color" data-i="${i}" value="${V[f[1]] ?? f[3]}"><output></output></label>`
+      : `<label>${f[0]}<input type="range" data-i="${i}" min="${f[4]}" max="${f[5]}" step="${f[6]}" value="${V[f[1]] ?? f[3]}"><output>${V[f[1]] ?? f[3]}${f[7]}</output></label>`) : `<h4>${f[0]}</h4>`).join('');
+  document.body.appendChild(box);
+  const btn = document.createElement('button'); btn.id = 'twBtn'; btn.textContent = '調整'; document.body.appendChild(btn);
+  btn.onclick = () => box.classList.toggle('on');
+  box.querySelector('#twClose').onclick = () => box.classList.remove('on');
+  box.addEventListener('input', e => {
+    const i = e.target.dataset.i; if (i === undefined) return; const f = F[i];
+    V[f[1]] = f[2] === 'range' ? +e.target.value : e.target.value;
+    if (f[2] === 'range') e.target.nextElementSibling.textContent = e.target.value + f[7];
+    localStorage.setItem(KEY, JSON.stringify(V)); apply();
+  });
+  box.querySelector('#twReset').onclick = () => { V = {}; localStorage.removeItem(KEY); apply();
+    box.querySelectorAll('input').forEach(n => { const f = F[n.dataset.i]; n.value = f[3]; if (f[2] === 'range') n.nextElementSibling.textContent = f[3] + f[7]; }); };
+  box.querySelector('#twCopy').onclick = async e => {
+    const t = css();
+    try { await navigator.clipboard.writeText(t); e.target.textContent = '已複製，貼給 Claude'; }
+    catch (_) { prompt('複製下面這段', t); }
+    setTimeout(() => e.target.textContent = '複製設定', 2500);
+  };
+  apply();
+})();
 </script>
 </body>
 </html>
