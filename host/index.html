@@ -89,7 +89,7 @@ body:not(.print) .ln>.use{font-size:calc(var(--kUse)*1em)}
 body:not(.print):not(.nonote) .note{font-size:calc(var(--kNote)*1em);background:var(--noteBg);color:var(--noteC)}
 body:not(.print) .who{font-size:var(--kWho)}
 .ln:first-of-type,.usebar+.ln,.note+.ln{border-top:0}
-.who{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;height:28px;font-weight:700;font-size:16px;color:#fff;background:var(--hc,var(--navy2));border-radius:7px;line-height:1;padding:0 10px 1px;margin-bottom:2px}
+.who{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;height:28px;font-weight:700;font-size:16px;color:#fff;background:var(--hc,var(--navy2));border-radius:999px;line-height:1;padding:0 12px 1px;margin-bottom:2px}
 .say{display:block;white-space:pre-wrap}
 .ph{color:var(--pinkBtn);background:var(--pinkBg);border-radius:4px;padding:0 2px}
 .p{margin:8px 0}
@@ -99,9 +99,11 @@ body:not(.print) .who{font-size:var(--kWho)}
 .badge{display:inline-flex;align-items:center;height:22px;font-size:12px;font-weight:700;color:var(--pinkBtn);background:var(--pinkBg2);border-radius:999px;padding:0 9px 1px;line-height:1;vertical-align:middle;margin-left:4px}
 
 /* 選了主持人 */
-body.me .ln{opacity:.42}
-body.me .ln.mine{opacity:1;background:var(--pinkBg);margin:0 -10px;padding:8px 10px;border-radius:10px;border-top-color:transparent}
-body.me .ln.mine::before{background:var(--pinkUI)}
+/* 選了「我是○○」：自己的台詞正常、側邊線加深加粗；別人的變淡、側邊線變灰 */
+body.me .ln{opacity:.4}
+body.me .ln::before{background:#C9CCD6}
+body.me .ln.mine{opacity:1}
+body.me .ln.mine::before{background:var(--pinkUI);width:calc(var(--barW) + 2px)}
 .seg-h{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:40px!important}
 .seg-h::before{content:"";position:absolute;right:16px;top:19px;width:9px;height:9px;border-right:2px solid #9AA0B5;border-bottom:2px solid #9AA0B5;transform:rotate(45deg);transition:transform .2s}
 .seg.closed .seg-h::before{transform:rotate(-45deg)}
@@ -109,7 +111,7 @@ body.me .ln.mine::before{background:var(--pinkUI)}
 .seg.closed .seg-h{border-bottom-color:transparent}
 body.me .seg.notmine{opacity:.6}
 body.me .seg.notmine .seg-who::after{content:"（沒有你的台詞）"}
-.hc{display:inline-block;min-width:1.9em;text-align:center;border-radius:6px;color:#fff;font-weight:700;font-size:13px;line-height:20px;padding:0 4px;margin-right:3px}
+.hc{display:inline-flex;align-items:center;justify-content:center;height:22px;min-width:22px;border-radius:999px;color:#fff;font-weight:700;font-size:13px;line-height:1;padding:0 7px 1px;margin-right:4px;vertical-align:middle}
 .chip .dot{flex:none;width:9px;height:9px;margin:0;top:0}
 .use{display:inline-block;font-size:1em;font-weight:700;color:var(--ink);line-height:1.4;margin:0 0 2px 8px;vertical-align:middle;letter-spacing:.02em}
 .use-p{display:none}
@@ -130,9 +132,10 @@ body.print .use-p{display:inline-block;margin:0 2mm 0 0}
 .toc .pan{position:absolute;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:10px 10px max(16px,env(safe-area-inset-bottom))}
 .toc a{display:flex;gap:12px;padding:10px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:17px}
 .toc a:active{background:var(--pinkBg)}
-.toc a .t{color:var(--pinkUI);font-weight:700;font-variant-numeric:tabular-nums;width:6.2em;flex:none;font-size:15px;padding-top:2px}
+.toc a .t{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;width:6.4em;flex:none}
 .toc a.dim{opacity:.4}
-.fab{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;background:var(--pinkUI);color:#fff;border:0;border-radius:999px;padding:0 20px;height:50px;font-size:17px;font-weight:700;box-shadow:0 6px 18px rgba(193,67,110,.4)}
+.fab{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;background:var(--pinkUI);color:#fff;border:0;border-radius:50%;width:56px;height:56px;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(193,67,110,.4)}
+.fab svg{width:26px;height:26px}
 
 /* ---------- 列印工具列（螢幕上） ---------- */
 .ptool{display:none}
@@ -230,7 +233,7 @@ body.print.write .sheet{padding-right:6mm}
 
 <main><div class="sheet" id="app"><div class="msg">讀取講稿中…</div></div></main>
 
-<button class="fab" id="tocBtn">目錄</button>
+<button class="fab" id="tocBtn" aria-label="目錄"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="toc" id="toc"><div class="pan" id="tocList"></div></div>
 
 <script>
