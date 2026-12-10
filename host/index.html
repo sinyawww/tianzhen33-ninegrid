@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 body:not(.print){padding-top:var(--topH,125px)}
 .top .row{display:flex;align-items:center;gap:8px}
 .top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.04em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top h1 small{font-weight:700;color:var(--pink);margin-left:.5em;font-size:1em}
+.top h1 small{font-weight:700;color:var(--pink);margin-right:.5em;font-size:1em}
 .upd{font-size:13px;color:#C9CEEA;margin-top:2px}
 .upd b{color:inherit;font-weight:400}
 /* 字級：一顆膠囊分兩半，跟主持人膠囊同樣式 */
@@ -129,13 +129,15 @@ body.print .use-p{display:inline-block;margin:0 2mm 0 0}
 .facts{background:#FFF7E8;border:1px solid #F3DDB0;border-radius:10px;padding:8px 12px;margin:10px 0 4px;font-size:.8em;line-height:1.6}
 .facts b{color:#8A5A00;font-weight:700;margin-right:4px}
 .facts .tbd{color:var(--pinkBtn);font-weight:700}
-.tools{display:flex;gap:8px;padding:4px 10px 10px}
-.tools button{flex:1;border:1px solid var(--line);background:#F6F7FA;border-radius:10px;height:40px;font-size:15px}
+.tools{flex:none;display:flex;gap:8px;padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.tools button{flex:1;border:1px solid var(--line);background:#F6F7FA;border-radius:999px;height:40px;font-size:15px;line-height:1;padding-bottom:1px}
 
 /* 目錄 */
 .toc{position:fixed;inset:0;z-index:40;background:rgba(15,26,85,.45);display:none}
 .toc.on{display:block}
-.toc .pan{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:80vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:10px 10px max(16px,env(safe-area-inset-bottom))}
+.toc .pan{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:18px 18px 0 0}
+.toc .lst{flex:1;min-height:0;overflow-y:auto;padding:6px 6px max(16px,env(safe-area-inset-bottom));scrollbar-width:thin;scrollbar-color:#D5D8E0 transparent}
+.toc .lst::-webkit-scrollbar{width:6px}.toc .lst::-webkit-scrollbar-thumb{background:#D5D8E0;border-radius:3px}
 .toc a{display:flex;gap:12px;padding:10px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:17px}
 .toc a:active{background:var(--pinkBg)}
 .toc a .t{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;width:6.4em;flex:none}
@@ -219,7 +221,7 @@ body.print.write .sheet{padding-right:6mm}
 <body>
 <div class="top">
   <div class="row">
-    <h1>主持稿<small>天鎮 33・桃源光影</small></h1>
+    <h1><small>天鎮 33・桃源光影</small>主持稿</h1>
     <div class="fsz"><button id="fsDown" aria-label="字變小">A−</button><button id="fsUp" aria-label="字變大">A＋</button></div>
   </div>
   <div class="upd" id="upd">讀取中…</div>
@@ -396,8 +398,8 @@ function render() {
   document.getElementById('upd').innerHTML = `文件最後修改 <b>${when(DATA.updated)}</b>` + (DATA.cached ? '　<span style="color:#FE9CB6">（離線，顯示上次讀到的版本）</span>' : '');
   const chips = document.getElementById('chips');
   chips.innerHTML = '<span class="lab">我是</span>' + ['', ...D.hosts].map(w => `<button class="chip${w === ME ? ' on' : ''}" data-w="${esc(w)}">${w ? `<span class="dot" style="background:${hcOf(w)}"></span>${esc(w)}` : '全部'}</button>`).join('');
-  document.getElementById('tocList').innerHTML = '<div class="tools"><button data-all="1">全部展開</button><button data-all="0">全部收合</button></div>' + D.segs.map((g, i) =>
-    `<a href="#s${i}" class="${me && !g.who.includes(me) ? 'dim' : ''}"><span class="t">${esc(g.time)}</span><span>${esc(g.title)}${isNew(g.last) ? '<span class="dot"></span>' : ''}</span></a>`).join('');
+  document.getElementById('tocList').innerHTML = '<div class="tools"><button data-all="1">全部展開</button><button data-all="0">全部收合</button></div><div class="lst">' + D.segs.map((g, i) =>
+    `<a href="#s${i}" class="${me && !g.who.includes(me) ? 'dim' : ''}"><span class="t">${esc(g.time)}</span><span>${esc(g.title)}${isNew(g.last) ? '<span class="dot"></span>' : ''}</span></a>`).join('') + '</div>';
   document.documentElement.style.setProperty('--foot', `"天鎮 33・桃源光影｜主持稿${me ? '（' + me + '）' : ''}｜列印 ${when(now)}"`);
 }
 
