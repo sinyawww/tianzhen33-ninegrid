@@ -16,7 +16,7 @@
   --fs:19px;
   /* 可調設計值（?edit=1 面板） */
   --barC:#FE9CB6; --barW:4px; --barX:-16px; --barInset:6px;
-  --kTitle:1.02; --kBar:1; --kSay:1; --kUse:1; --kNote:.92; --kWho:16px;
+  --kTitle:1.2; --kBar:1; --kSay:1; --kUse:1; --kNote:.92; --kWho:16px;
   --noteBg:#F3F4F8; --noteC:#4A5064; --lnPad:10px;
 }
 *{box-sizing:border-box}
@@ -80,7 +80,11 @@ tr:first-child td{background:var(--navy);color:#fff;font-weight:700;border-color
 .seg-time{font-weight:700;font-size:1.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg-time:not(:empty)::after{content:"・";margin:0 2px}
 .seg-title{font-weight:700;font-size:1.02em;flex:1}
-.seg-who{font-size:13px;color:var(--sub);white-space:nowrap;width:100%}
+.seg-who{font-size:13px;color:var(--sub);white-space:nowrap}
+/* 卡片標題：環節名稱為主，第二列＝時間＋主持人 */
+.seg-meta{display:flex;align-items:center;gap:10px;width:100%;margin-top:4px}
+.seg-tm{font-size:15px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg-title{line-height:1.4}
 .seg-b{padding:6px 16px 12px}
 .note{position:relative;font-size:.92em;line-height:1.65;color:#4A5064;background:#F3F4F8;border-radius:10px;padding:10px 40px 10px 14px;margin:8px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .note::after{content:"✕";position:absolute;right:13px;top:9px;font-size:15px;color:#9AA0B5}
@@ -114,7 +118,7 @@ body.me .ln::before{background:#C9CCD6}
 body.me .ln.mine{opacity:1}
 body.me .ln.mine::before{background:var(--pinkUI);width:calc(var(--barW) + 2px)}
 .seg-h{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:40px!important}
-.seg-h::before{content:"";position:absolute;right:16px;top:19px;width:9px;height:9px;border-right:2px solid #9AA0B5;border-bottom:2px solid #9AA0B5;transform:rotate(45deg);transition:transform .2s}
+.seg-h::before{content:"";position:absolute;right:16px;top:22px;width:9px;height:9px;border-right:2px solid #9AA0B5;border-bottom:2px solid #9AA0B5;transform:rotate(45deg);transition:transform .2s}
 .seg.closed .seg-h::before{transform:rotate(-45deg)}
 .seg.closed .seg-b{display:none}
 .seg.closed .seg-h{border-bottom-color:transparent}
@@ -391,8 +395,10 @@ function render() {
     const segNew = isNew(g.last);
     const closed = !PRINT && (OPEN[i] === undefined ? !mine : !OPEN[i]);
     h += `<section class="seg${mine ? '' : ' notmine'}${closed ? ' closed' : ''}" id="s${i}" data-i="${i}">
-      <div class="seg-h"><span class="seg-time">${esc(g.time)}</span><span class="seg-title">${esc(g.title)}${segNew && !PRINT ? '<span class="dot" title="最近有更新"></span>' : ''}</span>
-      ${PRINT ? `<span class="seg-upd">${g.last ? '更新 ' + day(g.last) : ''}</span>` : `<span class="seg-who">${g.who.map(w => `<span class="hc" style="background:${hcOf(w)}">${esc(short(w))}</span>`).join('')}</span>`}</div>
+      ${PRINT ? `<div class="seg-h"><span class="seg-time">${esc(g.time)}</span><span class="seg-title">${esc(g.title)}</span>
+      <span class="seg-upd">${g.last ? '更新 ' + day(g.last) : ''}</span></div>`
+      : `<div class="seg-h"><span class="seg-title">${esc(g.title)}${segNew ? '<span class="dot" title="最近有更新"></span>' : ''}</span>
+      <div class="seg-meta"><span class="seg-tm">${esc(g.time)}</span><span class="seg-who">${g.who.map(w => `<span class="hc" style="background:${hcOf(w)}">${esc(short(w))}</span>`).join('')}</span></div></div>`}
       <div class="seg-b">`;
     if (g.facts.length) h += `<div class="facts">${g.facts.map(r => `<div><b>${esc(r[1])}</b>${/TBD/.test(r[2] || '') || !r[2] ? `<span class="tbd">${esc(r[2] || 'TBD')}</span>` : esc(r[2])}</div>`).join('')}</div>`;
     // 選了主持人：某一輪（時間節點以下）完全沒有他的台詞，就把節點與提示一起變淡
@@ -514,7 +520,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !P
     ['句與句間距', '--lnPad', 'range', 10, 4, 24, 1, 'px'],
     ['主持人標籤字級', '--kWho', 'range', 16, 12, 24, 1, 'px'],
     ['字級（倍數，跟著 A−／A＋ 一起縮放）', null],
-    ['卡片標題', '--kTitle', 'range', 1.02, .8, 1.4, .02, ''],
+    ['卡片標題', '--kTitle', 'range', 1.2, .8, 1.4, .02, ''],
     ['時間節點', '--kBar', 'range', 1, .7, 1.4, .02, ''],
     ['行動提示', '--kUse', 'range', 1, .7, 1.4, .02, ''],
     ['台詞', '--kSay', 'range', 1, .8, 1.4, .02, ''],
