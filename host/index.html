@@ -33,6 +33,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .upd b{color:inherit;font-weight:400}
 .ibtn{background:rgba(255,255,255,.12);border:0;border-radius:10px;color:#fff;height:36px;min-width:40px;padding:0 10px;font-size:15px}
 .ibtn:active{background:rgba(255,255,255,.25)}
+/* 往下滑：導航列縮小，只留標題、字級、主持人 */
+.top,.top h1,.ibtn,.chip,.upd,.chips{transition:all .2s ease}
+.upd{max-height:24px;overflow:hidden}
+body.compact .top{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}
+body.compact .top h1{font-size:16px}
+body.compact .top h1 small{display:none}
+body.compact .upd{max-height:0;margin:0;opacity:0}
+body.compact .ibtn{height:30px;min-width:34px;font-size:13px;border-radius:8px}
+body.compact .chips{padding-top:6px}
+body.compact .chips .lab{display:none}
+body.compact .chip{height:30px;font-size:14px;padding:0 12px 1px}
+body.print.compact .top{display:none}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips .lab{font-size:14px;color:#C9CEEA;align-self:center;flex:none}
@@ -55,7 +67,7 @@ td{border:1px solid var(--line);padding:6px 8px;vertical-align:middle}
 tr:first-child td{background:var(--navy);color:#fff;font-weight:700;border-color:var(--navy)}
 
 .seg{background:#fff;border:1px solid var(--line);border-radius:16px;margin:14px 0;scroll-margin-top:150px;overflow:hidden}
-.seg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;padding:12px 16px 10px;background:linear-gradient(#fff,#FBFBFD)}
+.seg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;padding:12px 16px 10px;background:#fff}
 .seg-time{font-weight:700;font-size:1.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg-time:not(:empty)::after{content:"・";margin:0 2px}
 .seg-title{font-weight:700;font-size:1.02em;flex:1}
@@ -84,7 +96,7 @@ body:not(.print) .who{font-size:var(--kWho)}
 .new{position:relative}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pinkUI);vertical-align:middle;position:relative;top:-.18em;margin-left:6px}
 .ln.new .who::after{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;margin-left:5px}
-.badge{display:inline-flex;align-items:center;height:22px;font-size:12px;font-weight:700;color:#fff;background:var(--pinkUI);border-radius:999px;padding:0 9px 1px;line-height:1;vertical-align:middle;margin-left:4px}
+.badge{display:inline-flex;align-items:center;height:22px;font-size:12px;font-weight:700;color:var(--pinkBtn);background:var(--pinkBg2);border-radius:999px;padding:0 9px 1px;line-height:1;vertical-align:middle;margin-left:4px}
 
 /* 選了主持人 */
 body.me .ln{opacity:.42}
@@ -104,7 +116,7 @@ body.me .seg.notmine .seg-who::after{content:"（沒有你的台詞）"}
 body.print .ln>.use{display:none}
 body.print .use-p{display:inline-block;margin:0 2mm 0 0}
 .usebar{font-size:1em;font-weight:700;color:var(--ink);margin:14px 0 0;display:flex;align-items:center;gap:8px}
-.usebar::before{content:"▶";font-size:.7em;color:var(--pinkUI)}
+.usebar::before{content:"▶";font-size:.7em;color:var(--ink)}
 .say b{font-weight:700}
 .facts{background:#FFF7E8;border:1px solid #F3DDB0;border-radius:10px;padding:8px 12px;margin:10px 0 4px;font-size:.8em;line-height:1.6}
 .facts b{color:#8A5A00;font-weight:700;margin-right:4px}
@@ -394,6 +406,9 @@ document.getElementById('app').addEventListener('click', e => {
 function setFS(v) { FS = Math.max(15, Math.min(28, v)); localStorage.setItem(LS('fs'), FS); if (!PRINT) document.documentElement.style.setProperty('--fs', FS + 'px'); }
 document.getElementById('fsUp').onclick = () => setFS(FS + 2);
 document.getElementById('fsDown').onclick = () => setFS(FS - 2);
+/* 往下滑超過 80px 縮小導航列，回到頂端附近才展開（避免來回跳） */
+{ let c = false; const onS = () => { const y = window.scrollY; if (!c && y > 80) { c = true; document.body.classList.add('compact'); } else if (c && y < 16) { c = false; document.body.classList.remove('compact'); } };
+  window.addEventListener('scroll', onS, { passive: true }); onS(); }
 /* 點提示區＝全部收起；再點「提示」小標＝全部展開（位置不跳） */
 document.addEventListener('click', e => {
   const nt = e.target.closest('.note'); if (!nt || PRINT) return;
