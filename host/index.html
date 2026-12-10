@@ -240,15 +240,16 @@ function parse(blocks) {
       continue;
     }
     if (b.k === 'h2' && inScript) {
-      const m = b.t.match(/^([0-9０-９:：–\-~～至 ]+?)[　\s]+(.+)$/);
-      seg = { time: m ? m[1].trim() : '', title: m ? m[2].trim() : b.t, items: [], s: b.s || 0 };
+      const ht = b.t.replace(/^[▶►▸]\s*/, '');
+      const m = ht.match(/^([0-9０-９:：–\-~～至]+)[　\s]+(.+)$/);
+      seg = { time: m ? m[1].trim() : '', title: m ? m[2].trim() : ht, items: [], s: b.s || 0 };
       segs.push(seg); continue;
     }
     if (!h1) { if (b.t) cover.push(b.t); continue; }
     if (inScript && seg) {
       const s = b.s || 0;
       if (b.k === 'table') { seg.items.push({ type: 'table', rows: b.rows, s }); continue; }
-      const u = b.t.match(/^[［\[]([^］\]]{1,12})[］\]]$/);
+      const u = b.t.match(/^[［\[]([^］\]]{1,14})[］\]]$/) || b.t.match(/^[▶►▸]\s*(.{1,20})$/);
       if (u) { seg.items.push({ type: 'use', text: u[1], s }); continue; }
       if (/^【/.test(b.t)) { seg.items.push({ type: 'note', text: b.t.replace(/^【執行提示】\s*/, ''), s }); continue; }
       const m = b.t.match(LINE);
@@ -256,7 +257,7 @@ function parse(blocks) {
         const t = m[2].match(/^[［\[]([^］\]]{1,12})[］\]]\s*(.*)$/s);
         seg.items.push({ type: 'line', who: m[1], text: t ? t[2] : m[2], use: t ? t[1] : '', s });
       }
-      else seg.items.push({ type: 'p', text: b.t, s });
+      else if (b.t.trim()) seg.items.push({ type: 'note', text: b.t, s });
     } else if (info) {
       info.items.push(b);
     }
