@@ -29,15 +29,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{position:fixed;left:0;right:0;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px max(14px,calc((100% - 736px)/2)) 12px;padding-top:max(12px,env(safe-area-inset-top));box-shadow:0 2px 10px rgba(15,26,85,.25)}
 body:not(.print){padding-top:var(--topH,125px)}
 .top .row{display:flex;align-items:center;gap:8px}
-.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.04em;line-height:1.3;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{font-size:21px;margin:0;font-weight:700;letter-spacing:.04em;line-height:1.3;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top h1 small{font-weight:700;color:var(--pink);margin-right:.5em;font-size:1em}
 .upd{font-size:13px;color:#C9CEEA;margin-top:4px;line-height:1.4}
 .upd b{color:inherit;font-weight:400}
 /* 字級：一顆膠囊分兩半，跟主持人膠囊同樣式 */
-.fsz{flex:none;display:inline-flex;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
-.fsz button{background:none;border:0;color:#fff;padding:0 13px 1px;font-size:15px;line-height:1;display:inline-flex;align-items:center}
-.fsz button+button{border-left:1px solid rgba(255,255,255,.25)}
-.fsz button:active{background:rgba(255,255,255,.18)}
+/* 字級：無外框圖示，中間短分隔線（高度約等於圖示 A 的字高） */
+.fsz{flex:none;display:inline-flex;height:34px}
+.fsz button{position:relative;background:none;border:0;color:#fff;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.fsz button svg{display:block}
+.fsz button+button::before{content:"";position:absolute;left:0;top:50%;width:1px;height:14px;margin-top:-7px;background:rgba(255,255,255,.3)}
+.fsz button:active{background:rgba(255,255,255,.15)}
 /* 往下滑：導航列縮小，只留標題、字級、主持人；往上滑就恢復 */
 .top,.top h1,.fsz,.fsz button,.chip,.upd,.row2{transition:all .2s ease}
 .upd{max-height:24px;overflow:hidden}
@@ -45,8 +47,7 @@ body.compact .top{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8
 body.compact .top h1{font-size:16px}
 body.compact .top h1 small{display:none}
 body.compact .upd{max-height:0;margin:0;opacity:0}
-body.compact .fsz{height:30px}
-body.compact .fsz button{font-size:13px;padding:0 11px 1px}
+body.compact .fsz{display:none}
 body.compact .row2{padding-top:6px}
 body.compact .chips .lab{display:none}
 body.compact .chip{height:30px;font-size:14px;padding:0 12px 1px}
@@ -223,11 +224,13 @@ body.print.write .sheet{padding-right:6mm}
 </head>
 <body>
 <div class="top">
-  <h1><small>天鎮 33・桃源光影</small>主持稿</h1>
-  <div class="upd" id="upd">讀取中…</div>
+  <div class="row">
+    <h1>主持稿</h1>
+    <div class="fsz"><button id="fsDown" aria-label="字變小"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 8.5 5l6 15M4.9 14.5h7.2"/><path d="M16.5 7.5h6"/></svg></button><button id="fsUp" aria-label="字變大"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 8.5 5l6 15M4.9 14.5h7.2"/><path d="M16.5 7.5h6M19.5 4.5v6"/></svg></button></div>
+  </div>
+  <div class="upd" id="upd">天鎮 33・桃源光影｜讀取中…</div>
   <div class="row2">
     <div class="chips" id="chips"></div>
-    <div class="fsz"><button id="fsDown" aria-label="字變小">A−</button><button id="fsUp" aria-label="字變大">A＋</button></div>
   </div>
 </div>
 
@@ -403,7 +406,7 @@ function render() {
   document.getElementById('app').innerHTML = h;
 
   // 頂部
-  document.getElementById('upd').innerHTML = `文件最後修改 <b>${when(DATA.updated)}</b>` + (DATA.cached ? '　<span style="color:#FE9CB6">（離線，顯示上次讀到的版本）</span>' : '');
+  document.getElementById('upd').innerHTML = `天鎮 33・桃源光影｜文件更新 <b>${when(DATA.updated)}</b>` + (DATA.cached ? '　<span style="color:#FE9CB6">（離線，顯示上次讀到的版本）</span>' : '');
   const chips = document.getElementById('chips');
   chips.innerHTML = '<span class="lab">我是</span>' + ['', ...D.hosts].map(w => `<button class="chip${w === ME ? ' on' : ''}" data-w="${esc(w)}">${w ? `<span class="dot" style="background:${hcOf(w)}"></span>${esc(w)}` : '全部'}</button>`).join('');
   document.getElementById('tocList').innerHTML = '<div class="tools"><button data-all="1">全部展開</button><button data-all="0">全部收合</button></div><div class="lst">' + D.segs.map((g, i) =>
