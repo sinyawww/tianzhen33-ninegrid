@@ -40,17 +40,17 @@ body:not(.print){padding-top:var(--topH,125px)}
 .fsz button svg{display:block}
 .fsz button+button::before{content:"";position:absolute;left:0;top:50%;width:1px;height:14px;margin-top:-7px;background:rgba(255,255,255,.3)}
 .fsz button:active{background:rgba(255,255,255,.15)}
-/* 往下滑：導航列縮小，只留標題、字級、主持人；往上滑就恢復 */
+/* 往下滑：導航列縮小，只留「主持稿」和字級；往上滑就恢復 */
 .top,.top h1,.fsz,.fsz button,.chip,.upd,.row2{transition:all .2s ease}
-.upd{max-height:24px;overflow:hidden}
+.upd{max-height:60px;overflow:hidden}
+.row2{max-height:60px;overflow:hidden}
 body.compact .top{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
 body.compact .top h1{font-size:16px}
 body.compact .top h1 small{display:none}
 body.compact .upd{max-height:0;margin:0;opacity:0}
-body.compact .fsz{display:none}
+body.compact .fsz{height:30px}
+body.compact .row2{max-height:0;padding-top:0;opacity:0;pointer-events:none}
 body.compact .row2{padding-top:6px}
-body.compact .chips .lab{display:none}
-body.compact .chip{height:30px;font-size:14px;padding:0 12px 1px}
 body.print.compact .top{display:none}
 /* 第二列：主持人膠囊（可左右滑）＋字級膠囊固定在右邊，按鈕跟按鈕同一列對齊 */
 .row2{display:flex;align-items:center;gap:10px;padding-top:10px}
@@ -406,7 +406,7 @@ function render() {
   document.getElementById('app').innerHTML = h;
 
   // 頂部
-  document.getElementById('upd').innerHTML = `天鎮 33・桃源光影｜文件更新 <b>${when(DATA.updated)}</b>` + (DATA.cached ? '　<span style="color:#FE9CB6">（離線，顯示上次讀到的版本）</span>' : '');
+  document.getElementById('upd').innerHTML = `天鎮 33・桃源光影｜文件更新 <b>${when(DATA.updated)}</b>` + (DATA.cached ? '<span style="color:#FE9CB6">・離線</span>' : '');
   const chips = document.getElementById('chips');
   chips.innerHTML = '<span class="lab">我是</span>' + ['', ...D.hosts].map(w => `<button class="chip${w === ME ? ' on' : ''}" data-w="${esc(w)}">${w ? `<span class="dot" style="background:${hcOf(w)}"></span>${esc(w)}` : '全部'}</button>`).join('');
   document.getElementById('tocList').innerHTML = '<div class="tools"><button data-all="1">全部展開</button><button data-all="0">全部收合</button></div><div class="lst">' + D.segs.map((g, i) =>
