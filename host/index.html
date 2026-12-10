@@ -232,6 +232,7 @@ function parse(blocks) {
   const cover = [], infos = [], segs = [];
   let h1 = null, info = null, seg = null, inScript = false;
   for (const b of blocks) {
+    if (typeof b.t === 'string') b.t = b.t.replace(/[\u000b\r]/g, '\n');
     if (b.k === 'h1') {
       h1 = b.t; inScript = /主持稿|流程|台詞/.test(b.t) && !/速覽|小抄|確認|依據/.test(b.t);
       seg = null; info = null;
