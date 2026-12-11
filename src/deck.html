@@ -768,7 +768,8 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .tpB .pl i{font-style:normal;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:26px;color:#FFC4D8;box-shadow:inset 0 0 0 2px rgba(255,196,216,.55);background:#1C2160}
 .tpB .pl b{font-family:var(--serif);font-weight:900;font-size:38px;letter-spacing:.04em;color:#FFF4F8}
 .tpB .pl s{display:inline-block;text-decoration:none;font-size:24px;line-height:1;color:#FFD9E6;transition:font-size .5s,color .5s,text-shadow .5s}
-/* 引導線：R1 → R2 → R3 */
+/* 引導線：R1 → R2 → R3（12/12 Sinya：依序出現就夠，箭頭線拿掉） */
+.tpB .gl{display:none!important}
 .tpB .gl{position:absolute;top:47px;height:3px;z-index:1;border-radius:2px;background:linear-gradient(90deg,rgba(255,196,216,.25),#FE9CB6);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.5,0,.3,1)}
 .tpB .gl::after{content:"";position:absolute;right:-2px;top:-7px;width:14px;height:14px;border-top:3px solid #FE9CB6;border-right:3px solid #FE9CB6;transform:rotate(45deg);filter:drop-shadow(0 0 6px rgba(254,156,182,.9))}
 .tpB .gl.on{transform:none}
