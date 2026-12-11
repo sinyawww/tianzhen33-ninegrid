@@ -46,7 +46,7 @@ body.compact .hd{max-height:0;opacity:0;padding-top:0;pointer-events:none}
 .skin-c .hd .theme{display:none}
 .hd .upd{font-size:14px;color:var(--sub);margin-top:8px;padding-bottom:2px;letter-spacing:.04em;line-height:1.4}
 .skin-c .hd .upd{font-size:13px;letter-spacing:.02em;white-space:nowrap}
-.skin-c .hd .upd::before{content:"天鎮 33・桃源光影　";letter-spacing:.04em}
+
 .chips{display:flex;margin-top:12px;border:1px solid var(--line);background:#fff}
 .chip{flex:1;min-width:0;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;line-height:1;padding:0 2px 1px;color:var(--ink);white-space:nowrap}
 .chip+.chip{border-left:1px solid var(--line)}
@@ -59,7 +59,7 @@ body.compact .hd{max-height:0;opacity:0;padding-top:0;pointer-events:none}
 .skin-c .chip i{border-radius:50%;width:6px;height:6px}
 .skin-c .chip.on{border-color:var(--chipOn)}
 /* 環節分頁（永遠跟著頂部） */
-.tabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px var(--padX) 0;margin-top:6px;border-bottom:1px solid var(--line);scroll-behavior:smooth}
+.tabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px var(--padX) 0 calc(var(--padX) - 10px);margin-top:6px;border-bottom:1px solid var(--line);scroll-behavior:smooth}
 .tabs::-webkit-scrollbar{display:none}
 body.compact .tabs{margin-top:0}
 .tab{flex:none;height:46px;border:0;background:none;padding:0 10px 1px;font-size:16px;line-height:1;color:var(--sub);letter-spacing:var(--track);position:relative;white-space:nowrap}
@@ -233,12 +233,41 @@ body.me .off{opacity:.4}
 .tset span{flex:none;width:5.5em;font-size:14px;color:var(--sub)}
 .tset button{flex:1;height:44px;border:1px solid var(--line);background:#fff;font-size:15px;line-height:1;padding-bottom:1px}
 .tset button.on{background:var(--chipOn);border-color:var(--chipOn);color:#fff;font-weight:700}
+
+/* ---- 12/12：右上裝飾字、台詞標籤＋縮排、大時間節點、現在 ---- */
+.mark{display:flex;align-items:center;gap:7px;color:var(--navy);flex:none}
+.mark .n33{font-size:38px;font-weight:400;line-height:.8;letter-spacing:-.02em;color:var(--pinkBtn);padding-bottom:2px}
+.mark .mt{font-size:11.5px;font-weight:700;line-height:1.35;letter-spacing:.24em}
+.skin-c .mark{color:#5A5650}.skin-c .mark .n33{color:#9A3356;font-weight:400}.skin-c .mark .mt{font-weight:500}
+.hd1 .hd{padding-top:16px}
+.tgs{display:none;gap:6px;flex-wrap:wrap}
+.tg{display:inline-flex;align-items:center;height:28px;padding:0 10px 1px;font-size:15px;font-weight:700;line-height:1;letter-spacing:.04em;background:#ECEEF6;color:var(--navy)}
+.skin-c .tg{background:none;border:1px solid #CFC9BD;color:#4A4844;font-weight:500;height:28px}
+.ln4 .who{font-size:1em}
+.ln4 .who .nm,.ln4 .who .use{display:none}
+.ln4 .tgs{display:inline-flex}
+.ln4 .say{padding-left:36px;margin-top:8px}
+.skin-c.ln4 .say{padding-left:34px}
+.ln4 .who .av{width:28px;height:28px}
+body.me.ln4 .ln.mine .tg{background:#fff}
+.tn2 .usebar{gap:10px;margin:22px 0 4px;letter-spacing:0}
+.tn2 .usebar::before{width:4px;height:24px;background:var(--pinkUI)}
+.tn2 .usebar .ut{font-size:24px;font-weight:500;color:var(--navy);line-height:1;letter-spacing:.02em}
+.tn2 .usebar .ul{font-size:15px;font-weight:700;color:var(--sub);letter-spacing:.12em}
+.tn2 .usebar::after{content:"";flex:1;height:1px;background:var(--line2);margin-left:4px}
+.skin-c.tn2 .usebar::before{display:none}
+.skin-c.tn2 .usebar .ut{color:var(--lab);font-size:22px}
+.skin-c.tn2 .usebar .ul{font-weight:500;letter-spacing:.2em}
+.usebar.now .ul::after{content:"現在";display:inline-flex;align-items:center;height:22px;padding:0 8px 1px;margin-left:8px;background:var(--pinkUI);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;line-height:1;vertical-align:2px}
+.usebar.now .ut{color:var(--pinkBtn)!important}
+.tab.now{color:var(--pinkBtn)}
+.tab.now::before{content:"現在";display:inline-flex;align-items:center;height:18px;padding:0 5px 1px;margin-right:5px;background:var(--pinkUI);color:#fff;font-size:11px;font-weight:700;line-height:1;vertical-align:2px;letter-spacing:.06em}
 </style>
 </head>
 <body class="skin-a">
 <div class="top" id="top">
   <div class="hd" id="hd">
-    <div class="r1"><h1>主持稿</h1><div class="theme">天鎮 33・桃源光影</div></div>
+    <div class="r1"><h1>主持稿</h1><div class="mark" aria-label="天鎮 33・桃源光影"><span class="n33 num">33</span><span class="mt">天鎮<br>桃源光影</span></div></div>
     <div class="upd" id="upd">讀取中…</div>
   </div>
   <nav class="tabs" id="tabs" aria-label="環節"></nav>
@@ -261,9 +290,9 @@ const qs = new URLSearchParams(location.search);
 const SRC = qs.get('api') || qs.get('src') || API;
 const LS = k => 'host33-' + k;          // 講稿快取跟正式頁共用
 const LT = k => 'host33try-' + k;       // 試玩頁自己的設定
-let DATA = null, D = null, OPEN = {};
+let DATA = null, D = null, OPEN = {}, NOWSEG = -1;
 let ME = qs.get('me') ?? (localStorage.getItem(LT('me')) || '');
-let FS = +localStorage.getItem(LT('fs')) || 19;
+let FS = +localStorage.getItem(LT('fs2')) || 18;
 let SKIN = (qs.get('skin') || localStorage.getItem(LT('skin')) || 'a').toLowerCase() === 'c' ? 'c' : 'a';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -351,7 +380,20 @@ function render() {
   let h = '';
   // 頁首資訊列（點了從底部面板打開）
   /* 頁首的資訊列、我是按鈕已整併到底部膠囊（12/11 Sinya） */
+  /* 現在進行到哪：活動當天用手機時間；試玩用 ?now=13:25 */
+  const toMin = t => { const m = String(t).match(/(\d{1,2})[:：](\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+  const NOWQ = qs.get('now'); const dt = new Date();
+  const nowMin = NOWQ ? toMin(NOWQ) : (dt.getFullYear() === 2027 && dt.getMonth() === 0 && dt.getDate() === 24 ? dt.getHours() * 60 + dt.getMinutes() : null);
+  let nowSeg = -1, nowRound = '';
+  if (nowMin !== null) D.segs.forEach((g, i) => {
+    const ts = String(g.time).match(/\d{1,2}[:：]\d{2}/g) || []; const a = toMin(ts[0]), z = toMin(ts[1] || ts[0]);
+    if (a === null || nowMin < a || nowMin >= z) return; nowSeg = i;
+    const rs = g.items.map((it, k) => it.type === 'use' ? [k, toMin(it.text)] : null).filter(r => r && r[1] !== null);
+    rs.forEach(([k, t], j) => { const e = j + 1 < rs.length ? rs[j + 1][1] : z; if (nowMin >= t && nowMin < e) nowRound = i + ':' + k; });
+  });
+  NOWSEG = nowSeg;
   D.segs.forEach((g, i) => {
+    g.idx = i;
     const mine = !L.length || g.who.some(isMe);
     const closed = OPEN[i] === undefined ? !mine : !OPEN[i];
     h += `<section class="seg${mine ? '' : ' notmine'}${closed ? ' closed' : ''}" id="s${i}" data-i="${i}">
@@ -364,8 +406,8 @@ function render() {
     for (const [k, it] of g.items.entries()) {
       const off = offIdx.has(k) ? ' off' : '';
       if (it.type === 'note') h += `<div class="note${off}">${fmt(it.text)}</div>`;
-      else if (it.type === 'use') h += `<div class="usebar${off}">${esc(it.text)}</div>`;
-      else if (it.type === 'line') h += `<div class="ln${isMe(it.who) ? ' mine' : ''}${isNew(it.s) ? ' new' : ''}" style="--h:${hcOf(it.who)}"><div class="who"><span class="av">${esc(short(it.who))}</span><span class="nm">${esc(it.who)}</span>${it.use ? `<span class="use">${esc(it.use)}</span>` : ''}</div><span class="say">${fmtB(it.text, it.bo, it.off)}</span></div>`;
+      else if (it.type === 'use') { const m = it.text.match(/^(\d{1,2}[:：]\d{2})\s*(.*)$/); h += `<div class="usebar${off}${nowRound === g.idx + ':' + k ? ' now' : ''}">${m ? `<span class="ut num">${esc(m[1])}</span><span class="ul">${esc(m[2])}</span>` : `<span class="ul">${esc(it.text)}</span>`}</div>`; }
+      else if (it.type === 'line') h += `<div class="ln${isMe(it.who) ? ' mine' : ''}${isNew(it.s) ? ' new' : ''}" style="--h:${hcOf(it.who)}"><div class="who"><span class="av">${esc(short(it.who))}</span><span class="nm">${esc(it.who)}</span>${it.use ? `<span class="use">${esc(it.use)}</span><span class="tgs">${it.use.split(/[＋+]/).filter(Boolean).map(t => `<span class="tg">${esc(t)}</span>`).join('')}</span>` : ''}</div><span class="say">${fmtB(it.text, it.bo, it.off)}</span></div>`;
       else if (it.type === 'table') h += listHTML(it.rows);
       else h += `<p class="p">${fmt(it.text)}</p>`;
     }
@@ -374,7 +416,7 @@ function render() {
   if (!D.segs.length) h += '<div class="msg">找不到環節。</div>';
   document.getElementById('app').innerHTML = h;
   document.getElementById('upd').innerHTML = `<span class="num">24 Jan 2027</span>　文件更新 <span class="num">${when(DATA.updated)}</span>` + (DATA.cached ? '<span style="color:#C1436E">・離線</span>' : '');
-  document.getElementById('tabs').innerHTML = D.segs.map((g, i) => `<button class="tab${L.length && !g.who.some(isMe) ? ' dim' : ''}" data-i="${i}">${esc(g.title)}${isNew(g.last) ? '<span class="d"></span>' : ''}</button>`).join('');
+  document.getElementById('tabs').innerHTML = D.segs.map((g, i) => `<button class="tab${L.length && !g.who.some(isMe) ? ' dim' : ''}${i === NOWSEG ? ' now' : ''}" data-i="${i}">${esc(g.title)}${isNew(g.last) ? '<span class="d"></span>' : ''}</button>`).join('');
   document.getElementById('meN').textContent = L.length ? L.join('、') : '我是';
   const n = tbdCount(), bd = document.getElementById('tbdN'); bd.hidden = !n; bd.textContent = n;
   curTab = -1; onScroll();
@@ -453,17 +495,17 @@ sheet.addEventListener('click', e => {
   const f = e.target.closest('[data-fs]'); if (f) { setFS(FS + +f.dataset.fs); return openSheet('fs', true); }
   const k = e.target.closest('[data-set]'); if (k) { setPref(k.dataset.set, k.dataset.v); openSheet('info', true); }
 });
-function setFS(v) { FS = Math.max(15, Math.min(28, v)); localStorage.setItem(LT('fs'), FS); document.documentElement.style.setProperty('--fs', FS + 'px'); }
+function setFS(v) { FS = Math.max(15, Math.min(28, v)); localStorage.setItem(LT('fs2'), FS); document.documentElement.style.setProperty('--fs', FS + 'px'); }
 function setSkin(s) { SKIN = s; localStorage.setItem(LT('skin'), s); B.classList.toggle('skin-a', s === 'a'); B.classList.toggle('skin-c', s === 'c');
   document.querySelector('meta[name=theme-color]').content = s === 'a' ? '#FBF7EF' : '#F7F5F0'; setTopH(); }
-const TSET = [['skin', '外觀', [['a', 'Ⓐ 紙本'], ['c', 'Ⓒ 無印']]], ['hd', '頂部', [['1', '方案 1'], ['2', '方案 2']]], ['ln', '台詞', [['1', '原本'], ['2', '提示當標題'], ['3', '再縮排']]]];
-const PREF = { skin: SKIN, hd: qs.get('hd') || localStorage.getItem(LT('hd')) || '1', ln: qs.get('ln') || localStorage.getItem(LT('ln')) || '1' };
+const TSET = [['skin', '外觀', [['a', 'Ⓐ 紙本'], ['c', 'Ⓒ 無印']]], ['ln', '台詞', [['4', '標籤＋縮排'], ['1', '原本']]], ['tn', '時間節點', [['2', '大時間'], ['1', '原本']]]];
+const PREF = { skin: SKIN, ln: qs.get('ln') || localStorage.getItem(LT('ln2')) || '4', tn: qs.get('tn') || localStorage.getItem(LT('tn')) || '2' };
 function setPref(k, v) {
-  PREF[k] = v; localStorage.setItem(LT(k), v);
+  PREF[k] = v; localStorage.setItem(LT(k === 'ln' ? 'ln2' : k), v);
   if (k === 'skin') return setSkin(v);
   TSET.find(t => t[0] === k)[2].forEach(([x]) => B.classList.toggle(k + x, x === v)); setTopH();
 }
-setFS(FS); setSkin(SKIN); setPref('hd', PREF.hd); setPref('ln', PREF.ln);
+setFS(FS); setSkin(SKIN); B.classList.add('hd1'); setPref('ln', PREF.ln); setPref('tn', PREF.tn);
 
 /* ---- 讀取：先顯示上次存的，再抓最新 ---- */
 async function load(retry = 1) {
