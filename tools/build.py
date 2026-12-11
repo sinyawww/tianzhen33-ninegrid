@@ -29,7 +29,7 @@ function setTP(v){ if(v) st().dataset.tp=v; else delete st().dataset.tp; try{loc
  bar.querySelectorAll('button[data-tp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tp===v)); }
 bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; setTP(b.dataset.tp); b.blur();});
 addEventListener('DOMContentLoaded',()=>{let v='';try{const x=localStorage.getItem('ng-draft-tp');if(x!==null)v=x}catch(e){} setTP(new URLSearchParams(location.search).get('tp')??v);});})();</script>'''
-    s=s.replace('<div id="viewport">',tag+'\n'+cmp+'\n<div id="viewport">',1)
+    s=s.replace('<div id="viewport">',tag+'\n<div id="viewport">',1)   # 比較列：目前沒有待選方案（要比較時再把 cmp 加回來）
     write('draft/index.html',s)
 def offline(s):
     tmp=os.path.join(C,'deck.html'); open(tmp,'w',encoding='utf-8').write(s)
