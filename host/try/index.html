@@ -346,7 +346,7 @@ body.compact .tall{top:8px}
 .ovm{margin:0 -4px}
 .ovm .mr{display:grid;grid-template-columns:1fr repeat(var(--n),42px);align-items:stretch;min-height:44px;border-bottom:1px solid var(--line2)}
 .ovm .mr[data-go]{cursor:pointer}
-.ovm .mh{min-height:50px;border-bottom:1px solid var(--line);position:sticky;top:-1px;background:var(--bg);z-index:1}
+.ovm .mh{min-height:50px;border-bottom:1px solid var(--line);position:sticky;top:-8px;background:var(--bg);z-index:1;box-shadow:0 -8px 0 var(--bg)}
 .ovm .mc0{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;white-space:nowrap;padding:0 4px 1px;letter-spacing:.04em}
 .ovm .mc0 small{font-size:12px;font-weight:400;color:var(--sub)}
 .ovm .mc0 .t{width:44px;flex:none;font-weight:500;color:var(--navy);font-size:15px;letter-spacing:0}
@@ -358,18 +358,15 @@ body.compact .tall{top:8px}
 .oav{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--h);color:#fff;font-size:14px;line-height:1;padding-bottom:1px;box-sizing:border-box;flex:none;font-weight:400}
 .skin-c .oav{border-radius:50%}
 .oav.off{background:none;color:#B8B0C0;box-shadow:inset 0 0 0 1px #DDD5E0}
-.ovf{display:flex;align-items:center;gap:6px;margin:2px 0 8px;flex-wrap:wrap}
-.ovf button{width:44px;height:44px;border:1px solid var(--line);background:#fff;font-size:17px;line-height:1;padding:0 0 1px;color:var(--h);font-weight:700}
-.skin-c .ovf button{border-radius:50%}
-.ovf button.on{background:var(--h);border-color:var(--h);color:#fff}
-.ovc{font-size:14px;color:var(--sub);margin-left:4px}.ovc b{color:var(--navy);font-size:17px}
 .ovt .ox{display:flex;align-items:center;gap:10px;padding:8px 0;position:relative;cursor:pointer}
 .ovt .ox::before{content:"";position:absolute;left:59px;top:0;bottom:0;border-left:1px solid var(--line)}
 .ovt .t{width:44px;flex:none;font-size:16px;font-weight:500;color:var(--navy)}
 .ovt .dt{width:9px;height:9px;flex:none;border:1.5px solid #C9B88E;background:var(--bg);transform:rotate(45deg);position:relative;z-index:1}
 .ovt .m{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
 .ovt .m b{font-size:16px}.ovt .m small{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ovt .avs{display:flex;gap:3px}
+.ovt .avs{display:flex;margin-right:-4px}
+.ovt .avs button{border:0;background:none;padding:8px 2px;margin:-8px 0;display:flex}
+.ovt .avs button:last-child{padding-right:4px}
 .ovt .ox.dim .m,.ovt .ox.dim .t{opacity:.3}
 .fprog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub);margin:2px 0 12px}
 .fprog .pb{flex:1;height:6px;background:var(--line2)}.fprog .pb i{display:block;height:100%;background:var(--navy)}
@@ -514,9 +511,8 @@ function ovwHTML(rows) {
     return { t: t0(r[0]) || r[0], n: i >= 0 ? shortT(D.segs[i].title) : r[1], full: r[1], who: H.filter(w => (r[2] || '').includes(w)), i }; });
   if (PREF.ov === '3') {
     const one = sel.length ? sel : null;
-    return `<div class="ovf">${H.map(w => `<button data-ovw="${esc(w)}" class="${one && one.includes(w) ? 'on' : ''}" style="--h:${hcOf(w)}" aria-label="${esc(w)}">${esc(short(w))}</button>`).join('')}<span class="ovc">${one ? `${esc(one.join('、'))} <b class="num">${R.filter(r => r.who.some(w => one.includes(w))).length}</b> 段` : '點頭像只看一個人'}</span></div>` +
-      '<div class="ovt">' + R.map(r => { const mine = !one || r.who.some(w => one.includes(w));
-        return `<div class="ox${mine ? '' : ' dim'}"${r.i >= 0 ? ` data-go="${r.i}"` : ''}><span class="t num">${esc(r.t)}</span><span class="dt"></span><span class="m"><b>${esc(r.n)}</b><small>${esc(r.full)}</small></span><span class="avs">${r.who.map(w => avH(w, one ? one.includes(w) : true)).join('')}</span></div>`; }).join('') + '</div>';
+    return '<div class="ovt">' + R.map(r => { const mine = !one || r.who.some(w => one.includes(w));
+        return `<div class="ox${mine ? '' : ' dim'}"${r.i >= 0 ? ` data-go="${r.i}"` : ''}><span class="t num">${esc(r.t)}</span><span class="dt"></span><span class="m"><b>${esc(r.n)}</b><small>${esc(r.full)}</small></span><span class="avs">${r.who.map(w => `<button data-ovw="${esc(w)}" aria-label="只看${esc(w)}">${avH(w, one ? one.includes(w) : true)}</button>`).join('')}</span></div>`; }).join('') + '</div>';
   }
   return `<div class="ovm" style="--n:${H.length}"><div class="mr mh"><span class="mc0">${sel.length ? '' : '<small>點頭像看自己那欄</small>'}</span>${H.map(w => `<button data-ovw="${esc(w)}" class="hc${sel.includes(w) ? ' col' : ''}" aria-label="${esc(w)}">${avH(w)}</button>`).join('')}</div>` +
     R.map(r => `<div class="mr"${r.i >= 0 ? ` data-go="${r.i}"` : ''}><span class="mc0"><span class="t num">${esc(r.t)}</span>${esc(r.n)}</span>${H.map(w => `<span class="cl${sel.includes(w) ? ' col' : ''}">${r.who.includes(w) ? `<i style="background:${hcOf(w)}"></i>` : ''}</span>`).join('')}</div>`).join('') +
