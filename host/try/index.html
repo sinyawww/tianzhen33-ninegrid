@@ -44,8 +44,9 @@ body.compact .hd{max-height:0;opacity:0;padding-top:0;pointer-events:none}
 .skin-c .hd h1{font-size:22px;font-weight:500;letter-spacing:.3em}
 .hd .theme{display:inline-flex;align-items:center;height:34px;background:#fff;padding:0 14px 1px;margin-top:10px;font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--navy);line-height:1}
 .skin-c .hd .theme{display:none}
-.hd .upd{font-size:14px;color:var(--sub);margin-top:8px;letter-spacing:.04em;line-height:1.4}
-.skin-c .hd .upd::before{content:"天鎮 33・桃源光影　";letter-spacing:.08em}
+.hd .upd{font-size:14px;color:var(--sub);margin-top:8px;padding-bottom:2px;letter-spacing:.04em;line-height:1.4}
+.skin-c .hd .upd{font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.skin-c .hd .upd::before{content:"天鎮 33・桃源光影　";letter-spacing:.04em}
 .chips{display:flex;margin-top:12px;border:1px solid var(--line);background:#fff}
 .chip{flex:1;min-width:0;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;line-height:1;padding:0 2px 1px;color:var(--ink);white-space:nowrap}
 .chip+.chip{border-left:1px solid var(--line)}
@@ -70,6 +71,7 @@ body.compact .tabs{margin-top:0}
 
 /* ---------- 內容 ---------- */
 main{max-width:calc(var(--maxW) + 32px);margin:0 auto;padding:4px 16px 0}
+.skin-c main{padding-top:0}
 .msg{background:#fff;border:1px solid var(--line);padding:18px;margin:16px 0;color:var(--sub);font-size:16px}
 /* 頁首資訊列 */
 .infos{margin:12px 0 4px;background:var(--card);border:1px solid var(--line)}
@@ -208,7 +210,6 @@ body.me .off{opacity:.4}
     <h1>主持稿</h1>
     <div class="theme">天鎮 33・桃源光影</div>
     <div class="upd" id="upd">讀取中…</div>
-    <div class="chips" id="chips"></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="環節"></nav>
 </div>
@@ -319,7 +320,7 @@ function render() {
   document.body.classList.toggle('me', L.length > 0);
   let h = '';
   // 頁首資訊列（點了從底部面板打開）
-  if (D.infos.length) h += '<div class="infos">' + D.infos.map((f, k) => `<button class="irow" data-info="${k}"><span>${esc(f.title)}${f.facts && tbdCount() ? `<span class="badge">待確認 ${tbdCount()}</span>` : ''}</span><span class="plus">＋</span></button>`).join('') + '</div>';
+  /* 頁首的資訊列、我是按鈕已整併到底部膠囊（12/11 Sinya） */
   D.segs.forEach((g, i) => {
     const mine = !L.length || g.who.some(isMe);
     const closed = OPEN[i] === undefined ? !mine : !OPEN[i];
@@ -343,7 +344,6 @@ function render() {
   if (!D.segs.length) h += '<div class="msg">找不到環節。</div>';
   document.getElementById('app').innerHTML = h;
   document.getElementById('upd').innerHTML = `<span class="num">24 Jan 2027</span>　文件更新 <span class="num">${when(DATA.updated)}</span>` + (DATA.cached ? '<span style="color:#C1436E">・離線</span>' : '');
-  document.getElementById('chips').innerHTML = D.hosts.map(w => `<button class="chip${isMe(w) ? ' on' : ''}" data-w="${esc(w)}" style="--h:${hcOf(w)}" aria-pressed="${isMe(w)}"><i></i>${esc(w)}</button>`).join('');
   document.getElementById('tabs').innerHTML = D.segs.map((g, i) => `<button class="tab${L.length && !g.who.some(isMe) ? ' dim' : ''}" data-i="${i}">${esc(g.title)}${isNew(g.last) ? '<span class="d"></span>' : ''}</button>`).join('');
   document.getElementById('meN').textContent = L.length ? L.join('、') : '我是';
   const n = tbdCount(), bd = document.getElementById('tbdN'); bd.hidden = !n; bd.textContent = n;
@@ -395,7 +395,6 @@ function toggleMe(w) {
   else { const L = ME.split(',').filter(Boolean); ME = (L.includes(w) ? L.filter(x => x !== w) : [...L, w]).join(','); }
   localStorage.setItem(LT('me'), ME); OPEN = {}; render();
 }
-document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) toggleMe(b.dataset.w); });
 
 /* ---- 底部面板 ---- */
 const sheet = document.getElementById('sheet'); let sheetKind = '';
