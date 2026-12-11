@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF7EF">
+<title>主持稿（試玩）｜天鎮 33・桃源光影</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   主持稿試玩頁（12/11）：頂部跟隨環節分頁＋底部浮動膠囊（資訊／我是／字級）
+   外觀兩套：Ⓐ 紙本方框（預設）、Ⓒ 無印極簡。?skin=c 或在「資訊」面板底部切換。
+   ===================================================================== */
+html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{touch-action:manipulation}
+*{box-sizing:border-box}
+:root{
+  --navy:#0F1A55; --pink:#FE9CB6; --pinkUI:#DF5A85; --pinkBtn:#C1436E; --pinkBg:#FFF1F4; --pinkBg2:#FFDEE5;
+  --fs:19px; --maxW:720px; --padX:max(16px,calc((100% - var(--maxW))/2));
+}
+/* ---- 外觀變數 ---- */
+body.skin-a{
+  --bg:#FBF7EF; --card:#fff; --ink:#2A2440; --sub:#6A6478; --line:#D9CBA8; --line2:#EFE6D2; --noteBg:#F6F0E3; --noteC:#5A5040;
+  --track:.08em; --trackH:.12em; --wH:700; --r:0px; --tabOn:var(--navy); --bar:var(--navy); --barC:#fff; --barR:0px;
+  --chipOn:var(--navy); --lab:var(--navy);
+}
+body.skin-c{
+  --bg:#F7F5F0; --card:#F7F5F0; --ink:#2E2E2E; --sub:#8A867E; --line:#DED9CF; --line2:#E6E1D8; --noteBg:transparent; --noteC:#6A665E;
+  --track:.1em; --trackH:.2em; --wH:500; --r:0px; --tabOn:#9A3356; --bar:#3A3A3A; --barC:#fff; --barR:999px;
+  --chipOn:#3A3A3A; --lab:#9A3356;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.75;padding-top:var(--topH,170px);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.num{font-family:Jost,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+
+/* ---------- 頂部 ---------- */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top)}
+.hd{padding:18px var(--padX) 0;max-height:240px;overflow:hidden;transition:max-height .22s ease,opacity .18s ease,padding .22s ease}
+body.compact .hd{max-height:0;opacity:0;padding-top:0;pointer-events:none}
+.hd h1{margin:0;font-size:26px;font-weight:700;letter-spacing:var(--trackH);line-height:1.2}
+.skin-c .hd h1{font-size:22px;font-weight:500;letter-spacing:.3em}
+.hd .theme{display:inline-flex;align-items:center;height:34px;background:#fff;padding:0 14px 1px;margin-top:10px;font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--navy);line-height:1}
+.skin-c .hd .theme{display:none}
+.hd .upd{font-size:14px;color:var(--sub);margin-top:8px;letter-spacing:.04em;line-height:1.4}
+.skin-c .hd .upd::before{content:"天鎮 33・桃源光影　";letter-spacing:.08em}
+.chips{display:flex;margin-top:12px;border:1px solid var(--line);background:#fff}
+.chip{flex:1;min-width:0;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;line-height:1;padding:0 2px 1px;color:var(--ink);white-space:nowrap}
+.chip+.chip{border-left:1px solid var(--line)}
+.chip i{flex:none;width:8px;height:8px;background:var(--h)}
+.chip.on{background:var(--chipOn);color:#fff;font-weight:700}
+.chip.on i{background:#fff}
+.skin-c .chips{border:0;background:none;gap:6px}
+.skin-c .chip{flex:none;padding:0 13px 1px;border:1px solid #CFC9BD;letter-spacing:.08em;font-size:15px}
+.skin-c .chip+.chip{border-left:1px solid #CFC9BD}
+.skin-c .chip i{border-radius:50%;width:6px;height:6px}
+.skin-c .chip.on{border-color:var(--chipOn)}
+/* 環節分頁（永遠跟著頂部） */
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px var(--padX) 0;margin-top:6px;border-bottom:1px solid var(--line);scroll-behavior:smooth}
+.tabs::-webkit-scrollbar{display:none}
+body.compact .tabs{margin-top:0}
+.tab{flex:none;height:46px;border:0;background:none;padding:0 10px 1px;font-size:16px;line-height:1;color:var(--sub);letter-spacing:var(--track);position:relative;white-space:nowrap}
+.tab.on{color:var(--tabOn);font-weight:700}
+.tab.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;background:var(--pinkUI)}
+.skin-c .tab.on::after{height:2px;background:var(--tabOn)}
+.tab.dim{opacity:.45}
+.tab .d{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pinkUI);margin-left:4px;vertical-align:4px}
+
+/* ---------- 內容 ---------- */
+main{max-width:calc(var(--maxW) + 32px);margin:0 auto;padding:4px 16px 0}
+.msg{background:#fff;border:1px solid var(--line);padding:18px;margin:16px 0;color:var(--sub);font-size:16px}
+/* 頁首資訊列 */
+.infos{margin:12px 0 4px;background:var(--card);border:1px solid var(--line)}
+.skin-c .infos{border:0;border-top:1px solid var(--line2);background:none}
+.irow{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;border:0;background:none;padding:0 16px 1px;font-size:17px;font-weight:700;letter-spacing:var(--track);text-align:left;line-height:1.3}
+.irow+.irow{border-top:1px solid var(--line2)}
+.skin-c .irow{padding:0 2px 1px;font-weight:500;border-bottom:1px solid var(--line2)}
+.skin-c .irow+.irow{border-top:0}
+.irow .plus{font-weight:400;color:var(--sub);font-size:20px}
+.badge{display:inline-flex;align-items:center;height:22px;font-size:12px;font-weight:700;color:var(--pinkBtn);background:var(--pinkBg2);padding:0 8px 1px;line-height:1;margin-left:8px;letter-spacing:0;vertical-align:2px}
+
+/* 環節 */
+.seg{margin:16px 0;background:var(--card);border:1px solid var(--line);scroll-margin-top:calc(var(--tabH,60px) + 10px)}
+.sh{width:100%;border:0;background:none;text-align:left;display:block;padding:14px 48px 14px 16px;position:relative}
+.sh::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .2s}
+.seg.closed .sh::after{transform:rotate(-45deg);margin-top:-5px}
+.st{display:block;font-size:calc(1.1em);font-weight:700;letter-spacing:var(--trackH);line-height:1.35}
+.sm{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:4px;font-size:15px;line-height:1.4}
+.sm .tm{font-weight:500;letter-spacing:.08em;color:var(--pinkBtn)}
+.sm .ws{color:var(--sub);letter-spacing:.04em}
+.st .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pinkUI);margin-left:6px;vertical-align:.2em}
+/* Ⓐ 展開中的環節：深藍色塊標題 */
+.skin-a .seg:not(.closed) .sh{background:var(--navy);color:#fff}
+.skin-a .seg:not(.closed) .sm .tm{color:var(--pink)}
+.skin-a .seg:not(.closed) .sm .ws{color:#C9CEEA}
+/* Ⓒ：不畫外框，只用細線分段 */
+.skin-c .seg{border:0;border-top:1px solid var(--line);margin:0;background:none}
+.skin-c .sh{padding:22px 40px 18px 2px}
+.skin-c .sh::after{right:6px}
+.skin-c .st{font-weight:500;font-size:1.08em}
+.skin-c .sm{order:-1}
+.skin-c .sm .tm{color:var(--lab);font-size:13px;letter-spacing:.2em}
+.skin-c .sm .ws{font-size:13px;letter-spacing:.1em}
+.shw{display:block}
+.skin-c .shw{display:flex;flex-direction:column-reverse;gap:4px}
+.seg.closed .sb{display:none}
+.sb{padding:4px 16px 14px}
+.skin-c .sb{padding:0 2px 22px}
+.seg.notmine{opacity:.55}
+/* 變動資訊（環節內） */
+.facts{background:#FFF7E8;border:1px solid #F3DDB0;padding:10px 14px;margin:12px 0 4px;font-size:.88em;line-height:1.65}
+.facts b{color:#8A5A00;font-weight:700;margin-right:6px}
+.facts .tbd{color:var(--pinkBtn);font-weight:700}
+.skin-c .facts{background:none;border-color:#E8D9B8}
+/* 提示 */
+.note{position:relative;background:var(--noteBg);color:var(--noteC);font-size:.86em;line-height:1.65;padding:10px 12px 10px 38px;margin:12px 0 4px;letter-spacing:.02em}
+.note::before{content:"";position:absolute;left:12px;top:13px;width:17px;height:17px;background:no-repeat center/17px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A8070' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E")}
+.skin-c .note{border:1px solid #E1DBCF}
+/* 時間節點（輪次） */
+.usebar{display:flex;align-items:center;gap:8px;margin:18px 0 2px;font-size:.84em;font-weight:700;letter-spacing:.1em;color:var(--lab);line-height:1.4}
+.usebar::before{content:"";flex:none;width:9px;height:9px;background:var(--pinkUI)}
+.skin-c .usebar{font-weight:500;letter-spacing:.24em}
+.skin-c .usebar::before{display:none}
+.skin-c .usebar::after{content:"";flex:1;height:1px;background:var(--line2)}
+/* 台詞 */
+.ln{padding:12px 0;border-top:1px solid var(--line2)}
+.usebar+.ln,.note+.ln,.facts+.ln{border-top:0}
+.skin-c .ln{border-top:0}
+.who{display:flex;align-items:center;gap:8px;font-size:.8em;font-weight:700;line-height:1.3;letter-spacing:.04em}
+.who .av{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--h);color:#fff;font-size:14px;line-height:1;padding-bottom:1px;position:relative}
+.skin-c .who{font-weight:500;color:#5A5650;letter-spacing:.1em}
+.skin-c .who .av{border-radius:50%;font-weight:500;width:26px;height:26px;font-size:13px}
+.who .use{color:var(--ink);font-weight:700}
+.skin-c .who .use{font-weight:500}
+.ln.new .av::after{content:"";position:absolute;right:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--pinkUI);border:2px solid var(--card)}
+.say{display:block;margin-top:6px;white-space:pre-wrap;line-height:1.8}
+.say b{font-weight:700}
+.ph{color:var(--pinkBtn);background:var(--pinkBg);padding:0 2px}
+body.me .ln{opacity:.4}
+body.me .ln.mine{opacity:1;background:var(--pinkBg);margin:6px -16px;padding:12px 16px;border-top-color:transparent}
+.skin-c.me .ln.mine{margin:6px -2px;padding:12px 12px;background:#F6E7EA}
+body.me .ln.mine+.ln{border-top-color:transparent}
+body.me .off{opacity:.4}
+.p{margin:8px 0}
+
+/* ---------- 底部浮動膠囊 ---------- */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;background:var(--bar);color:var(--barC);border-radius:var(--barR);box-shadow:0 8px 24px rgba(15,26,85,.28);padding:4px}
+.skin-c .dock{padding:4px 8px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.dock button{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;min-width:96px;padding:0 14px 1px;border:0;background:none;color:inherit;font-size:16px;font-weight:700;line-height:1;letter-spacing:.06em;white-space:nowrap;border-radius:calc(var(--barR) - 4px)}
+.skin-c .dock button{font-weight:500}
+.dock button+button{box-shadow:inset 1px 0 0 rgba(255,255,255,.18)}
+.dock button:active{background:rgba(255,255,255,.14)}
+.dock svg{flex:none;width:20px;height:20px}
+.dock .meN{max-width:5.5em;overflow:hidden;text-overflow:ellipsis}
+.dock .bd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:9px;background:var(--pinkUI);color:#fff;font-size:11px;padding:0 5px 1px;margin-left:-2px;line-height:1;letter-spacing:0}
+
+/* ---------- 底部面板 ---------- */
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,20,40,.38);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet .pan{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:82vh;display:flex;flex-direction:column;background:var(--bg);box-shadow:0 -10px 30px rgba(0,0,0,.18);animation:up .2s ease-out;padding-bottom:env(safe-area-inset-bottom)}
+.skin-c .sheet .pan{border-radius:18px 18px 0 0}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .ph1{flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 20px;border-bottom:1px solid var(--line)}
+.sheet .ph1 b{font-size:19px;letter-spacing:var(--trackH);font-weight:700}
+.skin-c .sheet .ph1 b{font-weight:500}
+.sheet .x{width:48px;height:48px;border:0;background:none;display:flex;align-items:center;justify-content:center}
+.sheet .x svg{width:22px;height:22px}
+.sheet .bd2{flex:1;min-height:0;overflow-y:auto;padding:8px 16px 20px;-webkit-overflow-scrolling:touch}
+/* 資訊面板 */
+.acc{border-bottom:1px solid var(--line2)}
+.acc>summary{list-style:none;display:flex;align-items:center;min-height:56px;padding:0 4px 1px;font-size:17px;font-weight:700;letter-spacing:var(--track);cursor:pointer}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"＋";margin-left:auto;font-weight:400;color:var(--sub)}
+.acc[open]>summary::after{content:"－"}
+.acc .in{padding:0 4px 16px;font-size:16px;line-height:1.65}
+.acc .in p{margin:.4em 0}
+.tl{display:flex;flex-direction:column;gap:6px}
+.tr{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;background:#fff;border:1px solid var(--line2);padding:10px 14px;line-height:1.5}
+.tr .c0{grid-row:span 3;color:var(--sub);font-weight:700;font-size:14px;white-space:nowrap;padding-top:2px;min-width:5.4em}
+.tr .c1{font-weight:700}
+.tr .c2{grid-column:2;color:var(--sub);font-size:15px}
+.skin{display:flex;gap:8px;margin-top:20px;padding-top:14px;border-top:1px dashed var(--line)}
+.skin span{flex:none;align-self:center;font-size:14px;color:var(--sub)}
+.skin button{flex:1;height:44px;border:1px solid var(--line);background:#fff;font-size:15px;line-height:1;padding-bottom:1px}
+.skin button.on{background:var(--chipOn);border-color:var(--chipOn);color:#fff;font-weight:700}
+/* 我是面板 */
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:8px}
+.hosts button{height:56px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;line-height:1;padding-bottom:1px}
+.hosts button i{width:10px;height:10px;background:var(--h)}
+.skin-c .hosts button i{border-radius:50%}
+.hosts button.on{background:var(--chipOn);border-color:var(--chipOn);color:#fff;font-weight:700}
+.hosts button.on i{background:#fff}
+.hosts .all{grid-column:span 2;height:48px;font-size:16px;color:var(--sub)}
+.hint{font-size:14px;color:var(--sub);margin:12px 2px 0;line-height:1.6}
+/* 字級面板 */
+.fsz{display:flex;align-items:center;gap:12px;padding:12px 0 4px}
+.fsz button{flex:none;width:72px;height:56px;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:700;line-height:1;padding-bottom:1px}
+.fsz .pv{flex:1;text-align:center;font-size:var(--fs);line-height:1.5}
+.fsz .pv small{display:block;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body class="skin-a">
+<div class="top" id="top">
+  <div class="hd" id="hd">
+    <h1>主持稿</h1>
+    <div class="theme">天鎮 33・桃源光影</div>
+    <div class="upd" id="upd">讀取中…</div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="環節"></nav>
+</div>
+
+<main><div id="app"><div class="msg">讀取講稿中…</div></div></main>
+
+<div class="dock" id="dock">
+  <button data-sheet="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>資訊<span class="bd" id="tbdN" hidden></span></button>
+  <button data-sheet="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span class="meN" id="meN">我是</span></button>
+  <button data-sheet="fs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20 8.5 5l6 15M4.9 14.5h7.2"/><path d="M15.5 20l3.5-9 3.5 9M16.6 17h4.8"/></svg>字級</button>
+</div>
+
+<div class="sheet" id="sheet"><div class="bg"></div><div class="pan"><div class="ph1"><b id="shT"></b><button class="x" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="bd2" id="shB"></div></div></div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzhWaYjgszzV7U5Sk9Aj4RTTNGdCC0qNPmaEnT9-9BdXFD1LcoIIpgMXPzdy-Y2nmYC1A/exec';
+const NEW_DAYS = 3;
+const qs = new URLSearchParams(location.search);
+const SRC = qs.get('api') || qs.get('src') || API;
+const LS = k => 'host33-' + k;          // 講稿快取跟正式頁共用
+const LT = k => 'host33try-' + k;       // 試玩頁自己的設定
+let DATA = null, D = null, OPEN = {};
+let ME = qs.get('me') ?? (localStorage.getItem(LT('me')) || '');
+let FS = +localStorage.getItem(LT('fs')) || 19;
+let SKIN = (qs.get('skin') || localStorage.getItem(LT('skin')) || 'a').toLowerCase() === 'c' ? 'c' : 'a';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => esc(s).replace(/〔([^〕<]*)〕/g, '<span class="ph">〔$1〕</span>');
+function fmtB(s, bo, off) {
+  if (!bo || !bo.length) return fmt(s);
+  let out = '', i = 0;
+  bo.map(r => [Math.max(0, r[0] - off), Math.min(s.length, r[1] - off)]).filter(r => r[1] > r[0]).forEach(([a, z]) => {
+    if (a < i) a = i; if (z <= a) return;
+    out += esc(s.slice(i, a)) + '<b>' + esc(s.slice(a, z)) + '</b>'; i = z;
+  });
+  return (out + esc(s.slice(i))).replace(/〔([^〕<]*)〕/g, '<span class="ph">〔$1〕</span>');
+}
+const two = n => String(n).padStart(2, '0');
+const when = d => { d = new Date(d); return `${d.getMonth()+1}/${d.getDate()} ${two(d.getHours())}:${two(d.getMinutes())}`; };
+
+const HC = ['#24359A', '#DF5A85', '#138A72', '#C9741A', '#7B4BB7', '#4D6A8A', '#9A3356'];
+let COLOR = {};
+const short = w => w.length === 2 ? w[1] : w;
+const hcOf = w => COLOR[w] || '#5A6070';
+const HIDE = /開場前確認|資料依據|參考資料/;
+const LINE = /^([^\s　【〔（(]{1,4})[　\t]+(.+)$/s;
+
+/* ---- 文件段落 → 資訊區、環節（跟正式頁同一套規則） ---- */
+function parse(blocks) {
+  const infos = [], segs = [];
+  let h1 = null, info = null, seg = null, inScript = false;
+  for (const b of blocks) {
+    if (typeof b.t === 'string') b.t = b.t.replace(/[\u000b\r]/g, '\n');
+    if (b.k === 'h1') {
+      h1 = b.t; inScript = /主持稿|流程|台詞/.test(b.t) && !/速覽|小抄|確認|依據/.test(b.t);
+      seg = null; info = null;
+      if (!inScript) { info = { title: b.t, items: [], facts: /變動|待確認/.test(b.t) }; infos.push(info); }
+      continue;
+    }
+    if (b.k === 'h2' && inScript) {
+      const ht = b.t.replace(/^[▶►▸]\s*/, '');
+      const m = ht.match(/^([0-9０-９:：–\-~～至]+)[　\s]+(.+)$/);
+      seg = { time: m ? m[1].trim() : '', title: m ? m[2].trim() : ht, items: [], s: b.s || 0 };
+      segs.push(seg); continue;
+    }
+    if (!h1) continue;
+    if (inScript && seg) {
+      const s = b.s || 0;
+      if (b.k === 'table') { seg.items.push({ type: 'table', rows: b.rows, s }); continue; }
+      const u = b.t.match(/^[［\[]([^］\]]{1,14})[］\]]$/) || b.t.match(/^[▶►▸]\s*(.{1,20})$/);
+      if (u) { seg.items.push({ type: 'use', text: u[1], s }); continue; }
+      if (/^【/.test(b.t)) { seg.items.push({ type: 'note', text: b.t.replace(/^【執行提示】\s*/, ''), s }); continue; }
+      const m = b.t.match(LINE);
+      if (m) {
+        const t = m[2].match(/^[［\[]([^］\]]{1,12})[］\]]\s*(.*)$/s);
+        const text = t ? t[2] : m[2];
+        seg.items.push({ type: 'line', who: m[1], text, use: t ? t[1] : '', s, bo: b.bo, off: b.t.length - text.length });
+      } else if (b.t.trim()) seg.items.push({ type: 'note', text: b.t, s });
+    } else if (info) info.items.push(b);
+  }
+  segs.forEach(g => { g.who = [...new Set(g.items.filter(i => i.type === 'line').map(i => i.who))]; g.last = Math.max(g.s, ...g.items.map(i => i.s || 0)); });
+  const hosts = [];
+  segs.forEach(g => g.who.forEach(w => hosts.includes(w) || hosts.push(w)));
+  COLOR = {}; hosts.forEach((w, i) => COLOR[w] = HC[i % HC.length]);
+  const factRows = [];
+  infos.filter(f => f.facts).forEach(f => f.items.filter(b => b.k === 'table').forEach(b => b.rows.slice(1).forEach(r => { if (r[0] && (r[1] || r[2])) factRows.push(r); })));
+  const norm = x => x.replace(/[\s（）()、・]/g, '');
+  segs.forEach(g => { const t = norm(g.title); g.facts = factRows.filter(r => { const k = norm(r[0]); return k && (t.includes(k) || k.includes(t)); }); });
+  return { infos: infos.filter(f => !HIDE.test(f.title)), segs, hosts, factRows };
+}
+const isTbd = r => /TBD|待/.test(r[2] || '') || !r[2];
+function listHTML(rows) {
+  if (rows.length < 2) return '';
+  return '<div class="tl">' + rows.slice(1).map(r => `<div class="tr"><div class="c0">${esc(r[0] || '')}</div><div class="c1">${esc(r[1] || '')}</div>` +
+    r.slice(2).map(c => c ? `<div class="c2">${esc(c)}</div>` : '').join('') + '</div>').join('') + '</div>';
+}
+function infoBody(f) {
+  if (f.facts) return listHTML([['環節', '項目', '內容'], ...D.factRows]);
+  return f.items.map(b => b.k === 'table' ? listHTML(b.rows) : `<p>${fmt(b.t)}</p>`).join('');
+}
+const tbdCount = () => D.factRows.filter(isTbd).length;
+const meList = () => ME.split(',').filter(w => D && D.hosts.includes(w));
+
+function render() {
+  D = parse(DATA.blocks);
+  const now = Date.now(), markFrom = now - NEW_DAYS * 864e5, isNew = s => s && s >= markFrom;
+  const L = meList(), isMe = w => L.includes(w);
+  document.body.classList.toggle('me', L.length > 0);
+  let h = '';
+  // 頁首資訊列（點了從底部面板打開）
+  if (D.infos.length) h += '<div class="infos">' + D.infos.map((f, k) => `<button class="irow" data-info="${k}"><span>${esc(f.title)}${f.facts && tbdCount() ? `<span class="badge">待確認 ${tbdCount()}</span>` : ''}</span><span class="plus">＋</span></button>`).join('') + '</div>';
+  D.segs.forEach((g, i) => {
+    const mine = !L.length || g.who.some(isMe);
+    const closed = OPEN[i] === undefined ? !mine : !OPEN[i];
+    h += `<section class="seg${mine ? '' : ' notmine'}${closed ? ' closed' : ''}" id="s${i}" data-i="${i}">
+      <button class="sh" aria-expanded="${!closed}"><span class="shw"><span class="st">${esc(g.title)}${isNew(g.last) ? '<span class="d"></span>' : ''}</span>
+      <span class="sm"><span class="tm num">${esc(g.time)}</span><span class="ws">${g.who.map(esc).join('、')}</span></span></span></button><div class="sb">`;
+    if (g.facts.length) h += `<div class="facts">${g.facts.map(r => `<div><b>${esc(r[1])}</b>${isTbd(r) ? `<span class="tbd">${esc(r[2] || 'TBD')}</span>` : esc(r[2])}</div>`).join('')}</div>`;
+    const offIdx = new Set();
+    if (L.length) { let grp = null; const flush = () => { if (grp && !grp.mine) grp.idx.forEach(k => offIdx.add(k)); };
+      g.items.forEach((it, k) => { if (it.type === 'use') { flush(); grp = { idx: [k], mine: false }; } else if (grp) { grp.idx.push(k); if (it.type === 'line' && isMe(it.who)) grp.mine = true; } }); flush(); }
+    for (const [k, it] of g.items.entries()) {
+      const off = offIdx.has(k) ? ' off' : '';
+      if (it.type === 'note') h += `<div class="note${off}">${fmt(it.text)}</div>`;
+      else if (it.type === 'use') h += `<div class="usebar${off}">${esc(it.text)}</div>`;
+      else if (it.type === 'line') h += `<div class="ln${isMe(it.who) ? ' mine' : ''}${isNew(it.s) ? ' new' : ''}" style="--h:${hcOf(it.who)}"><div class="who"><span class="av">${esc(short(it.who))}</span><span>${esc(it.who)}</span>${it.use ? `<span class="use">${esc(it.use)}</span>` : ''}</div><span class="say">${fmtB(it.text, it.bo, it.off)}</span></div>`;
+      else if (it.type === 'table') h += listHTML(it.rows);
+      else h += `<p class="p">${fmt(it.text)}</p>`;
+    }
+    h += '</div></section>';
+  });
+  if (!D.segs.length) h += '<div class="msg">找不到環節。</div>';
+  document.getElementById('app').innerHTML = h;
+  document.getElementById('upd').innerHTML = `<span class="num">24 Jan 2027</span>　文件更新 <span class="num">${when(DATA.updated)}</span>` + (DATA.cached ? '<span style="color:#C1436E">・離線</span>' : '');
+  document.getElementById('chips').innerHTML = D.hosts.map(w => `<button class="chip${isMe(w) ? ' on' : ''}" data-w="${esc(w)}" style="--h:${hcOf(w)}" aria-pressed="${isMe(w)}"><i></i>${esc(w)}</button>`).join('');
+  document.getElementById('tabs').innerHTML = D.segs.map((g, i) => `<button class="tab${L.length && !g.who.some(isMe) ? ' dim' : ''}" data-i="${i}">${esc(g.title)}${isNew(g.last) ? '<span class="d"></span>' : ''}</button>`).join('');
+  document.getElementById('meN').textContent = L.length ? L.join('、') : '我是';
+  const n = tbdCount(), bd = document.getElementById('tbdN'); bd.hidden = !n; bd.textContent = n;
+  curTab = -1; onScroll();
+  if (sheetKind) openSheet(sheetKind, true);
+}
+
+/* ---- 頂部：往下滑只留分頁，往上滑恢復；分頁跟著目前環節 ---- */
+const B = document.body, top_ = document.getElementById('top'), tabs = document.getElementById('tabs');
+const setTopH = () => { if (!B.classList.contains('compact')) document.documentElement.style.setProperty('--topH', top_.offsetHeight + 'px'); document.documentElement.style.setProperty('--tabH', tabs.offsetHeight + 'px'); };
+new ResizeObserver(setTopH).observe(top_);
+let lastY = scrollY, acc = 0, curTab = -1, lock = 0;
+function onScroll() {
+  const y = scrollY, d = y - lastY; lastY = y;
+  if (Date.now() > lock) {
+    if (y < 40) { B.classList.remove('compact'); acc = 0; }
+    else { acc = (d > 0) === (acc > 0) ? acc + d : d; if (acc > 12) B.classList.add('compact'); else if (acc < -28) B.classList.remove('compact'); }
+  }
+  const line = top_.getBoundingClientRect().bottom + 12;
+  let hit = -1;
+  document.querySelectorAll('.seg').forEach(s => { if (s.getBoundingClientRect().top <= line) hit = +s.dataset.i; });
+  if (hit < 0 && document.querySelector('.seg')) hit = 0;
+  if (hit !== curTab) {
+    curTab = hit;
+    tabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', +t.dataset.i === hit));
+    const t = tabs.querySelector('.tab.on');
+    if (t) tabs.scrollTo({ left: t.offsetLeft - tabs.clientWidth / 2 + t.offsetWidth / 2 });
+  }
+}
+addEventListener('scroll', onScroll, { passive: true });
+function goSeg(i) {
+  OPEN[i] = true;
+  const s = document.getElementById('s' + i); if (!s) return;
+  s.classList.remove('closed');
+  B.classList.add('compact'); lock = Date.now() + 700;        // 跳過去時頂部先縮小，避免來回跳
+  requestAnimationFrame(() => { const y = s.getBoundingClientRect().top + scrollY - tabs.offsetHeight - 10; scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); });
+}
+tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) goSeg(+t.dataset.i); });
+
+/* ---- 環節收合、資訊列、我是 ---- */
+document.getElementById('app').addEventListener('click', e => {
+  const r = e.target.closest('.irow'); if (r) { openSheet('info', false, +r.dataset.info); return; }
+  const hd = e.target.closest('.sh'); if (!hd) return;
+  const s = hd.parentElement; const open = s.classList.toggle('closed') === false;
+  hd.setAttribute('aria-expanded', open); OPEN[s.dataset.i] = open;
+});
+function toggleMe(w) {
+  if (w === '') ME = '';
+  else { const L = ME.split(',').filter(Boolean); ME = (L.includes(w) ? L.filter(x => x !== w) : [...L, w]).join(','); }
+  localStorage.setItem(LT('me'), ME); OPEN = {}; render();
+}
+document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) toggleMe(b.dataset.w); });
+
+/* ---- 底部面板 ---- */
+const sheet = document.getElementById('sheet'); let sheetKind = '';
+function openSheet(kind, keep, openIdx) {
+  sheetKind = kind; const T = document.getElementById('shT'), Bd = document.getElementById('shB');
+  if (kind === 'info') {
+    const was = keep ? [...Bd.querySelectorAll('details')].map(d => d.open) : [];
+    T.textContent = '資訊';
+    Bd.innerHTML = D.infos.map((f, k) => `<details class="acc"${(was[k] || k === openIdx) ? ' open' : ''}><summary>${esc(f.title)}${f.facts && tbdCount() ? `<span class="badge">待確認 ${tbdCount()}</span>` : ''}</summary><div class="in">${infoBody(f)}</div></details>`).join('') +
+      `<div class="skin"><span>試玩：外觀</span><button data-skin="a" class="${SKIN === 'a' ? 'on' : ''}">Ⓐ 紙本方框</button><button data-skin="c" class="${SKIN === 'c' ? 'on' : ''}">Ⓒ 無印極簡</button></div>`;
+  } else if (kind === 'me') {
+    const L = meList(); T.textContent = '我是（可複選）';
+    Bd.innerHTML = '<div class="hosts">' + D.hosts.map(w => `<button data-w="${esc(w)}" class="${L.includes(w) ? 'on' : ''}" style="--h:${hcOf(w)}"><i></i>${esc(w)}</button>`).join('') +
+      `<button data-w="" class="all">清除，看全部人</button></div><p class="hint">選了之後，自己的台詞會有淺粉底，沒有你台詞的環節會先收起來。</p>`;
+  } else if (kind === 'fs') {
+    T.textContent = '字級';
+    Bd.innerHTML = `<div class="fsz"><button data-fs="-2" aria-label="字變小">A−</button><div class="pv">各位敬愛的同奮<small>目前 ${FS}px</small></div><button data-fs="2" aria-label="字變大">A＋</button></div>`;
+  }
+  sheet.classList.add('on');
+}
+const closeSheet = () => { sheet.classList.remove('on'); sheetKind = ''; };
+document.getElementById('dock').addEventListener('click', e => { const b = e.target.closest('[data-sheet]'); if (b && D) openSheet(b.dataset.sheet); });
+sheet.addEventListener('click', e => {
+  if (e.target.closest('.x') || e.target.classList.contains('bg')) return closeSheet();
+  const w = e.target.closest('[data-w]'); if (w) return toggleMe(w.dataset.w);
+  const f = e.target.closest('[data-fs]'); if (f) { setFS(FS + +f.dataset.fs); return openSheet('fs', true); }
+  const k = e.target.closest('[data-skin]'); if (k) { setSkin(k.dataset.skin); openSheet('info', true); }
+});
+function setFS(v) { FS = Math.max(15, Math.min(28, v)); localStorage.setItem(LT('fs'), FS); document.documentElement.style.setProperty('--fs', FS + 'px'); }
+function setSkin(s) { SKIN = s; localStorage.setItem(LT('skin'), s); B.classList.toggle('skin-a', s === 'a'); B.classList.toggle('skin-c', s === 'c');
+  document.querySelector('meta[name=theme-color]').content = s === 'a' ? '#FBF7EF' : '#F7F5F0'; setTopH(); }
+setFS(FS); setSkin(SKIN);
+
+/* ---- 讀取：先顯示上次存的，再抓最新 ---- */
+async function load(retry = 1) {
+  const saved = localStorage.getItem(LS('data'));
+  if (saved && !qs.has('src') && !DATA) { try { DATA = JSON.parse(saved); DATA.cached = true; render(); } catch (e) {} }
+  try {
+    const r = await fetch(SRC + (SRC.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const j = await r.json(); if (!j.blocks) throw new Error('格式不對');
+    DATA = j; if (!qs.has('src')) localStorage.setItem(LS('data'), JSON.stringify(j)); render();
+  } catch (e) {
+    if (retry > 0) { setTimeout(() => load(retry - 1), 1500); return; }
+    if (DATA) { DATA.cached = true; render(); }
+    else document.getElementById('app').innerHTML = `<div class="msg">讀不到講稿，請確認網路後重新整理。<br><small>${esc(String(e.message || e))}</small></div>`;
+  }
+}
+load();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
