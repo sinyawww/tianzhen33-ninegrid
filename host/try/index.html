@@ -379,6 +379,14 @@ body.compact .tall{top:8px}
 .fkv+.fkv{border-top:1px dashed var(--line2)}
 .fkv .k{color:var(--sub)}.fkv .v{text-align:right}.fkv .v b{font-size:16px}
 .pend{display:inline-flex;align-items:center;height:26px;padding:0 11px 1px;background:var(--pinkBg);color:var(--pinkBtn);font-size:13px;font-weight:700;line-height:1;border-radius:999px;box-sizing:border-box}
+
+.ovm .mc0{border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit;font-size:15px;font-weight:700}
+.ovm .cl{cursor:pointer}
+.ovm .mr.row{background:#E9ECF7}
+.ovm .mr.row .cl.col{background:#F6D5E0}
+.ovm .mr.row .mc0{color:var(--navy)}
+.ovt .m{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ovt .m small{white-space:normal}
 </style>
 </head>
 <body class="skin-a">
@@ -436,7 +444,7 @@ const short = w => w.length === 2 ? w[1] : w;
 const hcOf = w => COLOR[w] || '#5A6070';
 /* 分頁用短名稱（卡片標題仍用完整名稱） */
 const NUM = { 一: 1, 二: 2, 三: 3, 四: 4 };
-const SHORT = [[/^迎賓報到/, '報到'], [/^闖關/, '闖關'], [/^召回/, '召回'], [/^開場/, '開場致詞'], [/成果影片/, '成果影片'], [/貢獻獎/, '貢獻獎'], [/^中場/, '中場'], [/入座/, '入座'], [/心舞季/, '心舞季'], [/才藝/, '才藝秀'], [/^壓軸摸彩/, '壓軸摸彩']];
+const SHORT = [[/^迎賓報到/, '報到'], [/^闖關/, '闖關集章'], [/^召回/, '召回入座'], [/^開場/, '開場致詞'], [/成果影片/, '成果影片'], [/貢獻獎/, '貢獻獎'], [/^中場/, '中場休息'], [/入座/, '召回入座'], [/心舞季/, '心舞季'], [/才藝/, '才藝秀'], [/^壓軸摸彩/, '壓軸摸彩']];
 function shortT(t) {
   t = t.replace(/[（(][^）)]*[）)]/g, '').trim();
   let m = t.match(/^九宮格第([一二三四])輪/); if (m) return '九宮格 R' + NUM[m[1]];
@@ -504,18 +512,29 @@ const segOf = (time, name) => { const a = t0(time); let i = a ? D.segs.findIndex
   if (i < 0 && name) { const n = name.replace(/[\s（）()、]/g, ''); i = D.segs.findIndex(g => { const t = g.title.replace(/[\s（）()、]/g, ''); return t.includes(n) || n.includes(t); }); } return i; };
 const isOvw = b => b.k === 'table' && b.rows.length > 1 && /主持/.test(b.rows[0].join('')) && /時間/.test(b.rows[0][0] || '');
 const avH = (w, on) => `<span class="oav${on === false ? ' off' : ''}" style="--h:${hcOf(w)}">${esc(short(w))}</span>`;
+/* 時間軸副標：卡片完整標題扣掉跟簡稱重複的部分（12/12 Sinya：不重複的字才寫） */
+function extraT(title, sh) {
+  const out = [], core = sh.replace(/[\sR0-9]/g, '');
+  title.replace(/[（(]([^）)]+)[）)]/g, (m, x) => { out.push(x); return ''; }).split(/[、與＋,，]/).forEach(p => {
+    p = p.trim(); if (!p) return;
+    const hit = [...core].filter(c => p.includes(c)).length;
+    if (hit < 2 && !(core.length <= 2 && hit >= 1)) out.push(p);
+  });
+  return out.join('、');
+}
+let OVROW = null;   // 分工表高亮的時段
 function ovwHTML(rows) {
   const H = D.hosts, L = meList();
   const sel = OVSEL !== null ? (OVSEL ? [OVSEL] : []) : L;
   const R = rows.slice(1).filter(r => r[0] || r[1]).map(r => { const i = segOf(r[0], r[1]);
-    return { t: t0(r[0]) || r[0], n: i >= 0 ? shortT(D.segs[i].title) : r[1], full: r[1], who: H.filter(w => (r[2] || '').includes(w)), i }; });
+    return { t: t0(r[0]) || r[0], n: i >= 0 ? shortT(D.segs[i].title) : r[1], x: i >= 0 ? extraT(D.segs[i].title, shortT(D.segs[i].title)) : '', who: H.filter(w => (r[2] || '').includes(w)), i }; });
   if (PREF.ov === '3') {
     const one = sel.length ? sel : null;
     return '<div class="ovt">' + R.map(r => { const mine = !one || r.who.some(w => one.includes(w));
-        return `<div class="ox${mine ? '' : ' dim'}"${r.i >= 0 ? ` data-go="${r.i}"` : ''}><span class="t num">${esc(r.t)}</span><span class="dt"></span><span class="m"><b>${esc(r.n)}</b><small>${esc(r.full)}</small></span><span class="avs">${r.who.map(w => `<button data-ovw="${esc(w)}" aria-label="只看${esc(w)}">${avH(w, one ? one.includes(w) : true)}</button>`).join('')}</span></div>`; }).join('') + '</div>';
+        return `<div class="ox${mine ? '' : ' dim'}"${r.i >= 0 ? ` data-go="${r.i}"` : ''}><span class="t num">${esc(r.t)}</span><span class="dt"></span><span class="m"><b>${esc(r.n)}</b>${r.x ? `<small>${esc(r.x)}</small>` : ''}</span><span class="avs">${r.who.map(w => `<button data-ovw="${esc(w)}" aria-label="只看${esc(w)}">${avH(w, one ? one.includes(w) : true)}</button>`).join('')}</span></div>`; }).join('') + '</div>';
   }
-  return `<div class="ovm" style="--n:${H.length}"><div class="mr mh"><span class="mc0">${sel.length ? '' : '<small>點頭像看自己那欄</small>'}</span>${H.map(w => `<button data-ovw="${esc(w)}" class="hc${sel.includes(w) ? ' col' : ''}" aria-label="${esc(w)}">${avH(w)}</button>`).join('')}</div>` +
-    R.map(r => `<div class="mr"${r.i >= 0 ? ` data-go="${r.i}"` : ''}><span class="mc0"><span class="t num">${esc(r.t)}</span>${esc(r.n)}</span>${H.map(w => `<span class="cl${sel.includes(w) ? ' col' : ''}">${r.who.includes(w) ? `<i style="background:${hcOf(w)}"></i>` : ''}</span>`).join('')}</div>`).join('') +
+  return `<div class="ovm" style="--n:${H.length}"><div class="mr mh"><span class="mc0">${sel.length ? '' : '<small>點欄看主持人、點時間看時段</small>'}</span>${H.map(w => `<button data-ovw="${esc(w)}" class="hc${sel.includes(w) ? ' col' : ''}" aria-label="${esc(w)}">${avH(w)}</button>`).join('')}</div>` +
+    R.map((r, k) => `<div class="mr${OVROW === k ? ' row' : ''}"><button class="mc0" data-ovr="${k}"><span class="t num">${esc(r.t)}</span>${esc(r.n)}</button>${H.map(w => `<span class="cl${sel.includes(w) ? ' col' : ''}" data-ovw="${esc(w)}">${r.who.includes(w) ? `<i style="background:${hcOf(w)}"></i>` : ''}</span>`).join('')}</div>`).join('') +
     `<div class="mr mt"><span class="mc0">段數</span>${H.map(w => `<span class="cl num${sel.includes(w) ? ' col' : ''}">${R.filter(r => r.who.includes(w)).length}</span>`).join('')}</div></div>`;
 }
 function factsHTML() {
@@ -656,6 +675,7 @@ document.getElementById('dock').addEventListener('click', e => { const b = e.tar
 sheet.addEventListener('click', e => {
   if (e.target.closest('.x') || e.target.classList.contains('bg')) return closeSheet();
   const w = e.target.closest('[data-w]'); if (w) return toggleMe(w.dataset.w);
+  const orow = e.target.closest('[data-ovr]'); if (orow) { const k = +orow.dataset.ovr; OVROW = OVROW === k ? null : k; return openSheet('info', true); }
   const ov = e.target.closest('[data-ovw]'); if (ov) { const w = ov.dataset.ovw, cur = OVSEL !== null ? OVSEL : (meList().length === 1 ? meList()[0] : null); OVSEL = cur === w ? '' : w; return openSheet('info', true); }
   const go = e.target.closest('[data-go]'); if (go) { closeSheet(); return goSeg(+go.dataset.go); }
   const f = e.target.closest('[data-fs]'); if (f) { setFS(FS + +f.dataset.fs); return openSheet('fs', true); }
