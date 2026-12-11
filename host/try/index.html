@@ -383,7 +383,6 @@ body.compact .tall{top:8px}
 .ovm .mc0{border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit;font-size:15px;font-weight:700}
 .ovm .cl{cursor:pointer}
 .ovm .mr.row{background:#E9ECF7}
-.ovm .mr.row .cl.col{background:#F6D5E0}
 .ovm .mr.row .mc0{color:var(--navy)}
 .ovt .m{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
 .ovt .m small{white-space:normal}
@@ -675,8 +674,8 @@ document.getElementById('dock').addEventListener('click', e => { const b = e.tar
 sheet.addEventListener('click', e => {
   if (e.target.closest('.x') || e.target.classList.contains('bg')) return closeSheet();
   const w = e.target.closest('[data-w]'); if (w) return toggleMe(w.dataset.w);
-  const orow = e.target.closest('[data-ovr]'); if (orow) { const k = +orow.dataset.ovr; OVROW = OVROW === k ? null : k; return openSheet('info', true); }
-  const ov = e.target.closest('[data-ovw]'); if (ov) { const w = ov.dataset.ovw, cur = OVSEL !== null ? OVSEL : (meList().length === 1 ? meList()[0] : null); OVSEL = cur === w ? '' : w; return openSheet('info', true); }
+  const orow = e.target.closest('[data-ovr]'); if (orow) { const k = +orow.dataset.ovr; OVROW = OVROW === k ? null : k; if (OVROW !== null) OVSEL = ''; return openSheet('info', true); }
+  const ov = e.target.closest('[data-ovw]'); if (ov) { const w = ov.dataset.ovw, cur = OVSEL !== null ? OVSEL : (meList().length === 1 ? meList()[0] : null); OVSEL = cur === w ? '' : w; OVROW = null; return openSheet('info', true); }
   const go = e.target.closest('[data-go]'); if (go) { closeSheet(); return goSeg(+go.dataset.go); }
   const f = e.target.closest('[data-fs]'); if (f) { setFS(FS + +f.dataset.fs); return openSheet('fs', true); }
   const k = e.target.closest('[data-set]'); if (k) { setPref(k.dataset.set, k.dataset.v); openSheet('info', true); }
