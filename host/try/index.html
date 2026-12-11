@@ -142,7 +142,7 @@ main{max-width:calc(var(--maxW) + 32px);margin:0 auto;padding:4px 16px 0}
 .ph{color:var(--pinkBtn);background:var(--pinkBg);padding:0 2px}
 body.me .ln{opacity:.4}
 body.me .ln.mine{opacity:1;background:var(--pinkBg);margin:6px -16px;padding:12px 16px;border-top-color:transparent}
-.skin-c.me .ln.mine{margin:6px -2px;padding:12px 12px;background:#F6E7EA}
+.skin-c.me .ln.mine{margin:6px -12px;padding:12px;background:#F6E7EA}
 body.me .ln.mine+.ln{border-top-color:transparent}
 body.me .off{opacity:.4}
 .p{margin:8px 0}
@@ -152,7 +152,8 @@ body.me .off{opacity:.4}
 .skin-c .dock{padding:4px 8px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .dock button{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;min-width:96px;padding:0 14px 1px;border:0;background:none;color:inherit;font-size:16px;font-weight:700;line-height:1;letter-spacing:.06em;white-space:nowrap;border-radius:calc(var(--barR) - 4px)}
 .skin-c .dock button{font-weight:500}
-.dock button+button{box-shadow:inset 1px 0 0 rgba(255,255,255,.18)}
+.dock button{position:relative}
+.dock button+button::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:rgba(255,255,255,.2)}
 .dock button:active{background:rgba(255,255,255,.14)}
 .dock svg{flex:none;width:20px;height:20px}
 .dock .meN{max-width:5.5em;overflow:hidden;text-overflow:ellipsis}
@@ -285,6 +286,14 @@ body.me.ln6 .ln.mine .who{background:#fff}
 .skin-c.ln7 .who .use,.skin-c.ln8 .who .use{background:linear-gradient(transparent 60%,#F3DDE2 60%)}
 body.me.ln7 .ln.mine .who .use,body.me.ln8 .ln.mine .who .use{background:linear-gradient(transparent 58%,#FEC1CF 58%)}
 .ln5 .tgs,.ln6 .tgs,.ln7 .tgs,.ln8 .tgs{display:none}
+
+/* ---- 12/12 04:00 Ⓒ 修正：頭像放大、環節標題下方間距縮小 ---- */
+.skin-c .who .av{width:32px;height:32px;font-size:16px}
+.skin-c.ln8 .say{padding-left:40px}
+.skin-c.ln7 .say{padding-left:40px}
+.skin-c .sh{padding:20px 40px 8px 2px}
+.skin-c .seg:not(.closed) .sb>.note:first-child,.skin-c .sb>.facts:first-child{margin-top:6px}
+.skin-c .seg.closed .sh{padding-bottom:18px}
 </style>
 </head>
 <body class="skin-a">
