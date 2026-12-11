@@ -251,7 +251,7 @@ body.me .off{opacity:.4}
 .ln4 .who .av{width:28px;height:28px}
 body.me.ln4 .ln.mine .tg{background:#fff}
 .tn2 .usebar{gap:10px;margin:22px 0 4px;letter-spacing:0}
-.tn2 .usebar::before{width:4px;height:24px;background:var(--pinkUI)}
+.tn2 .usebar::before{display:none}
 .tn2 .usebar .ut{font-size:24px;font-weight:500;color:var(--navy);line-height:1;letter-spacing:.02em}
 .tn2 .usebar .ul{font-size:15px;font-weight:700;color:var(--sub);letter-spacing:.12em}
 .tn2 .usebar::after{content:"";flex:1;height:1px;background:var(--line2);margin-left:4px}
@@ -264,8 +264,10 @@ body.me.ln4 .ln.mine .tg{background:#fff}
 .tab.now::before{content:"現在";display:inline-flex;align-items:center;height:18px;padding:0 5px 1px;margin-right:5px;background:var(--pinkUI);color:#fff;font-size:11px;font-weight:700;line-height:1;vertical-align:2px;letter-spacing:.06em}
 
 /* ---- 12/12 04:00 名字＋行動提示三案（都保留完整名字、台詞縮排對齊名字） ---- */
-.ln5 .who,.ln6 .who,.ln7 .who{font-size:1em;flex-wrap:wrap;row-gap:4px}
-.ln5 .say,.ln6 .say,.ln7 .say{padding-left:36px;margin-top:6px}
+.ln5 .who,.ln6 .who,.ln7 .who,.ln8 .who{font-size:1em;flex-wrap:wrap;row-gap:4px}
+.ln7 .say,.ln8 .say{padding-left:36px;margin-top:6px}
+.ln5 .say{margin-top:6px}
+.ln8 .who .nm{display:none}
 .ln5 .who .nm,.ln6 .who .nm,.ln7 .who .nm{font-size:15px;font-weight:500;color:var(--sub);letter-spacing:.06em}
 /* ① 粗字：名字灰小字＋細直線，行動提示深藍粗體跟台詞一樣大 */
 .ln5 .who .use{font-size:1em;color:var(--navy);font-weight:700;letter-spacing:.04em;padding-left:10px;border-left:1px solid var(--line)}
@@ -279,10 +281,10 @@ body.me.ln4 .ln.mine .tg{background:#fff}
 .ln6 .say{padding-left:30px}
 body.me.ln6 .ln.mine .who{background:#fff}
 /* ③ 螢光筆：行動提示粗體，下方半格淡粉螢光筆，名字灰色在前 */
-.ln7 .who .use{font-size:1em;color:var(--ink);font-weight:700;letter-spacing:.04em;background:linear-gradient(transparent 58%,var(--pinkBg2) 58%);padding:0 2px}
-.skin-c.ln7 .who .use{background:linear-gradient(transparent 60%,#F3DDE2 60%)}
-body.me.ln7 .ln.mine .who .use{background:linear-gradient(transparent 58%,#FEC1CF 58%)}
-.ln5 .tgs,.ln6 .tgs,.ln7 .tgs{display:none}
+.ln7 .who .use,.ln8 .who .use{font-size:1em;color:var(--ink);font-weight:700;letter-spacing:.04em;background:linear-gradient(transparent 58%,var(--pinkBg2) 58%);padding:0 2px}
+.skin-c.ln7 .who .use,.skin-c.ln8 .who .use{background:linear-gradient(transparent 60%,#F3DDE2 60%)}
+body.me.ln7 .ln.mine .who .use,body.me.ln8 .ln.mine .who .use{background:linear-gradient(transparent 58%,#FEC1CF 58%)}
+.ln5 .tgs,.ln6 .tgs,.ln7 .tgs,.ln8 .tgs{display:none}
 </style>
 </head>
 <body class="skin-a">
@@ -519,7 +521,7 @@ sheet.addEventListener('click', e => {
 function setFS(v) { FS = Math.max(15, Math.min(28, v)); localStorage.setItem(LT('fs2'), FS); document.documentElement.style.setProperty('--fs', FS + 'px'); }
 function setSkin(s) { SKIN = s; localStorage.setItem(LT('skin'), s); B.classList.toggle('skin-a', s === 'a'); B.classList.toggle('skin-c', s === 'c');
   document.querySelector('meta[name=theme-color]').content = s === 'a' ? '#FBF7EF' : '#F7F5F0'; setTopH(); }
-const TSET = [['skin', '外觀', [['a', 'Ⓐ 紙本'], ['c', 'Ⓒ 無印']]], ['ln', '台詞', [['5', '①粗字'], ['6', '②提示條'], ['7', '③螢光筆'], ['1', '原本']]], ['tn', '時間節點', [['2', '大時間'], ['1', '原本']]]];
+const TSET = [['skin', '外觀', [['a', 'Ⓐ 紙本'], ['c', 'Ⓒ 無印']]], ['ln', '台詞', [['7', '螢光筆'], ['8', '螢光筆無名'], ['5', '粗字不縮排'], ['1', '原本']]], ['tn', '時間節點', [['2', '大時間'], ['1', '原本']]]];
 const PREF = { skin: SKIN, ln: qs.get('ln') || localStorage.getItem(LT('ln3')) || '7', tn: qs.get('tn') || localStorage.getItem(LT('tn')) || '2' };
 function setPref(k, v) {
   PREF[k] = v; localStorage.setItem(LT(k === 'ln' ? 'ln3' : k), v);
