@@ -20,16 +20,16 @@ def stamp(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(h
 def draft():
     s=src()
     tag=f'<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 {stamp()}</div>'
-    cmp='''<div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;gap:4px;align-items:center;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)">九大主題頁
-<button data-tp="">A 弧線光點</button><button data-tp="b">B 三輪串線</button></div>
+    cmp='''<div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;gap:4px;align-items:center;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)">九宮格輪次
+<button data-gr="ac">A＋C 本輪亮＋點名</button><button data-gr="a">A 本輪亮</button><button data-gr="b">B 每格標輪次</button><button data-gr="ab">A＋B</button></div>
 <style>#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
 <script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage');
 ['click','mousedown','pointerdown','keydown'].forEach(t=>bar.addEventListener(t,e=>e.stopPropagation()));
-function setTP(v){ if(v) st().dataset.tp=v; else delete st().dataset.tp; try{localStorage.setItem('ng-draft-tp',v)}catch(e){}
- bar.querySelectorAll('button[data-tp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tp===v)); }
-bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; setTP(b.dataset.tp); b.blur();});
-addEventListener('DOMContentLoaded',()=>{let v='';try{const x=localStorage.getItem('ng-draft-tp');if(x!==null)v=x}catch(e){} setTP(new URLSearchParams(location.search).get('tp')??v);});})();</script>'''
-    s=s.replace('<div id="viewport">',tag+'\n<div id="viewport">',1)   # 比較列：目前沒有待選方案（要比較時再把 cmp 加回來）
+function setTP(v){ st().dataset.gr=v; try{localStorage.setItem('ng-draft-gr',v)}catch(e){}
+ bar.querySelectorAll('button[data-gr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gr===v)); }
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; setTP(b.dataset.gr); b.blur();});
+addEventListener('DOMContentLoaded',()=>{let v='ac';try{const x=localStorage.getItem('ng-draft-gr');if(x)v=x}catch(e){} setTP(new URLSearchParams(location.search).get('gr')??v);});})();</script>'''
+    s=s.replace('<div id="viewport">',tag+'\n'+cmp+'\n<div id="viewport">',1)
     write('draft/index.html',s)
 def offline(s):
     tmp=os.path.join(C,'deck.html'); open(tmp,'w',encoding='utf-8').write(s)
