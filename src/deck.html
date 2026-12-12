@@ -1405,7 +1405,7 @@ function show(v){
 }
 
 /* ---------- 九宮格 ---------- */
-const nextPlayable=()=>CELLS.filter(c=>c.r<=S.round).map(c=>c.n).find(n=>qs(n).length&&!S.done.has(n));   // 只亮這一輪（含之前）還沒答的格子
+const nextPlayable=()=>CELLS.filter(c=>c.r===S.round).map(c=>c.n).find(n=>qs(n).length&&!S.done.has(n));   // 只亮這一輪還沒答的格子（12/13：前幾輪沒答的不再插隊；要補答就直接點那一格）
 function buildBoard(){
   const b=$('board'); b.innerHTML=''; const nx=nextPlayable();
   CELLS.forEach(c=>{
