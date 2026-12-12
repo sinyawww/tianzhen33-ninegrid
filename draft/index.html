@@ -755,11 +755,10 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .qtime{text-align:right;font-family:var(--serif)}
 .qtime small{display:block;font-size:28px;letter-spacing:.3em;color:#FFBAD3}
 .qtime b{display:block;margin:0 0 6px;font-size:64px;font-weight:900;letter-spacing:.06em;color:var(--cream)}
-.qbody.qd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding-bottom:20px}
-.card{position:relative;box-sizing:border-box;width:1560px;display:flex;flex-direction:column;padding:40px 56px 64px;border-radius:34px;background:linear-gradient(180deg,rgba(238,122,158,.45) 0%,rgba(223,90,133,.82) 45%,#C1436E 100%);box-shadow:0 30px 80px rgba(5,4,20,.35)}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:236px;gap:22px}
-.slot{position:relative;display:flex;align-items:center;gap:26px;padding:22px 28px;border-radius:24px;background:#fff;border:0;box-shadow:0 6px 18px rgba(114,38,63,.18);transition:transform .45s,box-shadow .45s,border-color .45s}
-.slot.on{transform:translateY(-5px);box-shadow:0 16px 34px rgba(114,38,63,.32),0 0 0 4px #FFF1F4}
+.qbody.qd{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding-bottom:30px}
+.card{position:relative;box-sizing:border-box;width:auto;margin:0 14px;display:flex;flex-direction:column;padding:56px 56px 66px;border-radius:34px;background:linear-gradient(180deg,rgba(238,122,158,.45) 0%,rgba(223,90,133,.82) 45%,#C1436E 100%)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:25px}
+.slot{position:relative;display:flex;align-items:center;gap:26px;padding:22px 28px;border-radius:24px;background:#fff;border:0}
 .slot .tx{min-width:0}
 .slot .nm{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.2;color:#0F1A55;white-space:nowrap}
 .slot .ds{margin-top:6px;font-size:23px;white-space:nowrap;line-height:1.45;color:#5A6070}
@@ -917,7 +916,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @keyframes cellCall{0%{transform:none}28%{transform:scale(1.035);box-shadow:inset 0 0 0 2.5px #FFD9E6,0 0 18px rgba(254,156,182,.35)}100%{transform:none}}   /* 格寬 540、間距 26：放大 1.035 每邊約 9px，碰不到旁邊的格子 */
 </style>
 
-<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/13 03:48</div>
+<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/13 04:02</div>
 <div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)"><div class="cmprow">九宮格輪次<button data-k="gr" data-v="ac">A＋C 本輪亮＋點名</button><button data-k="gr" data-v="a">A 本輪亮</button><button data-k="gr" data-v="b">B 每格標輪次</button><button data-k="gr" data-v="ab">A＋B</button></div></div>
 <style>#cmpbar .cmprow{display:flex;gap:4px;align-items:center}#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
 <script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage'),D={"gr": "ac"};
