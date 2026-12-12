@@ -737,48 +737,72 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .clock b{display:block;margin-top:2px;font-size:96px;line-height:1;font-weight:900;letter-spacing:.04em;color:#FFE3EC;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(254,156,182,.45)}
 .clock b:empty{display:none}
 .clock .lbl{font-size:24px;letter-spacing:.2em;color:rgba(255,196,216,.8);font-family:var(--sans);font-weight:500}
-/* 樓層剖面 */
-.qbody{flex:1;display:flex;gap:44px;margin-top:34px;min-height:0;transition:opacity .8s,filter .8s}
-.bld{position:relative;flex:0 0 1010px;display:flex;flex-direction:column;gap:14px;padding-right:140px}
-.fl{position:relative;flex:1;display:flex;align-items:center;gap:26px;padding:0 30px 0 0;border-radius:22px;
-  background:linear-gradient(180deg,rgba(38,39,82,.55),rgba(30,36,86,.78));border:1.5px solid rgba(255,214,230,.14);transition:border-color .6s,box-shadow .6s,background .6s}
-.fl .fn{flex:0 0 110px;align-self:stretch;display:grid;place-items:center;border-right:1.5px solid rgba(255,214,230,.14);font-family:var(--serif);font-weight:900;font-size:50px;color:rgba(255,228,238,.75);transition:color .6s}
-.fl .fd{flex:0 0 200px;font-size:23px;line-height:1.45;letter-spacing:.06em;color:var(--muted)}
-.fl .chips{flex:1;display:flex;flex-wrap:wrap;gap:12px}
-.fl.dim{opacity:.55}
-.fl.on{border-color:rgba(255,196,216,.6);box-shadow:0 0 28px rgba(254,156,182,.22);background:linear-gradient(180deg,rgba(60,48,108,.7),rgba(40,42,100,.88))}
-.fl.on .fn{color:#FFE3EC}
-.chip{display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 10px;border-radius:999px;background:rgba(255,240,246,.07);border:1.5px solid rgba(255,214,230,.22);
-  font-family:var(--serif);font-weight:700;font-size:30px;letter-spacing:.04em;color:var(--cream);transition:all .5s cubic-bezier(.2,.8,.2,1)}
-.chip i{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:24px;font-weight:900;color:#FFE3EC;border:1.5px solid rgba(255,196,216,.7)}
-.chip.gift i{border-color:transparent;background:#DF5A85;color:#fff}
-.chip.on{background:linear-gradient(180deg,#FFD9E4,#FE9CB6);border-color:#FFE3EC;color:#3A1430;transform:scale(1.06);box-shadow:0 0 26px rgba(254,156,182,.55)}
-.chip.on i{background:#DF5A85;border-color:#DF5A85;color:#fff}
-.fl .note{font-family:var(--serif);font-size:28px;letter-spacing:.1em;color:var(--muted)}
-/* 跨樓層：好友簽名（直的膠囊，貫穿四層） */
-.xfl{position:absolute;right:0;top:0;bottom:0;width:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border-radius:62px;
-  background:rgba(255,240,246,.06);border:1.5px dashed rgba(255,214,230,.35);transition:all .5s}
-.xfl i{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-family:var(--serif);font-size:26px;font-weight:900;color:#FFE3EC;border:1.5px solid rgba(255,196,216,.7)}
-.xfl b{writing-mode:vertical-rl;font-family:var(--serif);font-size:32px;letter-spacing:.3em;color:var(--cream)}
-.xfl small{writing-mode:vertical-rl;font-size:20px;letter-spacing:.3em;color:var(--muted)}
-.xfl.on{background:linear-gradient(180deg,#FFD9E4,#FE9CB6);border:1.5px solid #FFE3EC;box-shadow:0 0 26px rgba(254,156,182,.5)}
-.xfl.on b,.xfl.on small{color:#3A1430}.xfl.on i{background:#DF5A85;border-color:#DF5A85;color:#fff}
-/* 右欄：怎麼玩＋目前介紹的關卡 */
-.qside{flex:1;display:flex;flex-direction:column;gap:22px;min-width:0}
-.howto{padding:30px 36px;border-radius:26px;background:linear-gradient(180deg,rgba(250,240,255,.09),rgba(250,240,255,.03));border:1.5px solid var(--edge)}
-.howto h3{margin:0 0 12px;font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:.12em;color:#FFBAD3}
-.howto p{margin:0;font-family:var(--serif);font-size:36px;font-weight:700;line-height:1.55;letter-spacing:.04em;color:var(--cream)}
-.howto p em{font-style:normal;color:#FE9CB6}
-.howto .sub{margin-top:12px;font-family:var(--sans);font-size:24px;font-weight:500;line-height:1.55;color:var(--muted)}
-.spot{position:relative;flex:1;padding:30px 36px;border-radius:26px;background:linear-gradient(180deg,rgba(60,48,108,.6),rgba(36,40,96,.85));border:1.5px solid rgba(255,196,216,.45);overflow:hidden}
-.spot .sp-in{transition:opacity .45s,transform .45s}
-.spot .sp-in.out{opacity:0;transform:translateY(14px)}
-.spot .sp-tag{display:inline-block;padding:6px 18px;border-radius:999px;background:#DF5A85;color:#fff;font-size:24px;font-weight:700;letter-spacing:.14em}
-.spot h4{margin:16px 0 10px;font-family:var(--serif);font-size:52px;font-weight:900;letter-spacing:.06em;color:#FFE3EC}
-.spot p{margin:0;font-size:29px;line-height:1.6;color:rgba(240,236,255,.85)}
-.spot .dots{position:absolute;right:36px;top:44px;display:flex;gap:10px}
-.spot .dots s{width:12px;height:12px;border-radius:50%;background:rgba(255,214,230,.25);transition:all .4s}
-.spot .dots s.on{background:#FE9CB6;width:30px;border-radius:6px}
+/* 闖關頁：三種排版比稿（stage data-qs：c 樓層三欄／b 大卡輪播／d 集章卡） */
+.qno{flex:none;display:grid;place-items:center;border-radius:50%;font-family:var(--serif);font-weight:900;color:#FFE3EC;border:1.5px solid rgba(255,196,216,.7)}
+.qno.g{border-color:transparent;background:#DF5A85;color:#fff}
+.on>.qno,.on .qno{background:#DF5A85;border-color:#DF5A85;color:#fff}
+/* C 樓層三欄 */
+.qc{flex:1;display:flex;flex-direction:column;gap:22px}
+.qc .cols{flex:1;display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:26px}
+.fc{position:relative;display:flex;flex-direction:column;padding:30px 34px;border-radius:28px;background:linear-gradient(180deg,rgba(38,39,82,.62),rgba(30,36,86,.85));border:1.5px solid rgba(255,214,230,.16);overflow:hidden;transition:border-color .6s,box-shadow .6s}
+.fc.on{border-color:rgba(255,196,216,.6);box-shadow:0 0 34px rgba(254,156,182,.2)}
+.fc .fh{display:flex;align-items:baseline;gap:20px;margin-bottom:22px}
+.fc .fh b{font-family:var(--serif);font-weight:900;font-size:96px;line-height:1;color:#FFE3EC;text-shadow:0 0 30px rgba(254,156,182,.35)}
+.fc .fh span{font-size:26px;letter-spacing:.08em;color:var(--muted);line-height:1.4}
+.fc .sts{flex:1;display:flex;flex-direction:column;gap:14px}
+.fc:not(.two) .st{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 28px}
+.fc:not(.two) .st .sr{font-size:44px}
+.fc.two .sts{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+.st{padding:16px 20px;border-radius:20px;background:rgba(255,240,246,.05);border:1.5px solid rgba(255,214,230,.14);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.st .sr{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-weight:900;font-size:36px;color:var(--cream)}
+.st .qno{width:54px;height:54px;font-size:26px}
+.st p{margin:12px 0 0;font-size:26px;line-height:1.5;color:var(--muted);transition:color .5s}
+.st.on{background:linear-gradient(180deg,#FFE1EA,#FEA9C1);border-color:#FFE3EC;box-shadow:0 0 26px rgba(254,156,182,.45)}
+.st.on .sr{color:#3A1430}
+.st.on p{color:#5A2944}
+.fc.gift .st{background:rgba(223,90,133,.16)}
+.qc .xr{display:flex;align-items:center;gap:22px;padding:20px 30px;border-radius:999px;background:rgba(255,240,246,.05);border:1.5px dashed rgba(255,214,230,.35);font-family:var(--serif);font-weight:900;font-size:34px;color:var(--cream);transition:all .5s}
+.qc .xr .qno{width:54px;height:54px;font-size:26px}
+.qc .xr span{font-family:var(--sans);font-weight:500;font-size:28px;color:var(--muted)}
+.qc .xr.on{background:linear-gradient(180deg,#FFE1EA,#FEA9C1);border:1.5px solid #FFE3EC;color:#3A1430;box-shadow:0 0 26px rgba(254,156,182,.45)}
+.qc .xr.on span{color:#5A2944}
+/* B 大卡輪播 */
+.qb{flex:1;display:flex;gap:36px}
+.qb .big{position:relative;flex:1.55;padding:50px 60px;border-radius:32px;background:linear-gradient(160deg,rgba(66,50,116,.72),rgba(30,36,92,.9));border:1.5px solid rgba(255,196,216,.45);overflow:hidden;box-shadow:0 0 50px rgba(254,156,182,.12)}
+.qb .wm{position:absolute;right:-20px;bottom:-110px;font-family:var(--serif);font-weight:900;font-size:520px;line-height:1;color:rgba(255,214,230,.07);letter-spacing:-.02em;transition:opacity .45s}
+.qb .bi{position:relative;transition:opacity .45s,transform .45s}
+.qb .bi.out,.qb .wm.out{opacity:0}.qb .bi.out{transform:translateY(16px)}
+.qb .tag{display:inline-block;padding:8px 24px;border-radius:999px;background:#DF5A85;color:#fff;font-size:30px;font-weight:700;letter-spacing:.14em}
+.qb h3{margin:34px 0 22px;font-family:var(--serif);font-weight:900;font-size:120px;line-height:1.1;letter-spacing:.04em;color:#FFE3EC;text-shadow:0 0 36px rgba(254,156,182,.4)}
+.qb .bi p{margin:0;max-width:820px;font-size:40px;line-height:1.6;color:rgba(240,236,255,.88)}
+.qb .toks{position:absolute;left:60px;bottom:44px;display:flex;gap:14px}
+.qb .toks .qno{width:60px;height:60px;font-size:28px;opacity:.55;transition:all .4s}
+.qb .toks .qno.on{opacity:1;transform:scale(1.15);box-shadow:0 0 18px rgba(254,156,182,.6)}
+.qb .side{flex:1;display:flex;flex-direction:column;gap:20px}
+.qb .stp{flex:1;display:flex;align-items:center;gap:26px;padding:0 36px;border-radius:26px;background:linear-gradient(180deg,rgba(38,39,82,.62),rgba(30,36,86,.85));border:1.5px solid rgba(255,214,230,.16)}
+.qb .stp .sn{flex:none;width:74px;height:74px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-family:var(--serif);font-weight:900;font-size:34px;color:#FFE3EC;border:1.5px solid rgba(255,196,216,.7)}
+.qb .stp b{display:block;font-family:var(--serif);font-weight:900;font-size:42px;color:var(--cream)}
+.qb .stp span{display:block;margin-top:6px;font-size:26px;color:var(--muted)}
+.qb .stp em{font-style:normal;color:#FE9CB6}
+/* D 集章卡 */
+.qd{flex:1;display:flex;justify-content:center;padding-bottom:34px}
+.card{position:relative;display:flex;flex-direction:column;width:1560px;padding:36px 56px 40px;border-radius:34px;background:linear-gradient(180deg,rgba(255,236,243,.12),rgba(255,236,243,.05));border:1.5px solid rgba(255,214,230,.3);box-shadow:0 30px 80px rgba(5,4,20,.35)}
+.card .ch{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px}
+.card .ch b{font-family:var(--serif);font-weight:900;font-size:50px;letter-spacing:.14em;color:#FFE3EC}
+.card .ch span{font-size:30px;letter-spacing:.08em;color:var(--muted)}
+.card .ch span em{font-style:normal;color:#FE9CB6;font-weight:700}
+.slots{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px;margin-bottom:24px}
+.slot{display:flex;align-items:center;gap:24px;padding:22px 26px;border-radius:24px;background:rgba(20,22,60,.55);border:1.5px solid rgba(255,214,230,.14);transition:all .45s}
+.slot.on{border-color:rgba(255,196,216,.7);box-shadow:0 0 26px rgba(254,156,182,.3);background:rgba(60,48,108,.7)}
+.ring{position:relative;flex:none;width:118px;height:118px;border-radius:50%;border:3px dashed rgba(255,196,216,.5);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:46px;color:rgba(255,228,238,.85)}
+.ring .ink{position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F37C9E,#DF5A85 60%,#B23D68);display:grid;place-items:center;color:#fff;font-size:30px;letter-spacing:.06em;transform:scale(2.2) rotate(-18deg);opacity:0;box-shadow:0 0 0 4px rgba(255,214,230,.25)}
+.slot.stamped .ink{animation:stampIn .45s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes stampIn{0%{transform:scale(2.2) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.slot .sx b{display:block;font-family:var(--serif);font-weight:900;font-size:40px;color:var(--cream)}
+.slot .sx i{display:inline-block;margin:8px 0 6px;padding:3px 14px;border-radius:999px;background:rgba(223,90,133,.85);color:#fff;font-style:normal;font-size:22px;font-weight:700;letter-spacing:.1em}
+.slot .sx p{margin:0;font-size:24px;line-height:1.45;color:var(--muted)}
+.done{position:absolute;left:50%;bottom:-36px;transform:translate(-50%,20px);padding:18px 46px;border-radius:999px;background:linear-gradient(180deg,#FFD9E4,#FE9CB6);color:#3A1430;font-family:var(--serif);font-weight:900;font-size:40px;letter-spacing:.08em;white-space:nowrap;box-shadow:0 0 40px rgba(254,156,182,.6);opacity:0;transition:opacity .6s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.card.full .done{opacity:1;transform:translate(-50%,0)}
 /* 最後 5 分鐘：各就各位 */
 .p2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .9s}
 .info.ph2 .qbody,.info.ph2 .bbody,.info.ph2 .ihead{opacity:0;filter:blur(6px);transition:opacity .8s,filter .8s}
@@ -913,6 +937,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 
 <div id="viewport">
 <div id="stage" data-gr="ac" data-view="title" data-pk="warm" data-ui="deepb" data-bg="d">
+<script>(function(){ const st=document.getElementById('stage'); const f=()=>{ st.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'; }; f(); })();</script>   <!-- 一開頁就先縮放（檔案很大，等主程式跑到要好幾秒） -->
   <canvas id="sky" width="1920" height="1080"></canvas>
   <div class="halo" id="halo"></div>
   <svg class="hills" viewBox="0 0 1920 420" preserveAspectRatio="none" aria-hidden="true">
@@ -1017,11 +1042,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
   <section class="screen info" id="s-quest" hidden>
     <div class="ihead"><div><div class="ik">天鎮 33・桃源光影</div><h2>歡迎回家<span>・</span>闖關集章</h2></div>
       <div class="clock"><small id="qs-cl"></small><b id="qs-cd"></b></div></div>
-    <div class="qbody"><div class="bld" id="bld"></div>
-      <div class="qside">
-        <div class="howto"><h3>怎麼玩</h3><p>六關任選，<em>集滿&nbsp;4&nbsp;章</em><br>到 1F 禮物設置區<br>領取<em>紀念禮</em></p><div class="sub">報到時領取集章卡、行動卡</div></div>
-        <div class="spot"><div class="sp-in" id="sp-in"></div><div class="dots" id="sp-dots"></div></div>
-      </div></div>
+    <div class="qbody" id="qbody"></div>
     <div class="p2"><div class="ik">天鎮 33・桃源光影</div><h1>各就各位，馬上開始</h1><div class="p2s">請依顏色貼紙的組別入座</div><div class="p2c" id="qs-p2c"></div></div>
   </section>
 
@@ -1033,12 +1054,12 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
         <div class="bigclock"><small id="bk-cl"></small><b id="bk-cd"></b></div>
         <div class="tips">
           <div class="tip"><i></i><p>喝口水、上個洗手間，也可以到 2F、4F 走走看看</p></div>
-          <div class="tip"><i></i><p>還沒領紀念禮？完成行動卡、唸出口號<b>「天鎮 33，桃源光影」</b>，就能<b>快速通關</b>，到 1F 禮物設置區領取</p></div>
+          <div class="tip"><i></i><p>還沒領紀念禮？請找<b>樓主</b>進行<b>快速通關</b></p></div>
         </div>
       </div>
       <div class="bright"><h3>接下來還有</h3><div class="bs">精彩表演，還有兩輪摸彩</div><div class="upn" id="upn"></div></div>
     </div>
-    <div class="p2"><div class="ik">天鎮 33・桃源光影</div><h1>各就各位，馬上開始</h1><div class="p2s">請依組別回座，人數不足的組別，工作人員會協助補位</div><div class="p2c" id="bk-p2c"></div></div>
+    <div class="p2"><div class="ik">天鎮 33・桃源光影</div><h1>各就各位，精彩再開</h1><div class="p2s">請依組別回座，人數不足的組別，工作人員會協助補位</div><div class="p2c" id="bk-p2c"></div></div>
   </section>
 
   <!-- 整場流程的環節畫面 -->
@@ -1781,28 +1802,41 @@ $('fv').addEventListener('ended',()=>vidTip('影片結束　按 → 繼續'));
 const roundStart=r=>FLOW.findIndex(f=>f.round===r);
 /* ---------- 現場輔助畫面：闖關地圖、中場休息（依電腦時鐘倒數） ---------- */
 const STATIONS={1:{t:'客家飲食',fl:'2F',d:'到客家飲食體驗區，完成客家飲食體驗'},2:{t:'星光行動耶誕樹',fl:'2F',d:'在行動卡簽上名字，掛上星光行動耶誕樹'},
-  3:{t:'影片問答',fl:'2F',d:'觀賞近三年成果影片，掃描 QR Code 答題'},4:{t:'看板問答',fl:'4F',d:'觀看天鎮三十三載傳承看板，掃描 QR Code 答題，答案都在看板上'},
+  3:{t:'影片問答',fl:'2F',d:'觀賞近三年成果影片，掃描 QR Code 答題'},4:{t:'看板問答',fl:'4F',d:'觀看三十三載傳承看板，掃描 QR Code 答題'},
   5:{t:'好友簽名',fl:'跨樓層',d:'在集章卡背面，邀請現場 9 位來賓簽名'},6:{t:'桃源映心籤',fl:'2F',d:'抽一支桃源映心籤，或寫下新春祈福文'},
   g:{t:'領取紀念禮',fl:'1F',d:'集滿 4 章，到 1F 禮物設置區找樓主領取紀念禮'}};
-const FLOORS=[{f:'4F',d:'三十三載傳承看板<br>安親 DIY 區',st:[4]},{f:'3F',d:'光殿',note:'開放自由參拜'},{f:'2F',d:'成果影片・休息區',st:[1,2,3,6]},{f:'1F',d:'主舞台・報到處',st:['g']}];
+const FLOORS=[{f:'1F',d:'主舞台・報到處',st:['g'],cls:'gift'},{f:'2F',d:'成果影片・休息區',st:[1,2,3,6],cls:'two'},{f:'4F',d:'三十三載傳承看板<br>安親 DIY 區',st:[4]}];
 const SPOT=[1,2,3,6,4,5,'g'], CN='〇一二三四五六';
-const INFO={adj:{}, tick:0, spot:0, spotT:0, ph:0};
+const INFO={adj:{}, tick:0, spot:0, spotT:0, ph:0, dstep:0};
 const NOW_OFF=(()=>{ const m=/[?&]now=(\d{1,2}):(\d{2})/.exec(location.search); if(!m) return 0; const d=new Date(), t=new Date(d); t.setHours(+m[1],+m[2],0,0); return t-d; })();   // ?now=13:52 測試用
 function hm2date(hm,adj){ const [h,m]=hm.split(':').map(Number), d=new Date(Date.now()+NOW_OFF); d.setHours(h,m+(adj||0),0,0); return d; }
 const fmtHM=d=>d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
 function fmtLeft(ms){ if(ms<=0) return ''; const s=Math.ceil(ms/1000); if(s>99*60) return ''; return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
-function buildQuest(){
-  $('bld').innerHTML=FLOORS.map(F=>`<div class="fl${F.note?' dim':''}" data-f="${F.f}"><div class="fn">${F.f}</div><div class="fd">${F.d}</div><div class="chips">${F.note?`<span class="note">${F.note}・不設關卡</span>`:F.st.map(n=>`<span class="chip${n==='g'?' gift':''}" data-n="${n}"><i>${n==='g'?'禮':n}</i>${n==='g'?'禮物設置區・領紀念禮':STATIONS[n].t}</span>`).join('')}</div></div>`).join('')
-    +`<div class="xfl" data-n="5"><i>5</i><b>好友簽名</b><small>每一層都可以</small></div>`;
-  $('sp-dots').innerHTML=SPOT.map(()=>'<s></s>').join('');
+const qsv=()=>stage.dataset.qs||'c';
+const qn=(n,cls)=>`<span class="qno${n==='g'?' g':''}${cls?' '+cls:''}" data-n="${n}">${n==='g'?'禮':n}</span>`;
+const stName=n=>n==='g'?'禮物設置區':STATIONS[n].t;
+function buildQuest(){ const B=$('qbody'), v=qsv(); B.className='qbody q'+v; INFO.dstep=0;
+  if(v==='c'){ B.innerHTML=`<div class="qc"><div class="cols">${FLOORS.map(F=>`<div class="fc ${F.cls||''}" data-f="${F.f}"><div class="fh"><b>${F.f}</b><span>${F.d}</span></div><div class="sts">${F.st.map(n=>`<div class="st" data-n="${n}"><div class="sr">${qn(n)}${stName(n)}</div><p>${STATIONS[n].d}</p></div>`).join('')}</div></div>`).join('')}</div>
+      <div class="xr" data-n="5">${qn(5)}好友簽名<span>每一層都可以・邀請現場 9 位來賓簽名</span></div></div>`; }
+  else if(v==='b'){ B.innerHTML=`<div class="qb"><div class="big"><div class="wm" id="qb-wm"></div><div class="bi" id="qb-bi"></div><div class="toks">${SPOT.map(n=>qn(n)).join('')}</div></div>
+      <div class="side"><div class="stp"><i class="sn">1</i><div><b>報到領集章卡</b><span>還有行動卡和摸彩券</span></div></div><div class="stp"><i class="sn">2</i><div><b>六關<em>任選 4 關</em></b><span>2F、4F，依自己的節奏</span></div></div><div class="stp"><i class="sn">3</i><div><b>1F 領<em>紀念禮</em></b><span>集滿 4 章，到禮物設置區</span></div></div></div></div>`; }
+  else { B.innerHTML=`<div class="qd"><div class="card" id="qd-card"><div class="ch"><b>闖關集章卡</b><span>六關任選，集滿 <em>4 章</em>，到 1F 領<em>紀念禮</em></span></div>
+      <div class="slots">${[1,2,3,4,5,6].map(n=>`<div class="slot" data-n="${n}"><div class="ring">${n}<div class="ink">蓋章</div></div><div class="sx"><b>${STATIONS[n].t}</b><i>${STATIONS[n].fl}</i><p>${STATIONS[n].d}</p></div></div>`).join('')}</div>
+      <div class="done">集滿 4 章！到 1F 禮物設置區領紀念禮</div></div></div>`; }
 }
-function questSpot(i,anim){ INFO.spot=i; const n=SPOT[i], st=STATIONS[n];
-  document.querySelectorAll('#bld .chip,#bld .xfl').forEach(el=>el.classList.toggle('on',el.dataset.n==String(n)));
-  document.querySelectorAll('#bld .fl').forEach(el=>el.classList.toggle('on',el.dataset.f===st.fl));
-  document.querySelectorAll('#sp-dots s').forEach((d,j)=>d.classList.toggle('on',j===i));
-  const box=$('sp-in'), html=`<span class="sp-tag">${n==='g'?'集滿 4 章':'關卡'+CN[n]}・${st.fl}</span><h4>${st.t}</h4><p>${st.d}</p>`;
-  if(!anim){ box.innerHTML=html; return; }
-  box.classList.add('out'); setTimeout(()=>{ box.innerHTML=html; box.classList.remove('out'); },450); }
+function questSpot(i,anim){ INFO.spot=i; const n=SPOT[i], st=STATIONS[n], v=qsv();
+  document.querySelectorAll('#qbody [data-n]').forEach(el=>el.classList.toggle('on',el.dataset.n==String(n)));
+  document.querySelectorAll('#qbody .fc').forEach(el=>el.classList.toggle('on',el.dataset.f===st.fl));
+  if(v==='b'){ const bi=$('qb-bi'), wm=$('qb-wm'), html=`<span class="tag">${n==='g'?'集滿 4 章':'關卡'+CN[n]}</span><h3>${n==='g'?'領取紀念禮':st.t}</h3><p>${st.d}</p>`, w=st.fl==='跨樓層'?'全樓':st.fl;
+    if(!anim){ bi.innerHTML=html; wm.textContent=w; return; }
+    bi.classList.add('out'); wm.classList.add('out'); setTimeout(()=>{ bi.innerHTML=html; wm.textContent=w; bi.classList.remove('out'); wm.classList.remove('out'); },450); } }
+// D 集章卡：一格一格蓋章，蓋滿 4 章出現「集滿 4 章！」，停一下再重來
+const D_ORDER=[2,1,6,4];
+function questStamp(){ const c=$('qd-card'); if(!c) return; const k=INFO.dstep%7; INFO.dstep++;
+  if(k===0){ c.classList.remove('full'); document.querySelectorAll('#qbody .slot').forEach(el=>el.classList.remove('stamped','on')); return; }
+  if(k<=4){ const n=D_ORDER[k-1]; document.querySelectorAll('#qbody .slot').forEach(el=>el.classList.toggle('on',el.dataset.n==String(n))); document.querySelector(`#qbody .slot[data-n="${n}"]`).classList.add('stamped'); return; }
+  if(k===5){ document.querySelectorAll('#qbody .slot').forEach(el=>el.classList.remove('on')); c.classList.add('full'); } }
+window.onDraftOpt=k=>{ if(k==='qs'&&S.view==='quest') showInfo(S.fi); };
 function buildBreak(i){ const items=FLOW.slice(i+1).filter(f=>f.video==null&&f.id!=='end'&&f.id!=='photo'&&f.id!=='prize');
   const NAME={dance:'心舞季光影沙龍',r2:'九宮格積分賽 R2',draw2:'第二輪摸彩',talent:'天鎮才藝秀',r3:'九宮格積分賽 R3 決勝',draw3:'壓軸摸彩'};
   $('upn').innerHTML=items.map((f,j)=>`<div class="up${/^draw/.test(f.id)?' draw':''}" style="animation-delay:${.3+j*.15}s">${NAME[f.id]||f.nm}</div>`).join(''); }
@@ -1813,7 +1847,7 @@ function infoTick(){ const f=FLOW[S.fi]; if(!f||!f.kind) return; const adj=INFO.
   if(f.kind==='quest'){ $('qs-cl').textContent=fmtHM(t2)+' 準時開始'; $('qs-cd').textContent=fmtLeft(t2-now); $('qs-p2c').textContent=fmtLeft(t2-now); }
   else { const l=fmtLeft(t1-now); $('bk-cl').textContent=fmtHM(t1)+' 回座'+(l?'，還有':''); $('bk-cd').textContent=l; $('bk-p2c').textContent=fmtLeft(t2-now); } }
 function showInfo(i){ const f=FLOW[i]; S.fi=i; clearInterval(INFO.tick); clearInterval(INFO.spotT); INFO.ph=-1;
-  if(f.kind==='quest'){ buildQuest(); questSpot(0,false); INFO.spotT=setInterval(()=>{ if(S.view==='quest') questSpot((INFO.spot+1)%SPOT.length,true); },6500); }
+  if(f.kind==='quest'){ buildQuest(); if(qsv()==='d'){ INFO.spotT=setInterval(()=>{ if(S.view==='quest') questStamp(); },2000); } else { questSpot(0,false); INFO.spotT=setInterval(()=>{ if(S.view==='quest') questSpot((INFO.spot+1)%SPOT.length,true); },6500); } }
   else buildBreak(i);
   show(f.kind); infoTick(); INFO.ph=$(f.kind==='quest'?'s-quest':'s-brk').classList.contains('ph2')?1:0;
   INFO.tick=setInterval(()=>{ if(S.view==='quest'||S.view==='brk') infoTick(); else { clearInterval(INFO.tick); clearInterval(INFO.spotT); } },1000); }

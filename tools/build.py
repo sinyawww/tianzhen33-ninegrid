@@ -3,7 +3,7 @@
   python3 tools/build.py draft     src/deck.html → draft/index.html（草稿，所有修改先在這）
   python3 tools/build.py preplay   src/deck.html → pre-play/index.html ＋ pre-play/九宮格簡報_離線版.html（定案後才跑）
 離線版會重新收字（簡報用字＋Big5 常用字）並把 Google 可變字體切片內嵌，需要能連 fonts.gstatic.com。"""
-import os,re,sys,subprocess,datetime
+import json, os,re,sys,subprocess,datetime
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T=os.path.join(R,'tools'); C=os.path.join(T,'.cache'); os.makedirs(C,exist_ok=True)
 LINK_A='<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -20,15 +20,18 @@ def stamp(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(h
 def draft():
     s=src()
     tag=f'<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 {stamp()}</div>'
-    cmp='''<div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;gap:4px;align-items:center;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)">九宮格輪次
-<button data-gr="ac">A＋C 本輪亮＋點名</button><button data-gr="a">A 本輪亮</button><button data-gr="b">B 每格標輪次</button><button data-gr="ab">A＋B</button></div>
-<style>#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
-<script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage');
+    groups=[('gr','九宮格輪次','ac',[('ac','A＋C 本輪亮＋點名'),('a','A 本輪亮'),('b','B 每格標輪次'),('ab','A＋B')]),
+            ('qs','闖關頁','c',[('c','C 樓層三欄'),('b','B 大卡輪播'),('d','D 集章卡')])]
+    rows=''.join(f'<div class="cmprow">{lab}'+''.join(f'<button data-k="{k}" data-v="{v}">{t}</button>' for v,t in opts)+'</div>' for k,lab,dv,opts in groups)
+    dflt=json.dumps({k:dv for k,lab,dv,opts in groups})
+    cmp=f'''<div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)">{rows}</div>
+<style>#cmpbar .cmprow{{display:flex;gap:4px;align-items:center}}#cmpbar button{{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}}#cmpbar button[aria-pressed=true]{{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}}</style>
+<script>(function(){{const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage'),D={dflt};
 ['click','mousedown','pointerdown','keydown'].forEach(t=>bar.addEventListener(t,e=>e.stopPropagation()));
-function setTP(v){ st().dataset.gr=v; try{localStorage.setItem('ng-draft-gr',v)}catch(e){}
- bar.querySelectorAll('button[data-gr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gr===v)); }
-bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; setTP(b.dataset.gr); b.blur();});
-addEventListener('DOMContentLoaded',()=>{let v='ac';try{const x=localStorage.getItem('ng-draft-gr');if(x)v=x}catch(e){} setTP(new URLSearchParams(location.search).get('gr')??v);});})();</script>'''
+function set(k,v,init){{ st().dataset[k]=v; try{{localStorage.setItem('ng-draft-'+k,v)}}catch(e){{}}
+ bar.querySelectorAll('button[data-k="'+k+'"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)); if(!init&&window.onDraftOpt) onDraftOpt(k); }}
+bar.addEventListener('click',e=>{{const b=e.target.closest('button'); if(!b) return; set(b.dataset.k,b.dataset.v); b.blur();}});
+addEventListener('DOMContentLoaded',()=>{{const q=new URLSearchParams(location.search); for(const k in D){{ let v=D[k]; try{{const x=localStorage.getItem('ng-draft-'+k); if(x) v=x;}}catch(e){{}} set(k,q.get(k)??v); }} }}); }})();</script>'''
     s=s.replace('<div id="viewport">',tag+'\n'+cmp+'\n<div id="viewport">',1)
     write('draft/index.html',s)
 def offline(s):
