@@ -726,6 +726,89 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 #s-seg .sg-s{margin-top:44px;font-family:var(--serif);font-size:48px;font-weight:700;letter-spacing:.16em;color:#E9E6FF;max-width:1000px;line-height:1.5}
 #s-seg .sg-s:empty{display:none}
 #s-seg .sg-s small{display:block;margin-top:18px;font-family:var(--sans);font-size:32px;font-weight:500;letter-spacing:.1em;color:rgba(233,230,255,.75)}
+/* ---------- 現場輔助：闖關地圖、中場休息（12/12） ---------- */
+.info{padding:64px 110px 90px}
+.ihead{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.ik{font-family:var(--serif);font-size:28px;letter-spacing:.3em;color:#FFBAD3;text-shadow:0 0 22px rgba(255,152,178,.45)}
+.ihead h2{margin:10px 0 0;font-family:var(--serif);font-weight:900;font-size:84px;letter-spacing:.08em;color:var(--cream);text-shadow:0 0 30px rgba(255,170,205,.3)}
+.ihead h2 span{color:#FE9CB6;margin:0 .05em}
+.clock{text-align:right;font-family:var(--serif)}
+.clock small{display:block;font-size:30px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.clock b{display:block;margin-top:2px;font-size:96px;line-height:1;font-weight:900;letter-spacing:.04em;color:#FFE3EC;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(254,156,182,.45)}
+.clock b:empty{display:none}
+.clock .lbl{font-size:24px;letter-spacing:.2em;color:rgba(255,196,216,.8);font-family:var(--sans);font-weight:500}
+/* 樓層剖面 */
+.qbody{flex:1;display:flex;gap:44px;margin-top:34px;min-height:0;transition:opacity .8s,filter .8s}
+.bld{position:relative;flex:0 0 1010px;display:flex;flex-direction:column;gap:14px;padding-right:140px}
+.fl{position:relative;flex:1;display:flex;align-items:center;gap:26px;padding:0 30px 0 0;border-radius:22px;
+  background:linear-gradient(180deg,rgba(38,39,82,.55),rgba(30,36,86,.78));border:1.5px solid rgba(255,214,230,.14);transition:border-color .6s,box-shadow .6s,background .6s}
+.fl .fn{flex:0 0 110px;align-self:stretch;display:grid;place-items:center;border-right:1.5px solid rgba(255,214,230,.14);font-family:var(--serif);font-weight:900;font-size:50px;color:rgba(255,228,238,.75);transition:color .6s}
+.fl .fd{flex:0 0 200px;font-size:23px;line-height:1.45;letter-spacing:.06em;color:var(--muted)}
+.fl .chips{flex:1;display:flex;flex-wrap:wrap;gap:12px}
+.fl.dim{opacity:.55}
+.fl.on{border-color:rgba(255,196,216,.6);box-shadow:0 0 28px rgba(254,156,182,.22);background:linear-gradient(180deg,rgba(60,48,108,.7),rgba(40,42,100,.88))}
+.fl.on .fn{color:#FFE3EC}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 10px;border-radius:999px;background:rgba(255,240,246,.07);border:1.5px solid rgba(255,214,230,.22);
+  font-family:var(--serif);font-weight:700;font-size:30px;letter-spacing:.04em;color:var(--cream);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.chip i{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:24px;font-weight:900;color:#FFE3EC;border:1.5px solid rgba(255,196,216,.7)}
+.chip.gift i{border-color:transparent;background:#DF5A85;color:#fff}
+.chip.on{background:linear-gradient(180deg,#FFD9E4,#FE9CB6);border-color:#FFE3EC;color:#3A1430;transform:scale(1.06);box-shadow:0 0 26px rgba(254,156,182,.55)}
+.chip.on i{background:#DF5A85;border-color:#DF5A85;color:#fff}
+.fl .note{font-family:var(--serif);font-size:28px;letter-spacing:.1em;color:var(--muted)}
+/* 跨樓層：好友簽名（直的膠囊，貫穿四層） */
+.xfl{position:absolute;right:0;top:0;bottom:0;width:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border-radius:62px;
+  background:rgba(255,240,246,.06);border:1.5px dashed rgba(255,214,230,.35);transition:all .5s}
+.xfl i{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-family:var(--serif);font-size:26px;font-weight:900;color:#FFE3EC;border:1.5px solid rgba(255,196,216,.7)}
+.xfl b{writing-mode:vertical-rl;font-family:var(--serif);font-size:32px;letter-spacing:.3em;color:var(--cream)}
+.xfl small{writing-mode:vertical-rl;font-size:20px;letter-spacing:.3em;color:var(--muted)}
+.xfl.on{background:linear-gradient(180deg,#FFD9E4,#FE9CB6);border:1.5px solid #FFE3EC;box-shadow:0 0 26px rgba(254,156,182,.5)}
+.xfl.on b,.xfl.on small{color:#3A1430}.xfl.on i{background:#DF5A85;border-color:#DF5A85;color:#fff}
+/* 右欄：怎麼玩＋目前介紹的關卡 */
+.qside{flex:1;display:flex;flex-direction:column;gap:22px;min-width:0}
+.howto{padding:30px 36px;border-radius:26px;background:linear-gradient(180deg,rgba(250,240,255,.09),rgba(250,240,255,.03));border:1.5px solid var(--edge)}
+.howto h3{margin:0 0 12px;font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:.12em;color:#FFBAD3}
+.howto p{margin:0;font-family:var(--serif);font-size:36px;font-weight:700;line-height:1.55;letter-spacing:.04em;color:var(--cream)}
+.howto p em{font-style:normal;color:#FE9CB6}
+.howto .sub{margin-top:12px;font-family:var(--sans);font-size:24px;font-weight:500;line-height:1.55;color:var(--muted)}
+.spot{position:relative;flex:1;padding:30px 36px;border-radius:26px;background:linear-gradient(180deg,rgba(60,48,108,.6),rgba(36,40,96,.85));border:1.5px solid rgba(255,196,216,.45);overflow:hidden}
+.spot .sp-in{transition:opacity .45s,transform .45s}
+.spot .sp-in.out{opacity:0;transform:translateY(14px)}
+.spot .sp-tag{display:inline-block;padding:6px 18px;border-radius:999px;background:#DF5A85;color:#fff;font-size:24px;font-weight:700;letter-spacing:.14em}
+.spot h4{margin:16px 0 10px;font-family:var(--serif);font-size:52px;font-weight:900;letter-spacing:.06em;color:#FFE3EC}
+.spot p{margin:0;font-size:29px;line-height:1.6;color:rgba(240,236,255,.85)}
+.spot .dots{position:absolute;right:36px;top:44px;display:flex;gap:10px}
+.spot .dots s{width:12px;height:12px;border-radius:50%;background:rgba(255,214,230,.25);transition:all .4s}
+.spot .dots s.on{background:#FE9CB6;width:30px;border-radius:6px}
+/* 最後 5 分鐘：各就各位 */
+.p2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .9s}
+.info.ph2 .qbody,.info.ph2 .bbody,.info.ph2 .ihead{opacity:0;filter:blur(6px);transition:opacity .8s,filter .8s}
+.info.ph2 .p2{opacity:1}
+.info .ihead,.info .qbody,.info .bbody{animation:dawn 1s ease backwards}.info .qbody,.info .bbody{animation-delay:.2s}
+.p2 .ik{margin-bottom:26px}
+.p2 h1{margin:0;font-family:var(--serif);font-weight:900;font-size:150px;letter-spacing:.1em;color:#FFF4F8;text-shadow:0 0 40px rgba(254,173,195,.4),0 0 120px rgba(255,170,205,.15)}
+.p2 .p2s{margin-top:34px;font-family:var(--serif);font-size:44px;font-weight:700;letter-spacing:.12em;color:#E9E6FF}
+.p2 .p2c{margin-top:40px;font-family:var(--serif);font-size:120px;font-weight:900;letter-spacing:.04em;color:#FFE3EC;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(254,156,182,.5)}
+.p2 .p2c:empty{display:none}
+/* 中場休息 */
+.bbody{flex:1;display:flex;gap:70px;margin-top:44px;min-height:0;transition:opacity .8s,filter .8s}
+.bleft{flex:0 0 960px;display:flex;flex-direction:column;gap:30px}
+.bigclock{padding:40px 50px 46px;border-radius:30px;background:linear-gradient(180deg,rgba(60,48,108,.6),rgba(36,40,96,.85));border:1.5px solid rgba(255,196,216,.45);box-shadow:0 0 40px rgba(254,156,182,.12)}
+.bigclock small{display:block;font-family:var(--serif);font-size:40px;font-weight:700;letter-spacing:.16em;color:#FFBAD3}
+.bigclock b{display:block;margin-top:8px;font-family:var(--serif);font-size:210px;line-height:1;font-weight:900;letter-spacing:.03em;color:#FFE3EC;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(254,156,182,.45)}
+.tips{display:flex;flex-direction:column;gap:18px}
+.tip{display:flex;gap:22px;align-items:flex-start;padding:24px 32px;border-radius:22px;background:linear-gradient(180deg,rgba(38,39,82,.55),rgba(30,36,86,.78));border:1.5px solid rgba(255,214,230,.14)}
+.tip i{flex:none;width:14px;height:14px;margin-top:16px;border-radius:50%;background:#FE9CB6;box-shadow:0 0 12px rgba(254,156,182,.7)}
+.tip p{margin:0;font-size:30px;line-height:1.55;color:var(--text)}
+.tip p b{color:#FFBAD3;font-weight:700}
+.bright{flex:1;padding:36px 44px;border-radius:30px;background:linear-gradient(180deg,rgba(250,240,255,.09),rgba(250,240,255,.03));border:1.5px solid var(--edge)}
+.bright h3{margin:0;font-family:var(--serif);font-size:40px;font-weight:900;letter-spacing:.14em;color:#FFBAD3}
+.bright .bs{margin:8px 0 26px;font-size:26px;letter-spacing:.08em;color:var(--muted)}
+.upn{position:relative;display:flex;flex-direction:column;gap:0;padding-left:40px}
+.upn::before{content:"";position:absolute;left:11px;top:22px;bottom:22px;width:2px;background:linear-gradient(180deg,rgba(255,196,216,.7),rgba(255,196,216,.15))}
+.up{position:relative;display:flex;align-items:center;gap:16px;padding:12px 0;font-family:var(--serif);font-size:38px;font-weight:700;letter-spacing:.06em;color:var(--cream);opacity:0;animation:dawn .9s ease forwards}
+.up::before{content:"";position:absolute;left:-38px;width:20px;height:20px;border-radius:50%;background:#1E2456;border:2px solid #FE9CB6}
+.up.draw::before{background:#FE9CB6;box-shadow:0 0 14px rgba(254,156,182,.8)}
+.up em{font-style:normal;padding:3px 14px;border-radius:999px;background:#DF5A85;color:#fff;font-family:var(--sans);font-size:22px;font-weight:700;letter-spacing:.12em}
 #s-seg>*{opacity:0;animation:dawn 1.1s ease forwards}
 #s-seg h1{animation-delay:.15s}#s-seg .sg-s{animation-delay:.4s}
 #stage[data-seg]:not([data-seg="0"]) #mode,#stage[data-seg]:not([data-seg="0"]) #gear{display:none}   /* 模式開關只在第一頁和九宮格封面 */
@@ -930,6 +1013,34 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
     <div class="tpB" id="tpB"></div>
   </section>
 
+  <!-- 報到・闖關：樓層闖關地圖（自動輪播介紹關卡） -->
+  <section class="screen info" id="s-quest" hidden>
+    <div class="ihead"><div><div class="ik">天鎮 33・桃源光影</div><h2>歡迎回家<span>・</span>闖關集章</h2></div>
+      <div class="clock"><small id="qs-cl"></small><b id="qs-cd"></b></div></div>
+    <div class="qbody"><div class="bld" id="bld"></div>
+      <div class="qside">
+        <div class="howto"><h3>怎麼玩</h3><p>六關任選，<em>集滿&nbsp;4&nbsp;章</em><br>到 1F 禮物設置區<br>領取<em>紀念禮</em></p><div class="sub">報到時領取集章卡、行動卡</div></div>
+        <div class="spot"><div class="sp-in" id="sp-in"></div><div class="dots" id="sp-dots"></div></div>
+      </div></div>
+    <div class="p2"><div class="ik">天鎮 33・桃源光影</div><h1>各就各位，馬上開始</h1><div class="p2s">請依顏色貼紙的組別入座</div><div class="p2c" id="qs-p2c"></div></div>
+  </section>
+
+  <!-- 中場休息：倒數回座、接下來的節目 -->
+  <section class="screen info" id="s-brk" hidden>
+    <div class="ihead"><div><div class="ik">天鎮 33・桃源光影</div><h2>中場休息</h2></div></div>
+    <div class="bbody">
+      <div class="bleft">
+        <div class="bigclock"><small id="bk-cl"></small><b id="bk-cd"></b></div>
+        <div class="tips">
+          <div class="tip"><i></i><p>喝口水、上個洗手間，也可以到 2F、4F 走走看看</p></div>
+          <div class="tip"><i></i><p>還沒領紀念禮？完成行動卡、唸出口號<b>「天鎮 33，桃源光影」</b>，就能<b>快速通關</b>，到 1F 禮物設置區領取</p></div>
+        </div>
+      </div>
+      <div class="bright"><h3>接下來還有</h3><div class="bs">精彩表演，還有兩輪摸彩</div><div class="upn" id="upn"></div></div>
+    </div>
+    <div class="p2"><div class="ik">天鎮 33・桃源光影</div><h1>各就各位，馬上開始</h1><div class="p2s">請依組別回座，人數不足的組別，工作人員會協助補位</div><div class="p2c" id="bk-p2c"></div></div>
+  </section>
+
   <!-- 整場流程的環節畫面 -->
   <section class="screen" id="s-seg" hidden>
     <div class="kicker" id="sg-k"></div>
@@ -1012,15 +1123,15 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 /* ---------- 資料：九宮格主題依企劃書；題目依執行工作簿「九宮格題庫」 ---------- */
 // 整場活動流程（每個環節一個畫面）。tm＝表定時間（只在目錄給工作人員看）；round＝九宮格第幾輪
 const FLOW = [
-  {id:'welcome',tm:'13:00',nm:'報到・闖關集章',k:'天鎮堂 33 周年堂慶',t:'桃源光影',s:'歡迎回家',s2:'報到後請先闖關集章，14:00 準時開始'},
+  {id:'welcome',tm:'13:00',nm:'報到・闖關集章',kind:'quest',until:['13:55','14:00']},   // 闖關地圖；13:55 起換成「各就各位」倒數到 14:00
   {id:'open',   tm:'14:00',nm:'開場',k:'天鎮堂 33 周年堂慶',t:'桃源光影',s:'開場'},
-  {id:'speech', tm:'14:02',nm:'長官致詞',k:'天鎮堂 33 周年堂慶',t:'長官致詞'},
+  {id:'speech', tm:'14:02',nm:'貴賓致詞',k:'天鎮堂 33 周年堂慶',t:'邀請貴賓致詞'},
   {id:'r1',     tm:'14:15',nm:'九宮格 R1',round:1},   // 九宮格封面 → 遊戲規則 → 九大主題 → 九宮格
   {id:'review', tm:'14:25',nm:'成果回顧',k:'天鎮堂 33 周年堂慶',t:'成果回顧',s:'2026 年度成果發表'},
   {id:'reviewv',tm:'14:27',nm:'▶ 成果影片',video:'',vt:'2026 年度成果'},   // video：影片檔名或網址（檔案放進來後填）
   {id:'award',  tm:'14:35',nm:'貢獻獎',k:'天鎮堂 33 周年堂慶',t:'貢獻獎',s:'頒獎'},
   {id:'draw1',  tm:'14:40',nm:'摸彩 第一輪',k:'天鎮堂 33 周年堂慶',t:'幸運摸彩',s:'第一輪'},
-  {id:'break',  tm:'14:50',nm:'中場休息',k:'天鎮堂 33 周年堂慶',t:'中場休息',s:'稍作休息，下半場馬上開始'},
+  {id:'break',  tm:'14:50',nm:'中場休息',kind:'brk',until:['15:00','15:05']},   // 休息倒數到 15:00；之後「各就各位」倒數到 15:05（回座、補位）
   {id:'dance',  tm:'15:05',nm:'心舞季',k:'天鎮堂 33 周年堂慶',t:'心舞季',s:'精彩演出'},
   {id:'r2',     tm:'15:15',nm:'九宮格 R2',round:2,k:'九宮格小組積分賽',t:'R2'},
   {id:'draw2',  tm:'15:25',nm:'摸彩 第二輪',k:'天鎮堂 33 周年堂慶',t:'幸運摸彩',s:'第二輪'},
@@ -1210,7 +1321,7 @@ function popHist(){ const h=HIST.pop(); if(!h) return false;
   if(h.v==='q') openQ(h.cell,h.qi,h.ans); else if(h.v==='grid') goGrid(); else if(h.v==='seg') showSeg(h.fi); else if(h.v==='vid') showVid(h.fi); else { if(h.v==='rules'||h.v==='topics') S.armed=false; show(h.v); }
   return true; }
 const $=id=>document.getElementById(id);
-const screens={title:$('s-title'),rules:$('s-rules'),topics:$('s-topics'),seg:$('s-seg'),vid:$('s-vid'),grid:$('s-grid'),q:$('s-q')};
+const screens={quest:$('s-quest'),brk:$('s-brk'),title:$('s-title'),rules:$('s-rules'),topics:$('s-topics'),seg:$('s-seg'),vid:$('s-vid'),grid:$('s-grid'),q:$('s-q')};
 let timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms)); const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];};
 
 function show(v){
@@ -1563,6 +1674,7 @@ function next(){
     if(FLOW[S.fi].video&&fv.paused&&!fv.ended&&fv.currentTime<.2){ fv.play().catch(()=>{}); vidTip(''); return; }   // 第一次按 → 開始播
     if(FLOW[S.fi].video&&!fv.paused&&!vidArm){ vidArm=setTimeout(()=>{ vidArm=0; vidTip(''); },3000); vidTip('影片播放中：再按一次 → 結束影片'); return; }   // 播放中誤按不會中斷
     clearTimeout(vidArm); vidArm=0; pushHist(); goFlow(S.fi+1); return; }
+  if(S.view==='quest'||S.view==='brk'){ pushHist(); goFlow(S.fi+1); SFX.shimmer(); return; }
   if(S.view==='seg'){ const f=FLOW[S.fi]; pushHist(); if(f.round){ S.round=f.round; S.armed=true; goGrid(true); callRound(); return; } goFlow(S.fi+1); SFX.shimmer(); return; }   // R2、R3 標題頁 → 九宮格（亮下一格）
   if(S.view==='title'){ pushHist(); S.round=1; show('rules'); SFX.shimmer(); return; }
   if(S.view==='rules'){ pushHist(); S.tstep=0; show('topics'); SFX.shimmer(); return; }
@@ -1595,7 +1707,7 @@ function next(){
 function prev(){
   ac();
   if(S.view==='vid'){ const fv=$('fv'); if(!fv.paused){ fv.pause(); clearTimeout(vidArm); vidArm=0; vidTip('已暫停　按 P 繼續播放，再按 ← 回上一頁'); return; } }
-  if(S.view==='seg'||S.view==='title'||S.view==='vid'){ if(!popHist()&&S.fi>0) goFlow(S.fi-1,true); return; }
+  if(S.view==='seg'||S.view==='title'||S.view==='vid'||S.view==='quest'||S.view==='brk'){ if(!popHist()&&S.fi>0) goFlow(S.fi-1,true); return; }
   if(S.view==='rules'){ if(!popHist()) show('title'); return; }
   if(S.view==='topics'){ if(S.tstep>0){ S.tstep--; buildTopics(); return; } if(!popHist()) show('rules'); return; }
   if(S.view==='grid'){ const top=HIST[HIST.length-1]; if(!S.practice&&S.armed&&S.done.size===0&&(!top||top.v==='topics')){ S.armed=false; buildBoard(); return; } if(!popHist()){ if(S.round>1) showSeg(S.fi); else show('topics'); } return; }
@@ -1624,6 +1736,7 @@ addEventListener('keydown',e=>{
   else if((k==='s'||k==='S')&&S.view==='q') skipQ();
   else if(k==='g'||k==='G'){ if(S.view!=='grid'){ pushHist(); goGrid(); } }
   else if((k==='t'||k==='T')&&S.view==='title') togglePractice();
+  else if((k==='+'||k==='='||k==='-'||k==='_')&&(S.view==='quest'||S.view==='brk')) infoShift(k==='-'||k==='_'?-1:1);   // 流程延誤：倒數時間 ±1 分鐘
   else if(k==='f'||k==='F') toggleFull();
   else if(k==='h'||k==='H') $('hint').classList.toggle('pin');
   else if(k==='Home'||k==='r'||k==='R'){ e.preventDefault(); askRestart(); }
@@ -1655,6 +1768,7 @@ function showSeg(i){ const f=FLOW[i]; S.fi=i; $('sg-k').textContent=f.k||''; con
 function goFlow(i,back){ i=Math.max(0,Math.min(FLOW.length-1,i)); const f=FLOW[i]; S.fi=i;
   stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; $('s-q').classList.remove('opts-on','reveal','answering');
   if(f.video!=null){ showVid(i); return; }
+  if(f.kind){ showInfo(i); return; }
   if(f.round){ S.round=f.round; if(back){ S.armed=true; goGrid(); return; } if(f.round===1){ show('title'); return; } }
   showSeg(i); }
 let vidArm=0;
@@ -1665,6 +1779,47 @@ function showVid(i){ const f=FLOW[i], fv=$('fv'); S.fi=i; clearTimeout(vidArm); 
   show('vid'); vidTip(f.video?'按 → 開始播放影片':''); }
 $('fv').addEventListener('ended',()=>vidTip('影片結束　按 → 繼續'));
 const roundStart=r=>FLOW.findIndex(f=>f.round===r);
+/* ---------- 現場輔助畫面：闖關地圖、中場休息（依電腦時鐘倒數） ---------- */
+const STATIONS={1:{t:'客家飲食',fl:'2F',d:'到客家飲食體驗區，完成客家飲食體驗'},2:{t:'星光行動耶誕樹',fl:'2F',d:'在行動卡簽上名字，掛上星光行動耶誕樹'},
+  3:{t:'影片問答',fl:'2F',d:'觀賞近三年成果影片，掃描 QR Code 答題'},4:{t:'看板問答',fl:'4F',d:'觀看天鎮三十三載傳承看板，掃描 QR Code 答題，答案都在看板上'},
+  5:{t:'好友簽名',fl:'跨樓層',d:'在集章卡背面，邀請現場 9 位來賓簽名'},6:{t:'桃源映心籤',fl:'2F',d:'抽一支桃源映心籤，或寫下新春祈福文'},
+  g:{t:'領取紀念禮',fl:'1F',d:'集滿 4 章，到 1F 禮物設置區找樓主領取紀念禮'}};
+const FLOORS=[{f:'4F',d:'三十三載傳承看板<br>安親 DIY 區',st:[4]},{f:'3F',d:'光殿',note:'開放自由參拜'},{f:'2F',d:'成果影片・休息區',st:[1,2,3,6]},{f:'1F',d:'主舞台・報到處',st:['g']}];
+const SPOT=[1,2,3,6,4,5,'g'], CN='〇一二三四五六';
+const INFO={adj:{}, tick:0, spot:0, spotT:0, ph:0};
+const NOW_OFF=(()=>{ const m=/[?&]now=(\d{1,2}):(\d{2})/.exec(location.search); if(!m) return 0; const d=new Date(), t=new Date(d); t.setHours(+m[1],+m[2],0,0); return t-d; })();   // ?now=13:52 測試用
+function hm2date(hm,adj){ const [h,m]=hm.split(':').map(Number), d=new Date(Date.now()+NOW_OFF); d.setHours(h,m+(adj||0),0,0); return d; }
+const fmtHM=d=>d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+function fmtLeft(ms){ if(ms<=0) return ''; const s=Math.ceil(ms/1000); if(s>99*60) return ''; return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function buildQuest(){
+  $('bld').innerHTML=FLOORS.map(F=>`<div class="fl${F.note?' dim':''}" data-f="${F.f}"><div class="fn">${F.f}</div><div class="fd">${F.d}</div><div class="chips">${F.note?`<span class="note">${F.note}・不設關卡</span>`:F.st.map(n=>`<span class="chip${n==='g'?' gift':''}" data-n="${n}"><i>${n==='g'?'禮':n}</i>${n==='g'?'禮物設置區・領紀念禮':STATIONS[n].t}</span>`).join('')}</div></div>`).join('')
+    +`<div class="xfl" data-n="5"><i>5</i><b>好友簽名</b><small>每一層都可以</small></div>`;
+  $('sp-dots').innerHTML=SPOT.map(()=>'<s></s>').join('');
+}
+function questSpot(i,anim){ INFO.spot=i; const n=SPOT[i], st=STATIONS[n];
+  document.querySelectorAll('#bld .chip,#bld .xfl').forEach(el=>el.classList.toggle('on',el.dataset.n==String(n)));
+  document.querySelectorAll('#bld .fl').forEach(el=>el.classList.toggle('on',el.dataset.f===st.fl));
+  document.querySelectorAll('#sp-dots s').forEach((d,j)=>d.classList.toggle('on',j===i));
+  const box=$('sp-in'), html=`<span class="sp-tag">${n==='g'?'集滿 4 章':'關卡'+CN[n]}・${st.fl}</span><h4>${st.t}</h4><p>${st.d}</p>`;
+  if(!anim){ box.innerHTML=html; return; }
+  box.classList.add('out'); setTimeout(()=>{ box.innerHTML=html; box.classList.remove('out'); },450); }
+function buildBreak(i){ const items=FLOW.slice(i+1).filter(f=>f.video==null&&f.id!=='end'&&f.id!=='photo'&&f.id!=='prize');
+  const NAME={dance:'心舞季光影沙龍',r2:'九宮格積分賽 R2',draw2:'第二輪摸彩',talent:'天鎮才藝秀',r3:'九宮格積分賽 R3 決勝',draw3:'壓軸摸彩'};
+  $('upn').innerHTML=items.map((f,j)=>`<div class="up${/^draw/.test(f.id)?' draw':''}" style="animation-delay:${.3+j*.15}s">${NAME[f.id]||f.nm}</div>`).join(''); }
+function infoTick(){ const f=FLOW[S.fi]; if(!f||!f.kind) return; const adj=INFO.adj[f.id]||0;
+  const t1=hm2date(f.until[0],adj), t2=hm2date(f.until[1],adj), now=new Date(Date.now()+NOW_OFF), ph=now>=t1?1:0;
+  const scr=$(f.kind==='quest'?'s-quest':'s-brk'); scr.classList.toggle('ph2',!!ph);
+  if(ph&&!INFO.ph) SFX.shimmer(); INFO.ph=ph;
+  if(f.kind==='quest'){ $('qs-cl').textContent=fmtHM(t2)+' 準時開始'; $('qs-cd').textContent=fmtLeft(t2-now); $('qs-p2c').textContent=fmtLeft(t2-now); }
+  else { const l=fmtLeft(t1-now); $('bk-cl').textContent=fmtHM(t1)+' 回座'+(l?'，還有':''); $('bk-cd').textContent=l; $('bk-p2c').textContent=fmtLeft(t2-now); } }
+function showInfo(i){ const f=FLOW[i]; S.fi=i; clearInterval(INFO.tick); clearInterval(INFO.spotT); INFO.ph=-1;
+  if(f.kind==='quest'){ buildQuest(); questSpot(0,false); INFO.spotT=setInterval(()=>{ if(S.view==='quest') questSpot((INFO.spot+1)%SPOT.length,true); },6500); }
+  else buildBreak(i);
+  show(f.kind); infoTick(); INFO.ph=$(f.kind==='quest'?'s-quest':'s-brk').classList.contains('ph2')?1:0;
+  INFO.tick=setInterval(()=>{ if(S.view==='quest'||S.view==='brk') infoTick(); else { clearInterval(INFO.tick); clearInterval(INFO.spotT); } },1000); }
+function infoShift(d){ const f=FLOW[S.fi]; INFO.adj[f.id]=(INFO.adj[f.id]||0)+d; infoTick();
+  const a=INFO.adj[f.id]; toast(`時間${a>=0?'延後':'提前'} ${Math.abs(a)} 分鐘：${fmtHM(hm2date(f.until[0],a))} ${f.kind==='quest'?'請入座':'回座'}、${fmtHM(hm2date(f.until[1],a))} 開始`); }
+
 
 /* ---------- 九大主題：跟著主持人一步一步（0 標題 → 1 R1 → 2 R2 → 3 R3 → 4 星星 → 5 合成九宮格） ---------- */
 const TP_SUB=['每一題，都和今天的<b>闖關</b>與<b>表演</b>有關','每一題，都和今天的<b>闖關</b>與<b>表演</b>有關','每一題，都和今天的<b>闖關</b>與<b>表演</b>有關','每一題，都和今天的<b>闖關</b>與<b>表演</b>有關','有 <b>★</b> 的格子分數更高，是逆轉的機會','比賽時，就從這個<b>九宮格</b>出題'];
@@ -1732,6 +1887,7 @@ function restorePos(){ let p=null; try{ p=JSON.parse(localStorage.getItem('ng-po
   else if(p.v==='grid'||p.v==='q') goGrid();
   else if(p.v==='seg') showSeg(S.fi);
   else if(p.v==='vid') showVid(S.fi);
+  else if(p.v==='quest'||p.v==='brk') showInfo(S.fi);
   else show(p.v in screens?p.v:'title');
   toast('已接續上次的畫面　按 M 可開目錄');
   return true; }
