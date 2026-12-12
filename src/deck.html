@@ -491,6 +491,12 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 #setp .note{font-size:20px;color:var(--muted)}
 #setp .x{margin-left:auto}
 #setp section{padding:18px 0;border-top:1px solid rgba(255,214,230,.12)}
+#st-mode{display:flex;align-items:center;gap:16px;font:inherit;font-family:var(--sans);font-size:24px;color:#E9E6FF;background:none;border:0;padding:4px 0;cursor:pointer}
+#st-mode small{font-size:19px;color:rgba(233,230,255,.55)}
+#st-mode .sw{position:relative;width:52px;height:30px;border-radius:15px;background:rgba(250,240,255,.14);transition:background .3s}
+#st-mode .sw::after{content:"";position:absolute;left:4px;top:3.5px;width:22px;height:22px;border-radius:50%;background:rgba(233,230,255,.75);transition:transform .3s,background .3s}
+#st-mode[aria-checked="true"] .sw{background:#DF5A85}
+#st-mode[aria-checked="true"] .sw::after{transform:translateX(22px);background:#FFF4F8}
 #setp h4{margin:0 0 12px;font-size:24px;color:var(--glow);font-weight:700;letter-spacing:.06em}
 #setp .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
 #setp .row+.row{margin-top:12px}
@@ -724,7 +730,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 #s-seg h1{margin:34px 0 0;font-family:var(--serif);font-weight:900;font-size:160px;line-height:1.1;letter-spacing:.1em;color:#FFF4F8;text-shadow:0 0 40px rgba(254,173,195,.4),0 0 120px rgba(255,170,205,.15);max-width:1680px}
 #s-seg h1.long{font-size:140px}
 #s-seg .sg-s{margin-top:40px;font-family:var(--serif);font-size:46px;font-weight:700;letter-spacing:.14em;color:#E9E6FF;max-width:1400px;line-height:1.5}
-#s-seg .sg-s:empty{display:none}
+#s-seg .sg-s:empty{visibility:hidden}#s-seg .sg-s:empty::before{content:"\00a0"}   /* 沒有副標也保留第三行位置，大標高度一致（12/13） */
 #s-seg.cv{align-items:flex-start;text-align:left;padding:80px 120px}   /* 結束頁：主視覺光門＋左側大標 */
 #s-seg.cv h1{max-width:1040px}
 #s-seg .sg-s small{display:block;margin-top:18px;font-family:var(--sans);font-size:32px;font-weight:500;letter-spacing:.1em;color:rgba(233,230,255,.75)}
@@ -966,8 +972,8 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .cell .rt{display:none;position:absolute;right:22px;top:22px;padding:4px 14px 5px;border-radius:999px;font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.06em;color:#FFD9E6;box-shadow:inset 0 0 0 1.5px rgba(255,196,216,.55)}
 #stage:is([data-gr="b"],[data-gr="ab"]) .cell .rt{display:block}
 .cell.lit .rt{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
-.cell.call{animation:cellCall 1s ease both!important}
-@keyframes cellCall{0%{transform:none}40%{transform:scale(1.035);box-shadow:inset 0 0 0 2.5px #FFD9E6,0 0 18px rgba(254,156,182,.35)}100%{transform:none}}   /* 格寬 540、間距 26：放大 1.035 每邊約 9px，碰不到旁邊的格子 */
+.cell.call{animation:cellCall .55s ease both!important}   /* 每格放大的最高點對準自己那一聲（12/13） */
+@keyframes cellCall{0%{transform:none}28%{transform:scale(1.035);box-shadow:inset 0 0 0 2.5px #FFD9E6,0 0 18px rgba(254,156,182,.35)}100%{transform:none}}   /* 格寬 540、間距 26：放大 1.035 每邊約 9px，碰不到旁邊的格子 */
 </style>
 
 <div id="viewport">
@@ -1150,6 +1156,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
   <div id="louder" hidden><div class="stamp">再大聲一點！</div></div>
   <div id="setp" hidden><div class="box" role="dialog" aria-label="設定">
     <div class="hd"><b>設定</b><span class="note">設定存在這台電腦；換電腦請用下方「匯出／匯入」</span><button class="x" id="st-close"><kbd>Esc</kbd>關閉</button></div>
+    <section><h4>模式</h4><div class="row"><button id="st-mode" role="switch" aria-checked="false"><span class="sw"></span><b>試玩模式</b><small>開：格子自己點、不記分；關：正式出題</small></button></div></section>
     <section><h4>開場送分題・第一位到場</h4><div class="row"><label>姓名<input id="st-name" maxlength="12" placeholder="例：王小明"></label></div></section>
     <section><h4>第 8 格・表演人數（三個表演各幾位）</h4><div class="row" id="st-perf"></div></section>
     <section><h4>看選項倒數</h4><div class="row"><label>全部題目<input id="st-secs" class="sm" type="number" min="3" max="60">秒</label><label id="st-qrow">這一題<input id="st-qsecs" class="sm" type="number" min="3" max="60" placeholder="同上">秒<small id="st-qname"></small></label></div></section>
@@ -1171,7 +1178,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
   <div class="wordmark">天鎮 33・<b>桃源光影</b></div>
   <button id="gear" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button>
   <button id="mode" role="switch" aria-checked="false">試玩模式<span class="sw"></span></button>
-    <div id="hint"><button data-act="prev"><kbd>←</kbd>上一步</button><button data-act="next"><kbd>→</kbd>下一步</button><button data-act="tochoice" class="h-c"><kbd>C</kbd>改出選擇題</button><button data-act="skip" class="h-s"><kbd>S</kbd>跳過</button><button data-act="grid"><kbd>G</kbd>九宮格</button><button data-act="full"><kbd>F</kbd>全螢幕</button><button data-act="menu"><kbd>M</kbd>目錄</button></div>
+    <div id="hint"><button data-act="prev"><kbd>←</kbd>上一步</button><button data-act="next"><kbd>→</kbd>下一步</button><button data-act="tochoice" class="h-c"><kbd>C</kbd>改出選擇題</button><button data-act="skip" class="h-s"><kbd>S</kbd>跳過</button><button data-act="grid"><kbd>G</kbd>九宮格設定</button><button data-act="full"><kbd>F</kbd>全螢幕</button><button data-act="menu"><kbd>M</kbd>目錄</button></div>
 </div>
 </div>
 
@@ -1413,7 +1420,7 @@ function buildBoard(){
 function paintRStep(){ $('rstep').innerHTML=[1,2,3].map(r=>`${r>1?'<i class="ln'+(r<=S.round?' on':'')+'"></i>':''}<span class="r${r===S.round?' cur':r<S.round?' past':''}">R${r}</span>`).join(''); }
 // 每一輪剛進九宮格：這一輪的格子依序閃一下（點名）
 function callRound(){ if(!/c/.test(stage.dataset.gr||'')) return; const els=[...document.querySelectorAll('#board .cell.now:not(.done):not(.locked)')];
-  els.forEach((el,i)=>{ el.classList.remove('call'); el.style.animationDelay=(.35+i*.3)+'s'; el.offsetWidth; el.classList.add('call');
+  els.forEach((el,i)=>{ el.classList.remove('call'); el.style.animationDelay=(.35+i*.3-.15)+'s'; el.offsetWidth; el.classList.add('call');
     el.addEventListener('animationend',function f(e){ if(e.animationName!=='cellCall') return; el.classList.remove('call'); el.style.animationDelay=''; el.removeEventListener('animationend',f); }); });
   els.forEach((el,i)=>later(()=>tone([784,988,1175,1319,1568][i%5],.16,'triangle',.1),350+i*300)); }
 function goGrid(justDone){
@@ -1673,7 +1680,7 @@ function shoutPass(){ clearTimers(); const sq=$('s-q'), L=$('louder'), c=CELLS.f
 function bonusData(){ return {n:SET.name||'',t:''}; }   // 組別不顯示，由主持人現場問（Sinya 11/23）
 function bonusRes(){ const {t}=bonusData(), c=CELLS.find(x=>x.n===S.cell); return t?`第 ${t} 組`:''; }
 function paintBonus(open){ const nm=$('bn-name'), tm=$('bn-team'); if(!nm) return; const {n,t}=bonusData();
-  nm.textContent=open?(n||'（尚未輸入姓名）'):'？？？'; tm.textContent=open&&t?`第 ${t} 組`:''; }
+  nm.textContent=open?(n||'某某某'):'？？？'; tm.textContent=open&&t?`第 ${t} 組`:''; }
 function bonusReveal(){ clearTimers(); const sq=$('s-q'); sq.classList.add('reveal'); paintBonus(true);
   const nm=$('bn-name'); nm.classList.remove('in'); nm.offsetWidth; nm.classList.add('in');
   SFX.correct(); later(()=>{ $('q-foot').innerHTML=`<span class="res">${bonusRes()}</span>`; },1200); }
@@ -1793,7 +1800,7 @@ addEventListener('keydown',e=>{
   else if((k==='p'||k==='P')&&S.view==='vid'){ const fv=$('fv'); if(!FLOW[S.fi].video) return; clearTimeout(vidArm); vidArm=0; if(fv.paused){ fv.play().catch(()=>{}); vidTip(''); } else { fv.pause(); vidTip('已暫停　按 P 繼續播放'); } }
   else if(k==='p'||k==='P') playAud();
   else if((k==='s'||k==='S')&&S.view==='q') skipQ();
-  else if(k==='g'||k==='G'){ if(S.view!=='grid'){ pushHist(); goGrid(); } }
+  else if(k==='g'||k==='G'){ e.preventDefault(); openSettings(); }   // 九宮格設定（直接跳九宮格改用目錄，12/13）
   else if((k==='t'||k==='T')&&S.view==='title') togglePractice();
   else if((k==='+'||k==='='||k==='-'||k==='_')&&(S.view==='quest'||S.view==='brk')) infoShift(k==='-'||k==='_'?-1:1);   // 流程延誤：倒數時間 ±1 分鐘
   else if(k==='f'||k==='F') toggleFull();
@@ -1803,8 +1810,8 @@ addEventListener('keydown',e=>{
 // 操作提示平常隱藏，移動滑鼠才出現 3 秒（按 H 可固定顯示）
 let hintT=null; addEventListener('mousemove',()=>{ const h=$('hint'); h.classList.add('show'); clearTimeout(hintT); hintT=setTimeout(()=>h.classList.remove('show'),3000); });
 function togglePractice(){ S.practice=!S.practice; try{ localStorage.setItem('ng-practice',S.practice?'1':'0'); }catch(e){} paintMode(); if(S.view==='grid') buildBoard(); }
-function paintMode(){ $('mode').setAttribute('aria-checked',S.practice); stage.classList.toggle('practice',S.practice); }
-$('mode').addEventListener('click',e=>{ e.stopPropagation(); togglePractice(); e.currentTarget.blur(); }); paintMode();
+function paintMode(){ $('mode').setAttribute('aria-checked',S.practice); $('st-mode').setAttribute('aria-checked',S.practice); stage.classList.toggle('practice',S.practice); }
+$('mode').addEventListener('click',e=>{ e.stopPropagation(); togglePractice(); e.currentTarget.blur(); }); $('st-mode').addEventListener('click',e=>{ e.stopPropagation(); togglePractice(); }); paintMode();
 stage.addEventListener('click',()=>{ if(S.view==='q'&&S.step===2&&!S.counting) return; if(!navOK()) return; next(); });   // 作答中點空白處不會誤公布
 // 跳過這一題（現場時間不夠時）：有下一題就直接出，最後一題就回九宮格並標成已答
 function skipQ(){ if(S.view!=='q') return; pushHist();   // 記下被跳過的題目，← 才能回到它
@@ -1821,7 +1828,7 @@ function askRestart(fromBtn){ const rb=$('ag-reset');
   askRestart.arm=setTimeout(()=>{ askRestart.arm=0; rb.textContent='全部從頭開始'; rb.classList.remove('arm'); },3000); }
 $('q-vplay').addEventListener('click',e=>{ e.stopPropagation(); playAud(); e.currentTarget.blur(); });
 ['.spk','#q-replay'].forEach(sel=>document.querySelector('#q-aud '+sel).addEventListener('click',e=>{ e.stopPropagation(); playAud(); e.currentTarget.blur&&e.currentTarget.blur(); }));   // 點喇叭或「重聽錄音」都能重聽（鍵盤 P 也可以）
-const ACT={tochoice:toChoice,play:playAud,skip:skipQ,prev,next,grid:()=>{ if(S.view!=='grid'){ pushHist(); goGrid(); } },full:toggleFull,restart:askRestart,menu:()=>openAgenda()};
+const ACT={tochoice:toChoice,play:playAud,skip:skipQ,prev,next,grid:()=>openSettings(),full:toggleFull,restart:askRestart,menu:()=>openAgenda()};
 document.querySelectorAll('#hint button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); ACT[b.dataset.act](); b.blur(); }));
 function toggleFull(){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }catch(err){} }
 
