@@ -424,6 +424,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 #mode{opacity:1}
 #mode:hover{color:var(--cream)}
 #stage:not([data-view="title"]) #mode{display:none}   /* 只在封面設定試玩／正式模式 */
+#mode,#gear{display:none!important}   /* 12/13 Sinya：右上設定＋試玩開關整個拿掉，改用 G 設定；試玩時左下 wordmark 旁有「試玩模式」膠囊 */
 /* 回到已公布的畫面時，直接停在最後樣子（不跑動畫） */
 #s-q.still,#s-q.still *{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}
 #mute{position:absolute;top:40px;left:60px;z-index:9;font-size:22px;color:var(--muted)}
@@ -1393,11 +1394,11 @@ function goGrid(justDone){
   stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; show('grid'); buildBoard();
   const nx=nextPlayable();
   if(S.practice) return;
-  if(justDone && nx){ const el=document.querySelector(`.cell[data-n="${nx}"]`); el.classList.remove('lit'); later(()=>{el.classList.add('lit'); SFX.lamp();},700); }
+  if(justDone && nx){ const el=document.querySelector(`#board .cell[data-n="${nx}"]`); el.classList.remove('lit'); later(()=>{el.classList.add('lit'); SFX.lamp();},700); }
   else if(!justDone && nx && S.armed) later(()=>SFX.lamp(),250);
 }
 // 第一次進九宮格先全暗，按下一步才點亮第 1 格
-function armGrid(){ S.armed=true; if(S.practice) return; const nx=nextPlayable(); if(!nx) return; const el=document.querySelector(`.cell[data-n="${nx}"]`); if(el){ el.classList.add('lit'); SFX.lamp(); } }
+function armGrid(){ S.armed=true; if(S.practice) return; const nx=nextPlayable(); if(!nx) return; const el=document.querySelector(`#board .cell[data-n="${nx}"]`); if(el){ el.classList.add('lit'); SFX.lamp(); } }
 
 /* ---------- 題目：0 題目 → 1 選項 → 2 倒數 → 3 揭曉 ---------- */
 function openQ(n,qi=0,answered=false){
