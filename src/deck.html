@@ -857,7 +857,9 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .bright h3{margin:0;font-family:var(--serif);font-size:40px;font-weight:900;letter-spacing:.14em;color:#FFBAD3}
 .bright .bs{margin:8px 0 26px;font-size:26px;letter-spacing:.08em;color:var(--muted)}
 .upn{position:relative;display:flex;flex-direction:column;gap:0;padding-left:52px}
-.upn::before{content:"";position:absolute;left:11px;top:22px;bottom:22px;width:2px;background:linear-gradient(180deg,rgba(255,196,216,.7),rgba(255,196,216,.15))}
+/* 時間線：每一項畫到下一項的圓點中心，頭尾不凸出 */
+.up:not(:last-child)::after{content:"";position:absolute;left:-41px;top:50%;height:100%;width:2px;background:rgba(255,196,216,.45);z-index:-1}
+.up::before{z-index:1}
 .up{position:relative;display:flex;align-items:center;gap:16px;padding:12px 0;font-family:var(--serif);font-size:38px;font-weight:700;letter-spacing:.06em;color:var(--cream);opacity:0;animation:dawn .9s ease forwards}
 .up::before{content:"";position:absolute;left:-52px;top:50%;margin-top:-12px;box-sizing:border-box;width:24px;height:24px;width:20px;height:20px;border-radius:50%;background:#1E2456;border:2px solid #FE9CB6}
 .up.draw::before{background:#FE9CB6;box-shadow:0 0 14px rgba(254,156,182,.8)}
