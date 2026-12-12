@@ -840,8 +840,12 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 /* 中場休息 */
 .bbody{flex:1;display:flex;gap:70px;margin-top:44px;min-height:0;transition:opacity .8s,filter .8s}
 .bleft{flex:0 0 960px;display:flex;flex-direction:column;gap:30px}
-.bigclock{margin-top:auto;padding:0 0 40px 6px}
-.bigclock.wait b{opacity:.55}
+.bigclock{padding:40px 50px 46px;border-radius:30px;background:linear-gradient(180deg,rgba(60,48,108,.6),rgba(36,40,96,.85));border:1.5px solid rgba(255,196,216,.45);box-shadow:0 0 40px rgba(254,156,182,.12)}
+/* 左下倒數：安靜一點，不催促（12/13 Sinya） */
+.bcd{margin-top:auto;padding:0 0 34px 8px;display:flex;align-items:baseline;gap:22px;color:rgba(233,230,255,.72)}
+.bcd small{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.14em}
+.bcd b{font-family:var(--serif);font-size:96px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:rgba(255,227,236,.85)}
+.bcd.wait{opacity:.5}
 .bigclock small{display:block;font-family:var(--serif);font-size:40px;font-weight:700;letter-spacing:.16em;color:#FFBAD3}
 .bigclock b{display:block;margin-top:4px;font-family:var(--serif);font-size:200px;line-height:1;font-weight:900;letter-spacing:.03em;color:#FFE3EC;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(254,156,182,.45)}
 .tips{display:flex;flex-direction:column;gap:18px}
@@ -962,7 +966,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @keyframes cellCall{0%{transform:none}40%{transform:scale(1.035);box-shadow:inset 0 0 0 2.5px #FFD9E6,0 0 18px rgba(254,156,182,.35)}100%{transform:none}}   /* 格寬 540、間距 26：放大 1.035 每邊約 9px，碰不到旁邊的格子 */
 </style>
 
-<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/13 02:21</div>
+<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/13 02:31</div>
 <div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)"><div class="cmprow">九宮格輪次<button data-k="gr" data-v="ac">A＋C 本輪亮＋點名</button><button data-k="gr" data-v="a">A 本輪亮</button><button data-k="gr" data-v="b">B 每格標輪次</button><button data-k="gr" data-v="ab">A＋B</button></div><div class="cmprow">闖關頁<button data-k="qs" data-v="1">1 標準集章卡</button><button data-k="qs" data-v="2">2 左右分欄</button><button data-k="qs" data-v="3">3 集章圈</button></div></div>
 <style>#cmpbar .cmprow{display:flex;gap:4px;align-items:center}#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
 <script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage'),D={"gr": "ac", "qs": "1"};
@@ -1086,11 +1090,12 @@ addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.se
     <div class="ihead"><div><div class="ik">天鎮 33・桃源光影</div><h2>中場休息</h2></div></div>
     <div class="bbody">
       <div class="bleft">
+        <div class="bigclock"><small id="bk-cl">15:00 回座</small></div>
         <div class="tips">
           <div class="tip"><i></i><p>喝口水、上個洗手間，也可以到 2F、4F 走走看看</p></div>
           <div class="tip"><i></i><p>還沒領紀念禮？請找<b>樓主</b>進行<b>快速通關</b></p></div>
         </div>
-        <div class="bigclock"><small id="bk-cl">休息時間</small><b id="bk-cd"></b></div>
+        <div class="bcd"><small>休息時間還有</small><b id="bk-cd"></b></div>
       </div>
       <div class="bright"><h3>接下來還有</h3><div class="bs">精彩表演，還有兩輪摸彩</div><div class="upn" id="upn"></div></div>
     </div>
@@ -1187,7 +1192,7 @@ const FLOW = [
   {id:'reviewv',tm:'14:27',nm:'▶ 成果影片',video:'',vt:'2026 年度成果'},   // video：影片檔名或網址（檔案放進來後填）
   {id:'award',  tm:'14:35',nm:'貢獻獎',k:'天鎮堂 33 周年堂慶',t:'貢獻獎',s:'頒獎'},
   {id:'draw1',  tm:'14:40',nm:'摸彩 第一輪',k:'天鎮堂 33 周年堂慶',t:'幸運摸彩',s:'第一輪'},
-  {id:'break',  tm:'14:50',nm:'中場休息',kind:'brk',cdm:15,p2m:5},   // 先顯示 15:00 → 按 → 開始倒數；剩 5 分鐘自動換「各就各位」（回座、補位）
+  {id:'break',  tm:'14:50',nm:'中場休息',kind:'brk',back:'15:00',cdm:10,p2m:5},   // 左下先顯示 10:00 → 按 → 開始倒數；倒完自動換「各就各位」再倒數 5 分鐘（回座、補位）
   {id:'dance',  tm:'15:05',nm:'心舞季',k:'天鎮堂 33 周年堂慶',t:'心舞季',s:'精彩演出'},
   {id:'dancebg',tm:'15:06',nm:'▶ 心舞季背景動畫',video:'',vt:'心舞季・舞台背景動畫',loop:true},   // 舞者身後的背景動畫（另一討論串製作中；錄成影片後填檔名，會無限循環）
   {id:'r2',     tm:'15:15',nm:'九宮格 R2',round:2,k:'天鎮堂 33 周年堂慶',t:'九宮格小組積分賽',s:'R2・第二輪'},
@@ -1889,15 +1894,14 @@ function infoTick(){ const f=FLOW[S.fi]; if(!f||!f.kind) return;
   if(f.kind==='quest'){ const t2=hm2date(f.until[1],0), now=new Date(Date.now()+NOW_OFF);   // 卡片右上：依電腦時鐘顯示到 14:00（超過或太遠就不顯示）
     $('qs-cl').textContent=fmtHM(t2)+' 準時開始'; $('qs-cd').textContent=fmtLeft(t2-now); }
   const left=INFO.end?INFO.end-Date.now():(f.cdm||f.p2m)*60000;
-  if(f.kind==='brk'){ $('bk-cd').textContent=INFO.end?(fmtLeft(left)||'0:00'):fmtLeft(left); $('bk-cd').parentElement.classList.toggle('wait',!INFO.end);
-    if(INFO.end&&!INFO.ph&&left<=f.p2m*60000){ INFO.ph=1; scr.classList.add('ph2'); SFX.shimmer(); } }
+  if(f.kind==='brk'){ $('bk-cd').textContent=INFO.end?(fmtLeft(left)||'0:00'):fmtLeft(left); $('bk-cd').parentElement.classList.toggle('wait',!INFO.end); $('bk-cl').textContent=(f.back||'')+' 回座';
+    if(INFO.end&&!INFO.ph&&left<=0){ INFO.ph=1; INFO.end=Date.now()+f.p2m*60000; scr.classList.add('ph2'); SFX.shimmer(); } }
   $(f.kind==='quest'?'qs-p2c':'bk-p2c').textContent=INFO.ph?(INFO.end?(fmtLeft(left)||''):''):''; }
 // 按 →：闖關＝換「各就各位」並開始倒數；中場＝第一下開始倒數、第二下直接「各就各位」（12/13 Sinya：彩排時間不準，改成影控手動）
 function infoNext(){ const f=FLOW[S.fi], scr=$(f.kind==='quest'?'s-quest':'s-brk');
   if(INFO.ph) return false;
   if(f.kind==='brk'&&!INFO.end){ INFO.end=Date.now()+f.cdm*60000; SFX.shimmer(); infoTick(); return true; }
-  if(f.kind==='quest') INFO.end=Date.now()+f.p2m*60000;
-  else INFO.end=Math.min(INFO.end,Date.now()+f.p2m*60000);
+  INFO.end=Date.now()+f.p2m*60000;
   INFO.ph=1; scr.classList.add('ph2'); SFX.shimmer(); infoTick(); return true; }
 function infoPrev(){ const f=FLOW[S.fi], scr=$(f.kind==='quest'?'s-quest':'s-brk');
   if(INFO.ph){ INFO.ph=0; scr.classList.remove('ph2'); if(f.kind==='quest') INFO.end=0; else INFO.end=0; infoTick(); return true; }
