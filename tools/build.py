@@ -20,7 +20,8 @@ def stamp(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(h
 def draft():
     s=src()
     tag=f'<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 {stamp()}</div>'
-    groups=[('gr','九宮格輪次','ac',[('ac','A＋C 本輪亮＋點名'),('a','A 本輪亮'),('b','B 每格標輪次'),('ab','A＋B')])]
+    groups=[('gr','九宮格輪次','ac',[('ac','A＋C 本輪亮＋點名'),('a','A 本輪亮'),('b','B 每格標輪次'),('ab','A＋B')]),
+            ('qs','闖關頁','1',[('1','1 標準集章卡'),('2','2 左右分欄'),('3','3 集章圈')])]
     rows=''.join(f'<div class="cmprow">{lab}'+''.join(f'<button data-k="{k}" data-v="{v}">{t}</button>' for v,t in opts)+'</div>' for k,lab,dv,opts in groups)
     dflt=json.dumps({k:dv for k,lab,dv,opts in groups})
     cmp=f'''<div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)">{rows}</div>
