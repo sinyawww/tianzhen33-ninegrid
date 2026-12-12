@@ -719,11 +719,11 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @media (prefers-reduced-motion:reduce){#cover canvas{display:none}}
 
 /* ===== 整場流程：環節畫面（用封面場景） ===== */
-#s-seg{justify-content:center}
+#s-seg{justify-content:center;align-items:center;text-align:center;padding:0 120px}
 #s-seg .kicker{font-family:var(--serif);font-size:34px;letter-spacing:.3em;color:#FFBAD3;text-shadow:0 0 22px rgba(255,152,178,.5)}
-#s-seg h1{margin:30px 0 0;font-family:var(--serif);font-weight:900;font-size:170px;line-height:1.05;letter-spacing:.08em;color:#FFF4F8;text-shadow:0 0 40px rgba(254,173,195,.35),0 0 120px rgba(255,170,205,.15);max-width:1040px}
+#s-seg h1{margin:34px 0 0;font-family:var(--serif);font-weight:900;font-size:160px;line-height:1.1;letter-spacing:.1em;color:#FFF4F8;text-shadow:0 0 40px rgba(254,173,195,.4),0 0 120px rgba(255,170,205,.15);max-width:1680px}
 #s-seg h1.long{font-size:140px}
-#s-seg .sg-s{margin-top:44px;font-family:var(--serif);font-size:48px;font-weight:700;letter-spacing:.16em;color:#E9E6FF;max-width:1000px;line-height:1.5}
+#s-seg .sg-s{margin-top:40px;font-family:var(--serif);font-size:46px;font-weight:700;letter-spacing:.14em;color:#E9E6FF;max-width:1400px;line-height:1.5}
 #s-seg .sg-s:empty{display:none}
 #s-seg .sg-s small{display:block;margin-top:18px;font-family:var(--sans);font-size:32px;font-weight:500;letter-spacing:.1em;color:rgba(233,230,255,.75)}
 /* ---------- 現場輔助：闖關地圖、中場休息（12/12） ---------- */
@@ -957,7 +957,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @keyframes cellCall{0%{transform:none}40%{transform:scale(1.035);box-shadow:inset 0 0 0 2.5px #FFD9E6,0 0 18px rgba(254,156,182,.35)}100%{transform:none}}   /* 格寬 540、間距 26：放大 1.035 每邊約 9px，碰不到旁邊的格子 */
 </style>
 
-<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/13 01:13</div>
+<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/13 01:32</div>
 <div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)"><div class="cmprow">九宮格輪次<button data-k="gr" data-v="ac">A＋C 本輪亮＋點名</button><button data-k="gr" data-v="a">A 本輪亮</button><button data-k="gr" data-v="b">B 每格標輪次</button><button data-k="gr" data-v="ab">A＋B</button></div><div class="cmprow">闖關頁<button data-k="qs" data-v="1">1 標準集章卡</button><button data-k="qs" data-v="2">2 左右分欄</button><button data-k="qs" data-v="3">3 集章圈</button></div></div>
 <style>#cmpbar .cmprow{display:flex;gap:4px;align-items:center}#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
 <script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage'),D={"gr": "ac", "qs": "1"};
@@ -1175,7 +1175,7 @@ addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.se
 // 整場活動流程（每個環節一個畫面）。tm＝表定時間（只在目錄給工作人員看）；round＝九宮格第幾輪
 const FLOW = [
   {id:'welcome',tm:'13:00',nm:'報到・闖關集章',kind:'quest',until:['13:55','14:00']},   // 闖關地圖；13:55 起換成「各就各位」倒數到 14:00
-  {id:'open',   tm:'14:00',nm:'開場',k:'天鎮堂 33 周年堂慶',t:'桃源光影',s:'開場'},
+  {id:'open',   tm:'14:00',nm:'開場',k:'天鎮堂 33 周年堂慶',t:'桃源光影',s:'歡迎蒞臨，堂慶正式開始'},
   {id:'speech', tm:'14:02',nm:'貴賓致詞',k:'天鎮堂 33 周年堂慶',t:'邀請貴賓致詞'},
   {id:'r1',     tm:'14:15',nm:'九宮格 R1',round:1},   // 九宮格封面 → 遊戲規則 → 九大主題 → 九宮格
   {id:'review', tm:'14:25',nm:'成果回顧',k:'天鎮堂 33 周年堂慶',t:'成果回顧',s:'2026 年度成果發表'},
@@ -1376,7 +1376,7 @@ const screens={quest:$('s-quest'),brk:$('s-brk'),title:$('s-title'),rules:$('s-r
 let timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms)); const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];};
 
 function show(v){
-  S.view=v; stage.dataset.view=v==='seg'?'title':v;   // 環節畫面用封面的場景
+  S.view=v; stage.dataset.view=v;   // 環節畫面：內頁背景＋置中大字（12/13 Sinya，比照「各就各位」）
   if(v==='seg') stage.dataset.seg=S.fi; else delete stage.dataset.seg;
   for(const k in screens) screens[k].hidden=(k!==v);
   if(v!=='vid'){ const fv=$('fv'); if(!fv.paused) fv.pause(); }
