@@ -747,26 +747,24 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .clock b:empty{display:none}
 .clock .lbl{font-size:24px;letter-spacing:.2em;color:rgba(255,196,216,.8);font-family:var(--sans);font-weight:500}
 /* 闖關頁：集章卡（12/13 Sinya：回到最早版型；深粉卡＋深藍格、內頁山湖去桃枝＋花瓣飄落、版距同其他頁） */
-#stage[data-view="quest"] #inner{background:linear-gradient(180deg,#141019 0%,#18204E 40%,#2563C4 72.5%,#7DBBEE 86.1%,#4A8FDC 86.12%,#1E4FA8 93.5%,#0E2560 100%)!important}
-#stage[data-view="quest"] #inner svg{display:block!important}
+/* 背景：先用內頁標準背景（主視覺），之後換主視覺串的淺藍版 */
 .qbg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:opacity .9s}
 .info.ph2 .qbg{opacity:0}
 .qbg .pt{position:absolute;top:-80px;animation:qfall var(--d,14s) linear infinite;animation-delay:var(--dl,0s);opacity:.7}
 @keyframes qfall{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(var(--sw,40px),300px) rotate(90deg)}50%{transform:translate(0,600px) rotate(180deg)}75%{transform:translate(calc(var(--sw,40px)*-1),900px) rotate(270deg)}100%{transform:translate(0,1240px) rotate(360deg)}}
 .qtime{text-align:right;font-family:var(--serif)}
 .qtime small{display:block;font-size:28px;letter-spacing:.3em;color:#FFBAD3}
-.qtime b{display:block;margin-top:10px;font-size:64px;font-weight:900;letter-spacing:.06em;color:var(--cream)}
-.qbody.qd{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:40px;padding-bottom:30px}
-.card{position:relative;flex:1;display:flex;flex-direction:column;padding:34px 40px 64px;border-radius:34px;background:linear-gradient(180deg,rgba(238,122,158,.45) 0%,rgba(223,90,133,.82) 45%,#C1436E 100%);box-shadow:0 30px 80px rgba(5,4,20,.35)}
-.slots{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px}
-.slot{position:relative;display:flex;align-items:center;gap:26px;padding:22px 28px;border-radius:24px;background:#151B55;border:1.5px solid rgba(255,214,230,.16);transition:transform .45s,box-shadow .45s,border-color .45s}
-.slot.on{transform:translateY(-4px);border-color:rgba(255,214,230,.75);box-shadow:0 14px 34px rgba(40,10,40,.35),0 0 24px rgba(254,156,182,.35)}
+.qtime b{display:block;margin:0 0 6px;font-size:64px;font-weight:900;letter-spacing:.06em;color:var(--cream)}
+.qbody.qd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding-bottom:20px}
+.card{position:relative;box-sizing:border-box;width:1560px;display:flex;flex-direction:column;padding:40px 56px 64px;border-radius:34px;background:linear-gradient(180deg,rgba(238,122,158,.45) 0%,rgba(223,90,133,.82) 45%,#C1436E 100%);box-shadow:0 30px 80px rgba(5,4,20,.35)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:236px;gap:22px}
+.slot{position:relative;display:flex;align-items:center;gap:26px;padding:22px 28px;border-radius:24px;background:#fff;border:0;box-shadow:0 6px 18px rgba(114,38,63,.18);transition:transform .45s,box-shadow .45s,border-color .45s}
+.slot.on{transform:translateY(-5px);box-shadow:0 16px 34px rgba(114,38,63,.32),0 0 0 4px #FFF1F4}
 .slot .tx{min-width:0}
-.slot .nm{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.2;color:var(--cream);white-space:nowrap}
-.slot .ds{margin-top:8px;font-size:24px;white-space:nowrap;line-height:1.45;color:var(--muted)}
-.slot .fl{position:absolute;right:24px;top:14px;font-family:var(--serif);font-weight:900;font-size:44px;line-height:1;color:#FEC1CF;letter-spacing:.02em}
-.slot .fl small{font-family:var(--sans);font-weight:500;font-size:19px;letter-spacing:.1em;color:rgba(254,193,207,.75);margin-right:.4em}
-.qring{position:relative;flex:none;width:118px;height:118px;border-radius:50%;border:3px dashed rgba(255,196,216,.55);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:50px;color:rgba(255,228,238,.88)}
+.slot .nm{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.2;color:#0F1A55;white-space:nowrap}
+.slot .ds{margin-top:6px;font-size:23px;white-space:nowrap;line-height:1.45;color:#5A6070}
+.slot .fl{display:block;margin-top:6px;font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.2;color:#DF5A85;letter-spacing:.04em}
+.qring{position:relative;flex:none;width:118px;height:118px;border-radius:50%;border:3px dashed #F59AB6;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:50px;color:#DF5A85}
 .qring .ink{position:absolute;inset:-5px;opacity:0;transform:scale(1.9) rotate(-20deg)}
 .qring .ink svg{width:100%;height:100%;display:block}
 .qring .qn{transition:opacity .2s .2s}.slot.stamped .qn{opacity:0}
@@ -1022,7 +1020,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
   </section>
 
   <!-- 報到・闖關：樓層闖關地圖（自動輪播介紹關卡） -->
-  <section class="screen info" id="s-quest" hidden><div class="qbg" id="qbg"></div><div class="ihead"><div><div class="ik">天鎮堂 33 周年堂慶</div><h2>桃源光影・闖關集章</h2></div><div class="qtime"><small>闖關時間</small><b id="qs-until">至 13:55</b></div></div><div class="qbody" id="qbody"></div>
+  <section class="screen info" id="s-quest" hidden><div class="qbg" id="qbg"></div><div class="ihead"><div><div class="ik">天鎮堂 33 周年堂慶</div><h2>桃源光影・闖關集章</h2></div><div class="qtime"><b id="qs-until">至 13:55</b></div></div><div class="qbody" id="qbody"></div>
     <div class="p2"><div class="ik">天鎮 33・桃源光影</div><h1>各就各位，馬上開始</h1><div class="p2s">請依顏色貼紙的組別入座</div><div class="p2c" id="qs-p2c"></div></div>
   </section>
 
@@ -1810,8 +1808,8 @@ function buildQbg(){ const g=$('qbg'); if(g.childElementCount) return; let h='';
 // 印章：粉色圓章，內白細圈＋「集章」
 const SEAL='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#DF5A85"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="50" cy="50" r="35.5" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 3"/><text x="50" y="52" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Noto Serif TC,serif" font-weight="900" font-size="25" letter-spacing="1">集章</text></svg>';
 const ringH=n=>`<div class="qring"><span class="qn">${n}</span><div class="ink">${SEAL}</div></div>`;
-const flH=n=>n===5?'<span class="fl"><small>跨樓層</small>各樓</span>':`<span class="fl">${STATIONS[n].fl}</span>`;
-const slotH=n=>`<div class="slot" data-n="${n}">${ringH(n)}<div class="tx"><div class="nm">${STATIONS[n].t}</div><div class="ds">${STATIONS[n].d}</div></div>${flH(n)}</div>`;
+const flH=n=>`<span class="fl">${n===5?'跨樓層':STATIONS[n].fl}</span>`;
+const slotH=n=>`<div class="slot" data-n="${n}">${ringH(n)}<div class="tx"><div class="nm">${STATIONS[n].t}</div>${flH(n)}<div class="ds">${STATIONS[n].d}</div></div></div>`;
 function buildQuest(){ const B=$('qbody'); B.className='qbody qd'; INFO.dstep=0; buildQbg();
   B.innerHTML=`<div class="card" id="qd-card"><div class="slots">${[1,2,3,4,5,6].map(slotH).join('').replace(/，/g,'，<br>')}</div><div class="gift">集滿 4 章！到 <b>1F 禮物設置區</b>領紀念禮</div></div>`; }
 // D 集章卡：一格一格蓋章，蓋滿 4 章出現「集滿 4 章！」，停一下再重來
