@@ -1146,7 +1146,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
   <div class="wordmark">天鎮 33・<b>桃源光影</b></div>
   <button id="gear" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button>
   <button id="mode" role="switch" aria-checked="false">試玩模式<span class="sw"></span></button>
-    <div id="hint"><button data-act="prev"><kbd>←</kbd>上一步</button><button data-act="next"><kbd>→</kbd>下一步</button><button data-act="restart"><kbd>R</kbd>重新</button><button data-act="full"><kbd>F</kbd>全螢幕</button><button data-act="grid"><kbd>G</kbd>設定</button><button data-act="menu"><kbd>M</kbd>目錄</button><button data-act="tochoice" class="h-c"><kbd>C</kbd>改出選擇題</button><button data-act="skip" class="h-s"><kbd>S</kbd>跳過</button></div>
+    <div id="hint"><button data-act="prev"><kbd>←</kbd>上一步</button><button data-act="next"><kbd>→</kbd>下一步</button><button data-act="restart"><kbd>R</kbd>重新</button><button data-act="full"><kbd>F</kbd>全螢幕</button><button data-act="grid"><kbd>G</kbd>設定</button><button data-act="menu"><kbd>M</kbd>目錄</button><button data-act="tochoice" class="h-c"><kbd>C</kbd>改出選擇題</button><button data-act="redo" class="h-s"><kbd>Z</kbd>本題重來</button><button data-act="skip" class="h-s"><kbd>S</kbd>跳過</button></div>
 </div>
 </div>
 
@@ -1771,6 +1771,7 @@ addEventListener('keydown',e=>{
   else if((k==='p'||k==='P')&&S.view==='vid'){ const fv=$('fv'); if(!FLOW[S.fi].video) return; clearTimeout(vidArm); vidArm=0; if(fv.paused){ fv.play().catch(()=>{}); vidTip(''); } else { fv.pause(); vidTip('已暫停　按 P 繼續播放'); } }
   else if(k==='p'||k==='P') playAud();
   else if((k==='s'||k==='S')&&S.view==='q') skipQ();
+  else if((k==='z'||k==='Z')&&S.view==='q') redoQ();
   else if(k==='g'||k==='G'){ e.preventDefault(); openSettings(); }   // 九宮格設定（直接跳九宮格改用目錄，12/13）
   else if((k==='t'||k==='T')&&S.view==='title') togglePractice();
   else if((k==='+'||k==='='||k==='-'||k==='_')&&(S.view==='quest'||S.view==='brk')) infoShift(k==='-'||k==='_'?-1:1);   // 流程延誤：倒數時間 ±1 分鐘
@@ -1784,6 +1785,8 @@ function togglePractice(){ S.practice=!S.practice; try{ localStorage.setItem('ng
 function paintMode(){ $('mode').setAttribute('aria-checked',S.practice); $('st-mode').setAttribute('aria-checked',S.practice); stage.classList.toggle('practice',S.practice); }
 $('mode').addEventListener('click',e=>{ e.stopPropagation(); togglePractice(); e.currentTarget.blur(); }); $('st-mode').addEventListener('click',e=>{ e.stopPropagation(); togglePractice(); }); paintMode();
 stage.addEventListener('click',()=>{ if(S.view==='q'&&S.step===2&&!S.counting) return; if(!navOK()) return; next(); });   // 作答中點空白處不會誤公布
+// 本題重來（Z）：誤按讀秒、提早揭曉時，回到這題剛出現、還沒作答的樣子（12/13 Sinya 選）
+function redoQ(){ if(S.view!=='q') return; stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; S.busy=false; SEEN.delete(S.cell+':'+S.qi); openQ(S.cell,S.qi,false); }
 // 跳過這一題（現場時間不夠時）：有下一題就直接出，最後一題就回九宮格並標成已答
 function skipQ(){ if(S.view!=='q') return; pushHist();   // 記下被跳過的題目，← 才能回到它
   stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; S.busy=false;
@@ -1799,7 +1802,7 @@ function askRestart(fromBtn){ const rb=$('ag-reset');
   askRestart.arm=setTimeout(()=>{ askRestart.arm=0; rb.textContent='全部從頭開始'; rb.classList.remove('arm'); },3000); }
 $('q-vplay').addEventListener('click',e=>{ e.stopPropagation(); playAud(); e.currentTarget.blur(); });
 ['.spk','#q-replay'].forEach(sel=>document.querySelector('#q-aud '+sel).addEventListener('click',e=>{ e.stopPropagation(); playAud(); e.currentTarget.blur&&e.currentTarget.blur(); }));   // 點喇叭或「重聽錄音」都能重聽（鍵盤 P 也可以）
-const ACT={tochoice:toChoice,play:playAud,skip:skipQ,prev,next,grid:()=>openSettings(),full:toggleFull,restart:askRestart,menu:()=>openAgenda()};
+const ACT={redo:redoQ,tochoice:toChoice,play:playAud,skip:skipQ,prev,next,grid:()=>openSettings(),full:toggleFull,restart:askRestart,menu:()=>openAgenda()};
 document.querySelectorAll('#hint button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); ACT[b.dataset.act](); b.blur(); }));
 function toggleFull(){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }catch(err){} }
 
