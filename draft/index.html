@@ -946,7 +946,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @keyframes cellCall{0%{transform:none}28%{transform:scale(1.035);box-shadow:inset 0 0 0 2.5px #FFD9E6,0 0 18px rgba(254,156,182,.35)}100%{transform:none}}   /* 格寬 540、間距 26：放大 1.035 每邊約 9px，碰不到旁邊的格子 */
 </style>
 
-<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/13 11:17</div>
+<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/13 14:17</div>
 <div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)"><div class="cmprow">九宮格輪次<button data-k="gr" data-v="ac">A＋C 本輪亮＋點名</button><button data-k="gr" data-v="a">A 本輪亮</button><button data-k="gr" data-v="b">B 每格標輪次</button><button data-k="gr" data-v="ab">A＋B</button></div></div>
 <style>#cmpbar .cmprow{display:flex;gap:4px;align-items:center}#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
 <script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage'),D={"gr": "ac"};
@@ -1354,7 +1354,9 @@ const S={fi:0,round:1,view:'title',cell:null,step:0,counting:false,done:new Set(
 try{ const v=localStorage.getItem('ng-practice'); if(v!==null) S.practice=v==='1'; }catch(e){}
 // 看過的畫面（像簡報一樣，← 回到上一個看到的畫面）
 const HIST=[];
-function pushHist(){ const b={fi:S.fi,round:S.round,ts:S.tstep}; HIST.push(Object.assign(b,S.view==='q'?{v:'q',cell:S.cell,qi:S.qi,ans:S.step===3}:{v:S.view})); if(HIST.length>300) HIST.shift(); }
+const SEEN=new Set();   // 已經揭曉過答案的題目（cell:qi）。← 回上一題再 → 時，只有看過答案的題目才直接顯示答案（12/13 彩排 bug）
+const seenQ=(c,i)=>SEEN.has(c+':'+i);
+function pushHist(){ const b={fi:S.fi,round:S.round,ts:S.tstep}; if(S.view==='q'&&S.step===3) SEEN.add(S.cell+':'+S.qi); HIST.push(Object.assign(b,S.view==='q'?{v:'q',cell:S.cell,qi:S.qi,ans:S.step===3}:{v:S.view})); if(HIST.length>300) HIST.shift(); }
 function popHist(){ const h=HIST.pop(); if(!h) return false;
   if(h.fi!=null){ S.fi=h.fi; S.round=h.round||1; }
   if(h.v==='topics') S.tstep=h.ts||0;
@@ -1743,7 +1745,7 @@ function next(){
     if(S.step===2){ if(S.counting||S.busy) return; S.step=3; reveal(); return;}   // 沒人舉手或要直接公布
     if(S.step===2.5){ S.step=2; startCount(true); return;}                      // 別組搶救：快速 3・2・1
     if(S.step===4){ S.step=3; reveal(); return;}
-    if(S.step===3){ if(S.busy) return; const rv=S.review; pushHist(); if(S.qi+1<qs(S.cell).length){ openQ(S.cell,S.qi+1,rv); return; } if(rv){ goGrid(); return; } if(!S.practice) S.done.add(S.cell); goGrid(true); return;}   // 回顧模式：下一題也直接看公布畫面   // 同一格還有下一題就接著出
+    if(S.step===3){ if(S.busy) return; pushHist(); if(S.qi+1<qs(S.cell).length){ openQ(S.cell,S.qi+1,seenQ(S.cell,S.qi+1)); return; } if(S.practice||S.done.has(S.cell)){ goGrid(); return; } S.done.add(S.cell); goGrid(true); return;}   // 回顧模式：下一題也直接看公布畫面   // 同一格還有下一題就接著出
   }
 }
 function prev(){
@@ -1793,9 +1795,9 @@ stage.addEventListener('click',()=>{ if(S.view==='q'&&S.step===2&&!S.counting) r
 // 跳過這一題（現場時間不夠時）：有下一題就直接出，最後一題就回九宮格並標成已答
 function skipQ(){ if(S.view!=='q') return; pushHist();   // 記下被跳過的題目，← 才能回到它
   stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; S.busy=false;
-  if(S.qi+1<qs(S.cell).length) return openQ(S.cell,S.qi+1,S.review);
-  if(!S.practice&&!S.review) S.done.add(S.cell); goGrid(!S.review); }
-function restart(){ stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; S.done.clear(); HIST.length=0; S.review=false; S.armed=false; S.cell=null; S.step=0; S.round=1; $('s-q').classList.remove('opts-on','reveal','answering'); goFlow(0); }
+  if(S.qi+1<qs(S.cell).length) return openQ(S.cell,S.qi+1,seenQ(S.cell,S.qi+1));
+  if(S.practice||S.done.has(S.cell)){ goGrid(); return; } S.done.add(S.cell); goGrid(true); }
+function restart(){ stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; S.done.clear(); SEEN.clear(); HIST.length=0; S.review=false; S.armed=false; S.cell=null; S.step=0; S.round=1; $('s-q').classList.remove('opts-on','reveal','answering'); goFlow(0); }
 // 從頭開始會清掉九宮格答題紀錄，要按兩次才算（防誤按）
 function askRestart(fromBtn){ const rb=$('ag-reset');
   if(askRestart.arm){ clearTimeout(askRestart.arm); askRestart.arm=0; rb.textContent='全部從頭開始'; rb.classList.remove('arm'); restart(); closeAgenda(); toast('已從頭開始'); return; }

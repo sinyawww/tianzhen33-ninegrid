@@ -1345,7 +1345,9 @@ const S={fi:0,round:1,view:'title',cell:null,step:0,counting:false,done:new Set(
 try{ const v=localStorage.getItem('ng-practice'); if(v!==null) S.practice=v==='1'; }catch(e){}
 // 看過的畫面（像簡報一樣，← 回到上一個看到的畫面）
 const HIST=[];
-function pushHist(){ const b={fi:S.fi,round:S.round,ts:S.tstep}; HIST.push(Object.assign(b,S.view==='q'?{v:'q',cell:S.cell,qi:S.qi,ans:S.step===3}:{v:S.view})); if(HIST.length>300) HIST.shift(); }
+const SEEN=new Set();   // 已經揭曉過答案的題目（cell:qi）。← 回上一題再 → 時，只有看過答案的題目才直接顯示答案（12/13 彩排 bug）
+const seenQ=(c,i)=>SEEN.has(c+':'+i);
+function pushHist(){ const b={fi:S.fi,round:S.round,ts:S.tstep}; if(S.view==='q'&&S.step===3) SEEN.add(S.cell+':'+S.qi); HIST.push(Object.assign(b,S.view==='q'?{v:'q',cell:S.cell,qi:S.qi,ans:S.step===3}:{v:S.view})); if(HIST.length>300) HIST.shift(); }
 function popHist(){ const h=HIST.pop(); if(!h) return false;
   if(h.fi!=null){ S.fi=h.fi; S.round=h.round||1; }
   if(h.v==='topics') S.tstep=h.ts||0;
@@ -1734,7 +1736,7 @@ function next(){
     if(S.step===2){ if(S.counting||S.busy) return; S.step=3; reveal(); return;}   // 沒人舉手或要直接公布
     if(S.step===2.5){ S.step=2; startCount(true); return;}                      // 別組搶救：快速 3・2・1
     if(S.step===4){ S.step=3; reveal(); return;}
-    if(S.step===3){ if(S.busy) return; const rv=S.review; pushHist(); if(S.qi+1<qs(S.cell).length){ openQ(S.cell,S.qi+1,rv); return; } if(rv){ goGrid(); return; } if(!S.practice) S.done.add(S.cell); goGrid(true); return;}   // 回顧模式：下一題也直接看公布畫面   // 同一格還有下一題就接著出
+    if(S.step===3){ if(S.busy) return; pushHist(); if(S.qi+1<qs(S.cell).length){ openQ(S.cell,S.qi+1,seenQ(S.cell,S.qi+1)); return; } if(S.practice||S.done.has(S.cell)){ goGrid(); return; } S.done.add(S.cell); goGrid(true); return;}   // 回顧模式：下一題也直接看公布畫面   // 同一格還有下一題就接著出
   }
 }
 function prev(){
@@ -1784,9 +1786,9 @@ stage.addEventListener('click',()=>{ if(S.view==='q'&&S.step===2&&!S.counting) r
 // 跳過這一題（現場時間不夠時）：有下一題就直接出，最後一題就回九宮格並標成已答
 function skipQ(){ if(S.view!=='q') return; pushHist();   // 記下被跳過的題目，← 才能回到它
   stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; S.busy=false;
-  if(S.qi+1<qs(S.cell).length) return openQ(S.cell,S.qi+1,S.review);
-  if(!S.practice&&!S.review) S.done.add(S.cell); goGrid(!S.review); }
-function restart(){ stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; S.done.clear(); HIST.length=0; S.review=false; S.armed=false; S.cell=null; S.step=0; S.round=1; $('s-q').classList.remove('opts-on','reveal','answering'); goFlow(0); }
+  if(S.qi+1<qs(S.cell).length) return openQ(S.cell,S.qi+1,seenQ(S.cell,S.qi+1));
+  if(S.practice||S.done.has(S.cell)){ goGrid(); return; } S.done.add(S.cell); goGrid(true); }
+function restart(){ stopAud(); clearTimers(); hideCount(); $('miss').hidden=true; S.done.clear(); SEEN.clear(); HIST.length=0; S.review=false; S.armed=false; S.cell=null; S.step=0; S.round=1; $('s-q').classList.remove('opts-on','reveal','answering'); goFlow(0); }
 // 從頭開始會清掉九宮格答題紀錄，要按兩次才算（防誤按）
 function askRestart(fromBtn){ const rb=$('ag-reset');
   if(askRestart.arm){ clearTimeout(askRestart.arm); askRestart.arm=0; rb.textContent='全部從頭開始'; rb.classList.remove('arm'); restart(); closeAgenda(); toast('已從頭開始'); return; }
