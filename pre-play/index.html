@@ -1712,9 +1712,10 @@ function next(){
     clearTimeout(vidArm); vidArm=0; pushHist(); goFlow(S.fi+1); return; }
   if(S.view==='quest'||S.view==='brk'){ if(infoNext()) return; pushHist(); goFlow(S.fi+1); SFX.shimmer(); return; }
   if(S.view==='seg'){ const f=FLOW[S.fi]; pushHist(); if(f.round){ S.round=f.round; S.armed=false; goGrid(); callRound(); return; } goFlow(S.fi+1); SFX.shimmer(); return; }   // R2、R3 標題頁 → 九宮格（亮下一格）
-  if(S.view==='title'){ pushHist(); S.round=1; show('rules'); SFX.shimmer(); return; }
-  if(S.view==='rules'){ pushHist(); S.tstep=0; show('topics'); SFX.shimmer(); return; }
-  if(S.view==='topics'){ if(S.tstep<TP_LAST){ tpApply(S.tstep+1,true); if(S.tstep<=3) SFX.lamp(); else if(S.tstep===4) SFX.shimmer(); return; } pushHist(); goGrid(); callRound(); return; }   // 進九宮格：先逐格彈跳，再按 → 才亮第一格（12/13）；跟著主持人一步一步：R1 → R2 → R3 → 星星 → 合成九宮格
+  // 12/13 Sinya：R1＝封面 → 九大主題（R1、R2、R3 自動依序出現 → 按一下加分題 → 再按一下合成九宮格）→ 遊戲規則 → 九宮格
+  if(S.view==='title'){ pushHist(); S.round=1; S.tstep=0; show('topics'); tpAuto(); SFX.shimmer(); return; }
+  if(S.view==='topics'){ if(S.tstep<3){ tpAutoStop(); tpApply(3,true); SFX.lamp(); return; } if(S.tstep<TP_LAST){ tpApply(S.tstep+1,true); SFX.shimmer(); return; } pushHist(); show('rules'); SFX.shimmer(); return; }
+  if(S.view==='rules'){ pushHist(); goGrid(); callRound(); return; }   // 進九宮格：先逐格彈跳，再按 → 才亮第一格   // 進九宮格：先逐格彈跳，再按 → 才亮第一格（12/13）；跟著主持人一步一步：R1 → R2 → R3 → 星星 → 合成九宮格
   if(S.view==='grid'){ if(!S.armed&&!S.practice){ armGrid(); return; } S.armed=true; const n=nextPlayable(); if(n&&!S.practice){ pushHist(); openQ(n); return; }
     if(!n||S.practice){ pushHist(); goFlow(S.fi+1); } return; }   // 這一輪的格子都答完 → 下一個環節（試玩模式：格子自己點，→ 直接到下一個環節）
   if(S.view==='q'){
@@ -1745,9 +1746,9 @@ function prev(){
   if(S.view==='vid'){ const fv=$('fv'); if(!fv.paused){ fv.pause(); clearTimeout(vidArm); vidArm=0; vidTip('已暫停　按 P 繼續播放，再按 ← 回上一頁'); return; } }
   if((S.view==='quest'||S.view==='brk')&&infoPrev()) return;
   if(S.view==='seg'||S.view==='title'||S.view==='vid'||S.view==='quest'||S.view==='brk'){ if(!popHist()&&S.fi>0) goFlow(S.fi-1,true); return; }
-  if(S.view==='rules'){ if(!popHist()) show('title'); return; }
-  if(S.view==='topics'){ if(S.tstep>0){ S.tstep--; buildTopics(); return; } if(!popHist()) show('rules'); return; }
-  if(S.view==='grid'){ const top=HIST[HIST.length-1]; if(!S.practice&&S.armed&&(!top||top.v==='topics'||top.v==='seg')&&!S.done.has(nextPlayable())&&CELLS.filter(c=>c.r===S.round).every(c=>!S.done.has(c.n))){ S.armed=false; buildBoard(); return; } if(!popHist()){ if(S.round>1) showSeg(S.fi); else show('topics'); } return; }
+  if(S.view==='rules'){ if(!popHist()){ S.tstep=TP_LAST; show('topics'); } return; }
+  if(S.view==='topics'){ tpAutoStop(); if(S.tstep>3){ S.tstep--; buildTopics(); return; } if(!popHist()) show('title'); return; }
+  if(S.view==='grid'){ const top=HIST[HIST.length-1]; if(!S.practice&&S.armed&&(!top||top.v==='rules'||top.v==='topics'||top.v==='seg')&&!S.done.has(nextPlayable())&&CELLS.filter(c=>c.r===S.round).every(c=>!S.done.has(c.n))){ S.armed=false; buildBoard(); return; } if(!popHist()){ if(S.round>1) showSeg(S.fi); else show('rules'); } return; }
   if(S.view==='q'){ $('miss').hidden=true; if((qType()==='shout'||qType()==='bonus')&&S.step>0&&!S.review){ openQ(S.cell,S.qi); return; }
     if(qType()==='count'&&S.step>0&&!S.review){   // 第 8 格：選擇題各步 ← 回到選項剛出現；選項剛出現 ← 回到問答；問答 ← 回到只有題目
       const had=hasOpts(), st=S.step; stopAud(); clearTimers(); hideCount();
@@ -1889,6 +1890,10 @@ function infoShift(d){ const f=FLOW[S.fi];
 /* ---------- 九大主題：跟著主持人一步一步（0 標題 → 1 R1 → 2 R2 → 3 R3 → 4 星星 → 5 合成九宮格） ---------- */
 const TP_SUB=['每一題，都和今天的<b>闖關</b>與<b>表演</b>有關','每一題，都和今天的<b>闖關</b>與<b>表演</b>有關','每一題，都和今天的<b>闖關</b>與<b>表演</b>有關','每一題，都和今天的<b>闖關</b>與<b>表演</b>有關','有 <b>★</b> 的格子分數更高，是逆轉的機會','比賽時，就從這個<b>九宮格</b>出題'];
 const TP_LAST=5;
+// 九大主題一進來就自動依序出現 R1 → R2 → R3（按 → 可直接跳到三輪都出現）
+let TPT=[];
+function tpAutoStop(){ TPT.forEach(clearTimeout); TPT=[]; }
+function tpAuto(){ tpAutoStop(); [1,2,3].forEach((st,i)=>TPT.push(setTimeout(()=>{ if(S.view!=='topics'||S.tstep>=st) return; tpApply(st,true); SFX.lamp(); },700+i*1700))); }
 function buildTopics(){
   const B=$('tpB');
   B.className='tpB';
