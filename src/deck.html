@@ -1244,6 +1244,8 @@ const qs=n=>[].concat(QUESTIONS[n]||[]).filter(q=>!q.backup||SET.backups[q.id]).
 const readSecs=()=>{ const q=curQ(); const v=q&&SET.qsecs[q.id]; return Math.max(3,Math.min(60,+(v||SET.secs)||10)); };
 const curQ=()=>qs(S.cell)[S.qi||0];
 const qType=()=>(curQ()||{}).type||'choice';
+// 串場（type light，例：師尊光影）不算一題，九宮格與題目頁的題數圓點都不算它（12/19 Sinya）
+const isQ=q=>q.type!=='light', nQ=n=>qs(n).filter(isQ).length;
 const hasOpts=()=>{ const q=curQ()||{}; return !!(q.opts||q.people); };
 const optText=(q,i)=>q.people?q.people[i][1]:q.opts[i];
 let player=null;
@@ -1394,7 +1396,7 @@ function buildBoard(){
     const ok=qs(c.n).length>0, el=document.createElement('button');
     el.className=`cell r${c.r}`+(c.r>S.round?' fut':c.r===S.round?' now':' past')+(!S.practice&&S.done.has(c.n)?' done':'')+(!S.practice&&c.n===nx&&S.armed?' lit':'')+(ok?'':' locked');
     el.dataset.n=c.n; el.setAttribute('aria-label',`第 ${c.n} 格 ${c.theme}`);
-    el.innerHTML=`<div class="n">${c.n}</div>${ok?`<div class="dots">${'<i></i>'.repeat(qs(c.n).length)}</div>`:''}<div class="t">${c.theme}</div><span class="rt">R${c.r}</span><div class="p"><span class="st">${'★'.repeat(c.star)}</span></div>`;
+    el.innerHTML=`<div class="n">${c.n}</div>${ok?`<div class="dots">${'<i></i>'.repeat(nQ(c.n))}</div>`:''}<div class="t">${c.theme}</div><span class="rt">R${c.r}</span><div class="p"><span class="st">${'★'.repeat(c.star)}</span></div>`;
     el.addEventListener('click',e=>{e.stopPropagation(); if(!ok) return; pushHist(); if(!S.practice&&S.done.has(c.n)) openQ(c.n,0,true); else openQ(c.n); });   // 正式模式點已答的格子：只看公布畫面
     b.appendChild(el);
   });
@@ -1430,7 +1432,7 @@ function openQ(n,qi=0,answered=false){
   sq.classList.remove('opts-on','reveal','scanning','answering','lt','h1','h2','sl','more','cnt-on','bo-on'); $('louder').hidden=true; $('setp').hidden=true; hideRead(); S.busy=false;
   $('q-round').className=`rd r${c.r}`; $('q-round').textContent=c.rn;
   $('q-cell').textContent=`第 ${c.n} 格　${c.theme}${q.tag?`　（${q.tag}）`:''}`;
-  { const m=qs(n).length; $('q-dots').innerHTML=m>1?[...Array(m)].map((_,i)=>`<i${i<=qi?' class="on"':''}></i>`).join(''):''; }   // 一格只有一題就不顯示
+  { const m=nQ(n), k=qs(n).slice(0,qi+1).filter(isQ).length-1; $('q-dots').innerHTML=m>1?[...Array(m)].map((_,i)=>`<i${i<=k?' class="on"':''}></i>`).join(''):''; }   // 一格只有一題就不顯示
   $('q-pts').innerHTML=`<span class="v">+${c.pts}</span>`;   // 分數圈不放星星（星星只在九宮格）
   const qt=$('q-text'); qt.textContent=q.q; qt.classList.remove('in'); qt.offsetHeight; qt.style.transition=''; qt.classList.add('in');
   const ol=$('q-opts'); ol.innerHTML=''; ol.hidden=qt0!=='choice'; ol.classList.toggle('people',!!q.people); sq.classList.toggle('film',!!q.film); sq.classList.toggle('suspense',!!q.suspense); sq.classList.toggle('wideo',q.type==='audio'&&!!q.opts&&q.opts.some(t=>t.length>10)); ol.classList.toggle('row',q.type==='order');
