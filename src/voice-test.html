@@ -124,7 +124,8 @@ td.ok{color:var(--ok)}td.ng{color:var(--ng)}
   <h2>設定</h2>
   <div class="row"><label>麥克風來源</label><select id="dev"><option>（按開始後會列出）</option></select></div>
   <div class="row">
-    <label>開口門檻</label><input type="range" id="sens" min="1" max="40" value="8"><span class="val" id="sensv"></span>
+    <label>開口門檻</label><input type="range" id="sens" min="-70" max="-15" value="-50"><span class="val" id="sensv"></span>
+    <label>麥克風放大</label><input type="range" id="boost" min="1" max="10" step="0.5" value="1"><span class="val" id="boostv"></span>
     <label>停嘴多久算結束</label><input type="range" id="sil" min="300" max="1500" step="50" value="700"><span class="val" id="silv"></span>
     <label>過關覆蓋率</label><input type="range" id="pct" min="30" max="100" step="5" value="80"><span class="val" id="pctv"></span>
   </div>
@@ -132,8 +133,10 @@ td.ok{color:var(--ok)}td.ng{color:var(--ng)}
     <button id="mode-sr" aria-pressed="true">語音辨識＋計時</button>
     <button id="mode-sw" aria-pressed="false"><kbd>T</kbd>純碼表（不用網路）</button>
     <button id="cal">重新量環境噪音</button>
+    <button id="agc" aria-pressed="true">自動增益＋降噪</button>
+    <span class="note">目前音量 <span class="val" id="lv">—</span>　這次最大 <span class="val" id="pk">—</span>　門檻 <span class="val" id="thv">—</span></span>
   </div>
-  <p class="note">開始時會先量 0.5 秒環境噪音，門檻自動抬高到噪音之上。現場吵時，可以把開口門檻往右調。<b>純碼表模式</b>：按空白鍵開始、再按一次停止，不判字。</p>
+  <p class="note">開始時會先量 0.5 秒環境噪音，門檻自動抬高到噪音之上。<b>唸了卻沒開始計時</b>：把「開口門檻」往左調，或把「麥克風放大」往右調，讓唸的時候音量條變粉色。<b>沒唸就自己開始</b>：門檻往右調。<b>純碼表模式</b>：按空白鍵開始、再按一次停止，不判字。</p>
 </section>
 
 <section class="card mt">
@@ -179,11 +182,11 @@ const SOUND={
 };
 const $=id=>document.getElementById(id);
 const chars=$('chars'); [...TEXT].forEach(c=>{const d=document.createElement('div');d.textContent=c;chars.appendChild(d)});
-const S={target:3.33,mode:'sr',phase:'idle',onset:0,last:0,t0:0,raw:'',final:'',srOK:!!(window.SpeechRecognition||window.webkitSpeechRecognition),n:0,floor:.004,frozen:0};
-const set={sens:+$('sens').value,sil:+$('sil').value,pct:+$('pct').value};
-try{Object.assign(set,JSON.parse(localStorage.getItem('vt-set')||'{}'))}catch(e){}
-['sens','sil','pct'].forEach(k=>{$(k).value=set[k];$(k).oninput=()=>{set[k]=+$(k).value;showSet();localStorage.setItem('vt-set',JSON.stringify(set))}});
-function showSet(){$('sensv').textContent=set.sens;$('silv').textContent=(set.sil/1000).toFixed(2)+' 秒';$('pctv').textContent=set.pct+'%';placeTh()}
+const S={target:3.33,mode:'sr',phase:'idle',onset:0,last:0,t0:0,raw:'',final:'',srOK:!!(window.SpeechRecognition||window.webkitSpeechRecognition),n:0,floor:.001,frozen:0,f:0,pk:0};
+const set={sens:+$('sens').value,boost:+$('boost').value,sil:+$('sil').value,pct:+$('pct').value,agc:true};
+try{Object.assign(set,JSON.parse(localStorage.getItem('vt-set2')||'{}'))}catch(e){}
+['sens','boost','sil','pct'].forEach(k=>{$(k).value=set[k];$(k).oninput=()=>{set[k]=+$(k).value;showSet();localStorage.setItem('vt-set2',JSON.stringify(set))}});
+function showSet(){$('sensv').textContent=set.sens+' dB';$('boostv').textContent=set.boost+'×';$('silv').textContent=(set.sil/1000).toFixed(2)+' 秒';$('pctv').textContent=set.pct+'%';placeTh()}
 
 /* ---------- 比對：最長共同子序列（依讀音），回傳命中的位置 ---------- */
 function match(str){
@@ -218,7 +221,7 @@ async function openMic(){
   if(AC.state==='suspended') await AC.resume();
   if(stream) return true;
   try{
-    stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:devId?{exact:devId}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:devId?{exact:devId}:undefined,echoCancellation:false,noiseSuppression:set.agc,autoGainControl:set.agc}});
   }catch(e){ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){pill('st-mic','麥克風：被拒絕或找不到','off');return false} }
   const src=AC.createMediaStreamSource(stream); an=AC.createAnalyser(); an.fftSize=1024; buf=new Float32Array(an.fftSize); src.connect(an);
   const label=stream.getAudioTracks()[0].label||'預設麥克風'; pill('st-mic','麥克風：'+label,'on');
@@ -230,15 +233,17 @@ async function listDevices(){
   $('dev').innerHTML=ds.map(d=>`<option value="${d.deviceId}" ${d.deviceId===cur?'selected':''}>${(d.label||'麥克風').replace(/[<>&]/g,'')}</option>`).join('');
 }
 $('dev').onchange=async()=>{devId=$('dev').value;localStorage.setItem('vt-dev',devId);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}await openMic();calibrate()};
-function rms(){ an.getFloatTimeDomainData(buf); let s=0; for(const v of buf) s+=v*v; return Math.sqrt(s/buf.length) }
-const thr=()=>Math.max(S.floor*2.5, set.sens/400);   /* 門檻：噪音的 2.5 倍，或手動下限 */
-const LOGMAX=.25; const toY=v=>Math.min(1,Math.sqrt(v/LOGMAX));
+function rms(){ an.getFloatTimeDomainData(buf); let s=0; for(const v of buf) s+=v*v; return Math.sqrt(s/buf.length)*set.boost }
+const dB=v=>20*Math.log10(Math.max(v,1e-5));
+const thr=()=>Math.max(S.floor*2, Math.pow(10,set.sens/20));   /* 門檻：環境噪音的 2 倍（+6 dB），或手動設定的 dB，取高的 */
+const toY=v=>Math.max(0,Math.min(1,(dB(v)+70)/70));   /* 音量條用 dB 刻度：-70～0 dB */
 function placeTh(){ $('th').style.top=(1-toY(thr()))*100+'%' }
 async function calibrate(ms=500){
   if(!an) return; const end=performance.now()+ms; let mx=0,sum=0,k=0;
   await new Promise(r=>{(function f(){const v=rms();sum+=v;k++;mx=Math.max(mx,v);performance.now()<end?requestAnimationFrame(f):r()})()});
-  S.floor=Math.max(.002,(sum/k+mx)/2); placeTh();
+  S.floor=Math.max(.0003,(sum/k+mx)/2); placeTh();
 }
+$('agc').onclick=async()=>{set.agc=!set.agc;$('agc').setAttribute('aria-pressed',set.agc);localStorage.setItem('vt-set2',JSON.stringify(set));if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;await openMic();calibrate()}};
 $('cal').onclick=async()=>{if(await openMic()){setState('安靜 0.5 秒，量環境噪音…');await calibrate();setState('門檻已更新')}};
 
 /* ---------- 波形畫布 ---------- */
@@ -280,7 +285,7 @@ async function start(){
   if(!await openMic()) { setMode('sw'); }
   resetView();
   if(S.mode==='sw'){ S.phase='talk'; S.onset=performance.now(); S.last=S.onset; SFX.start(); setState('碼表計時中…再按空白鍵停止'); return }
-  S.phase='cal'; setState('安靜一下，量環境噪音…'); srStart(); await calibrate();
+  S.pk=0; S.phase='cal'; setState('安靜一下，量環境噪音…'); srStart(); await calibrate();
   S.phase='armed'; SFX.start(); setState('請開始唸！（開口才開始計時）');
 }
 function finish(manual){
@@ -303,7 +308,7 @@ function showResult(n){
   $('log').prepend(tr); S.phase='idle';
 }
 function loop(){
-  if(an){ const v=rms(); draw(v); const now=performance.now(), t=thr();
+  if(an){ const v=rms(); draw(v); if(++S.f%6===0){$('lv').textContent=dB(v).toFixed(0)+' dB';$('thv').textContent=dB(thr()).toFixed(0)+' dB'} if(S.phase==='armed'||S.phase==='talk'){S.pk=Math.max(S.pk||0,v);$('pk').textContent=dB(S.pk).toFixed(0)+' dB'} const now=performance.now(), t=thr();
     if(S.phase==='armed'&&v>t){ S.phase='talk'; S.onset=now; S.last=now; setState('計時中…'); }
     if(S.phase==='talk'){
       if(S.mode==='sr'){ if(v>t) S.last=now; showTime((now-S.onset)/1000); if(now-S.last>set.sil) finish(); }
@@ -325,7 +330,7 @@ addEventListener('keydown',e=>{ if(e.target.tagName==='SELECT'||e.target.tagName
 document.querySelectorAll('button').forEach(b=>b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.preventDefault()}));
 pill('st-net',navigator.onLine?'網路：已連線':'網路：離線',navigator.onLine?'':'off');
 addEventListener('offline',()=>{pill('st-net','網路：離線','off');if(S.mode==='sr')setMode('sw')});
-showSet(); srInit(); if(!S.srOK) setMode('sw'); else setMode('sr'); requestAnimationFrame(loop);
+showSet(); $('agc').setAttribute('aria-pressed',set.agc); srInit(); if(!S.srOK) setMode('sw'); else setMode('sr'); requestAnimationFrame(loop);
 window.__vt={match,S};   /* 測試用 */
 </script>
 </body>
