@@ -1909,7 +1909,7 @@ const TP_LAST=5;
 // 九大主題一進來就自動依序出現 R1 → R2 → R3（按 → 可直接跳到三輪都出現）
 let TPT=[];
 function tpAutoStop(){ TPT.forEach(clearTimeout); TPT=[]; }
-function tpAuto(){ tpAutoStop(); [1,2,3].forEach((st,i)=>TPT.push(setTimeout(()=>{ if(S.view!=='topics'||S.tstep>=st) return; tpApply(st,true); SFX.lamp(); },700+i*1700))); }
+function tpAuto(){ tpAutoStop(); [1,2,3].forEach((st,i)=>TPT.push(setTimeout(()=>{ if(S.view!=='topics'||S.tstep>=st) return; tpApply(st,true); SFX.lamp(); },300+i*1000))); }
 function buildTopics(){
   const B=$('tpB');
   B.className='tpB';
@@ -1927,7 +1927,7 @@ function tpApply(st,anim){ const B=$('tpB'); S.tstep=st;
   if(!anim){ B.querySelectorAll('*').forEach(e=>{ e.style.transition='none'; }); }
   cols.forEach((c,i)=>{ const on=st>=i+1&&st<TP_LAST; c.classList.toggle('on',st>=i+1); c.classList.toggle('cur',st===i+1&&anim); c.classList.remove('pop');
     if(!anim&&st===i+1) c.classList.add('cur');
-    c.querySelectorAll('.pl').forEach((p,j)=>{ p.style.transitionDelay=anim&&st===i+1?(.35+j*.12)+'s':'0s'; }); });
+    c.querySelectorAll('.pl').forEach((p,j)=>{ p.style.transitionDelay=anim&&st===i+1?(.15+j*.08)+'s':'0s'; }); });
   gls.forEach((g,i)=>g.classList.toggle('on',st>=i+2));
   B.classList.toggle('stars',st===4);
   tpSub(st,anim);
