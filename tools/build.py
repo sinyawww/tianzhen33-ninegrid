@@ -33,6 +33,7 @@ bar.addEventListener('click',e=>{{const b=e.target.closest('button'); if(!b) ret
 addEventListener('DOMContentLoaded',()=>{{const q=new URLSearchParams(location.search); for(const k in D){{ let v=D[k]; try{{const x=localStorage.getItem('ng-draft-'+k); if(x) v=x;}}catch(e){{}} set(k,q.get(k)??v); }} }}); }})();</script>'''
     s=s.replace('<div id="viewport">',tag+'\n'+cmp+'\n<div id="viewport">',1)
     write('draft/index.html',s)
+    write('draft/voice-test/index.html',open(os.path.join(R,'src','voice-test.html'),encoding='utf-8').read())   # 廿字真言語音挑戰・技術測試頁（12/19）
 def offline(s):
     tmp=os.path.join(C,'deck.html'); open(tmp,'w',encoding='utf-8').write(s)
     subprocess.run([sys.executable,os.path.join(T,'chars.py'),tmp],cwd=C,check=True)

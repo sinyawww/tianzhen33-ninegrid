@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>廿字真言語音挑戰・技術測試</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+:root{--night:#0F1A55;--hz:#24359A;--pink:#FE9CB6;--ui:#DF5A85;--ui2:#C1436E;--text:#F4F1FA;--muted:rgba(244,241,250,.62);--ok:#7FE0B0;--ng:#FF8A8A;
+ --sans:"Noto Sans TC",system-ui,sans-serif;--serif:"Noto Serif TC",serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 80% at 50% 110%,var(--hz) 0%,var(--night) 60%);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 40px}
+header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+h1{margin:0;font-family:var(--serif);font-weight:900;font-size:34px;letter-spacing:.08em}
+h1 small{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.1em;color:var(--pink);margin-left:12px}
+.status{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:var(--muted)}
+.pill.on{color:#fff;border-color:var(--ok);background:rgba(127,224,176,.14)}
+.pill.off{color:#fff;border-color:var(--ng);background:rgba(255,138,138,.14)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-top:22px}
+.card{background:rgba(10,16,60,.55);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px 24px}
+.card h2{margin:0 0 14px;font-size:15px;font-weight:500;letter-spacing:.14em;color:var(--muted)}
+/* 計時 */
+.timer{display:flex;align-items:flex-end;gap:18px}
+.time{font-family:var(--sans);font-weight:900;font-size:120px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.time small{font-size:44px;font-weight:700;margin-left:4px;color:var(--muted)}
+.target{padding-bottom:14px;color:var(--muted);font-size:20px}
+.target b{color:var(--pink);font-size:28px}
+.bar{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.1);margin:18px 0 6px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--pink),var(--ui));border-radius:999px}
+.bar.over i{background:linear-gradient(90deg,#ff9a9a,#d85050)}
+.state{font-size:20px;min-height:30px;color:var(--pink);letter-spacing:.06em}
+/* 音量 */
+.meter{position:relative;height:120px;margin-top:10px;border-radius:12px;background:rgba(0,0,0,.25);overflow:hidden}
+.meter canvas{width:100%;height:100%;display:block}
+.meter .th{position:absolute;left:0;right:0;border-top:2px dashed rgba(255,255,255,.45)}
+.meter .th span{position:absolute;right:8px;top:-22px;font-size:12px;color:var(--muted)}
+/* 廿字 */
+.chars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.chars div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:48px;line-height:1;padding-bottom:.06em;border-radius:12px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);transition:background .18s,color .18s,transform .18s}
+.chars div.hit{background:var(--ui);color:#fff;transform:scale(1.04)}
+.cov{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:18px;color:var(--muted)}
+.cov b{font-size:36px;color:#fff;font-variant-numeric:tabular-nums}
+.raw{margin-top:10px;min-height:54px;font-size:18px;line-height:1.5;color:#fff;background:rgba(0,0,0,.22);border-radius:10px;padding:10px 14px;word-break:break-all}
+.raw em{font-style:normal;color:var(--muted)}
+/* 結果 */
+.result{display:none;margin-top:16px;padding:16px 20px;border-radius:14px;font-size:22px;align-items:center;gap:16px}
+.result.show{display:flex}
+.result .lamp{width:46px;height:46px;border-radius:50%;flex:none}
+.result.pass{background:rgba(127,224,176,.14);border:1px solid var(--ok)}
+.result.pass .lamp{background:var(--ok);box-shadow:0 0 24px var(--ok)}
+.result.fail{background:rgba(255,138,138,.12);border:1px solid var(--ng)}
+.result.fail .lamp{background:var(--ng);box-shadow:0 0 24px var(--ng)}
+.result b{font-size:28px}
+/* 控制 */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button,select,input{font:inherit}
+button{cursor:pointer;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 16px;font-size:16px}
+button.main{background:var(--ui);border-color:var(--ui);font-weight:700;font-size:18px;padding:12px 26px}
+button[aria-pressed=true]{background:rgba(254,156,182,.25);border-color:var(--pink)}
+button kbd{font-family:inherit;font-size:12px;opacity:.7;border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:0 5px;margin-right:6px}
+select{color:#fff;background:#18235f;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 12px;max-width:100%}
+label{font-size:15px;color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+input[type=range]{width:160px;accent-color:var(--pink)}
+.val{color:#fff;font-variant-numeric:tabular-nums;min-width:48px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.ok{color:var(--ok)}td.ng{color:var(--ng)}
+.note{font-size:14px;line-height:1.7;color:var(--muted)}
+.note b{color:#fff;font-weight:500}
+.mt{margin-top:24px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.time{font-size:88px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>廿字真言語音挑戰<small>技術測試頁</small></h1>
+  <div class="status">
+    <span class="pill" id="st-mic">麥克風：未開啟</span>
+    <span class="pill" id="st-sr">語音辨識：檢查中</span>
+    <span class="pill" id="st-net">網路：—</span>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="card">
+    <h2>計時（用音量偵測：開口開始、停嘴結束）</h2>
+    <div class="timer">
+      <div class="time" id="time">0.00<small>秒</small></div>
+      <div class="target">目標 <b id="tgt">3.33</b> 秒內</div>
+    </div>
+    <div class="bar" id="bar"><i></i></div>
+    <div class="state" id="state">按「開始」或空白鍵，然後開口唸</div>
+    <div class="meter"><canvas id="cv"></canvas><div class="th" id="th"><span>開口門檻</span></div></div>
+    <div class="ctrl">
+      <button class="main" id="go"><kbd>空白</kbd>開始</button>
+      <button id="stop"><kbd>Enter</kbd>手動停止</button>
+      <button id="reset"><kbd>R</kbd>重來</button>
+    </div>
+    <div class="ctrl"><label>目標秒數</label>
+      <button data-t="3.33" aria-pressed="true"><kbd>1</kbd>3.33</button>
+      <button data-t="6.66"><kbd>2</kbd>6.66</button>
+      <button data-t="9.99"><kbd>3</kbd>9.99</button>
+    </div>
+    <div class="result" id="result"><div class="lamp"></div><div id="rtext"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>判字（比對讀音，同音字也算）</h2>
+    <div class="chars" id="chars"></div>
+    <div class="cov"><span>命中 <span id="hitn">0</span>／20</span><span>覆蓋率 <b id="covp">0%</b></span></div>
+    <div class="raw" id="raw"><em>辨識出的文字會出現在這裡</em></div>
+  </section>
+</div>
+
+<section class="card mt">
+  <h2>設定</h2>
+  <div class="row"><label>麥克風來源</label><select id="dev"><option>（按開始後會列出）</option></select></div>
+  <div class="row">
+    <label>開口門檻</label><input type="range" id="sens" min="1" max="40" value="8"><span class="val" id="sensv"></span>
+    <label>停嘴多久算結束</label><input type="range" id="sil" min="300" max="1500" step="50" value="700"><span class="val" id="silv"></span>
+    <label>過關覆蓋率</label><input type="range" id="pct" min="30" max="100" step="5" value="80"><span class="val" id="pctv"></span>
+  </div>
+  <div class="row">
+    <button id="mode-sr" aria-pressed="true">語音辨識＋計時</button>
+    <button id="mode-sw" aria-pressed="false"><kbd>T</kbd>純碼表（不用網路）</button>
+    <button id="cal">重新量環境噪音</button>
+  </div>
+  <p class="note">開始時會先量 0.5 秒環境噪音，門檻自動抬高到噪音之上。現場吵時，可以把開口門檻往右調。<b>純碼表模式</b>：按空白鍵開始、再按一次停止，不判字。</p>
+</section>
+
+<section class="card mt">
+  <h2>測試紀錄（重新整理就清空）</h2>
+  <table><thead><tr><th>#</th><th>秒數</th><th>覆蓋率</th><th>結果</th><th>辨識原文</th></tr></thead><tbody id="log"></tbody></table>
+</section>
+
+<section class="card mt note">
+  <h2>請幫忙測這幾件事</h2>
+  1. 用平常速度唸一次、用最快速度唸一次，看秒數合不合理、字亮了幾個。<br>
+  2. 有開音樂或旁邊有人講話時再試一次，看會不會自己開始計時或提早結束。<br>
+  3. 如果有 USB 麥克風或音效卡，從「麥克風來源」切過去試試看。<br>
+  4. 語音辨識需要網路。斷網時會自動顯示「純碼表」。<br>
+  請用 Chrome 或 Edge 開。第一次會跳出麥克風權限，請按「允許」。
+</section>
+</div>
+
+<script>
+'use strict';
+const TEXT='忠恕廉明德正義信忍公博孝仁慈覺節儉真禮和';
+/* 每個字可接受的同音字（不分聲調；含台灣口音 zh/z、sh/s、ing/in 混用、辨識常見寫法） */
+const SOUND={
+ 忠:'忠中終鐘衷盅鍾種重眾仲宗綜總縱棕蹤',
+ 恕:'恕數書樹術輸束舒叔熟屬述暑署蜀鼠庶殊淑疏薯梳速宿訴素俗塑蘇肅',
+ 廉:'廉連蓮聯憐臉練鍊戀斂簾鏈年念黏',
+ 明:'明名鳴命銘冥民敏閩',
+ 德:'德的得地',
+ 正:'正政證整爭征蒸鄭症睜掙怎增贈曾',
+ 義:'義一以已意議藝億易益譯翼異依衣醫宜移疑儀伊乙椅',
+ 信:'信心新辛欣鋅薪馨星形興行性醒刑型幸姓',
+ 忍:'忍人仁任認刃韌壬',
+ 公:'公工功攻宮共供恭弓貢拱躬',
+ 博:'博播撥波伯柏薄勃脖玻剝',
+ 孝:'孝小笑校效曉消銷肖嘯簫蕭',
+ 仁:'仁人忍任認刃韌壬',
+ 慈:'慈詞次此刺磁辭瓷雌賜',
+ 覺:'覺絕決爵掘訣厥',
+ 節:'節接街姐解界結借潔階介屆戒捷截',
+ 儉:'儉見檢減件建間簡健劍尖堅剪撿',
+ 真:'真針珍鎮陣震診枕偵禎振',
+ 禮:'禮裡理李力利立里麗例歷禮離',
+ 和:'和河合何喝荷盒賀核禾'
+};
+const $=id=>document.getElementById(id);
+const chars=$('chars'); [...TEXT].forEach(c=>{const d=document.createElement('div');d.textContent=c;chars.appendChild(d)});
+const S={target:3.33,mode:'sr',phase:'idle',onset:0,last:0,t0:0,raw:'',final:'',srOK:!!(window.SpeechRecognition||window.webkitSpeechRecognition),n:0,floor:.004,frozen:0};
+const set={sens:+$('sens').value,sil:+$('sil').value,pct:+$('pct').value};
+try{Object.assign(set,JSON.parse(localStorage.getItem('vt-set')||'{}'))}catch(e){}
+['sens','sil','pct'].forEach(k=>{$(k).value=set[k];$(k).oninput=()=>{set[k]=+$(k).value;showSet();localStorage.setItem('vt-set',JSON.stringify(set))}});
+function showSet(){$('sensv').textContent=set.sens;$('silv').textContent=(set.sil/1000).toFixed(2)+' 秒';$('pctv').textContent=set.pct+'%';placeTh()}
+
+/* ---------- 比對：最長共同子序列（依讀音），回傳命中的位置 ---------- */
+function match(str){
+  const s=[...str.replace(/[^\u4e00-\u9fff]/g,'')], n=s.length, m=TEXT.length;
+  const ok=(i,j)=>SOUND[TEXT[j]].includes(s[i]);
+  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)dp[i][j]=ok(i-1,j-1)?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const hit=new Set();let i=n,j=m;
+  while(i>0&&j>0){ if(ok(i-1,j-1)&&dp[i][j]===dp[i-1][j-1]+1){hit.add(j-1);i--;j--} else if(dp[i-1][j]>=dp[i][j-1])i--; else j--; }
+  return hit;
+}
+function showMatch(){
+  const txt=S.final+S.raw, hit=match(txt);
+  [...chars.children].forEach((d,k)=>d.classList.toggle('hit',hit.has(k)));
+  $('hitn').textContent=hit.size; $('covp').textContent=Math.round(hit.size/20*100)+'%';
+  $('raw').innerHTML=txt?txt.replace(/[<>&]/g,''):'<em>辨識出的文字會出現在這裡</em>';
+  return hit.size;
+}
+
+/* ---------- 音效（不需檔案） ---------- */
+let AC;
+function tone(seq){ if(!AC) return; const t=AC.currentTime;
+  seq.forEach(([f,d,st,type])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t+st);g.gain.linearRampToValueAtTime(.25,t+st+.02);g.gain.exponentialRampToValueAtTime(.001,t+st+d);
+    o.connect(g).connect(AC.destination);o.start(t+st);o.stop(t+st+d+.05)}) }
+const SFX={start:()=>tone([[880,.15,0]]),pass:()=>tone([[784,.25,0],[988,.25,.12],[1175,.25,.24],[1568,.6,.36]]),fail:()=>tone([[220,.45,0,'triangle'],[185,.6,.22,'triangle']])};
+
+/* ---------- 麥克風與音量 ---------- */
+let stream,an,buf,devId=localStorage.getItem('vt-dev')||'';
+async function openMic(){
+  if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended') await AC.resume();
+  if(stream) return true;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:devId?{exact:devId}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  }catch(e){ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){pill('st-mic','麥克風：被拒絕或找不到','off');return false} }
+  const src=AC.createMediaStreamSource(stream); an=AC.createAnalyser(); an.fftSize=1024; buf=new Float32Array(an.fftSize); src.connect(an);
+  const label=stream.getAudioTracks()[0].label||'預設麥克風'; pill('st-mic','麥克風：'+label,'on');
+  listDevices(); return true;
+}
+async function listDevices(){
+  const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');
+  const cur=stream&&stream.getAudioTracks()[0].getSettings().deviceId;
+  $('dev').innerHTML=ds.map(d=>`<option value="${d.deviceId}" ${d.deviceId===cur?'selected':''}>${(d.label||'麥克風').replace(/[<>&]/g,'')}</option>`).join('');
+}
+$('dev').onchange=async()=>{devId=$('dev').value;localStorage.setItem('vt-dev',devId);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}await openMic();calibrate()};
+function rms(){ an.getFloatTimeDomainData(buf); let s=0; for(const v of buf) s+=v*v; return Math.sqrt(s/buf.length) }
+const thr=()=>Math.max(S.floor*2.5, set.sens/400);   /* 門檻：噪音的 2.5 倍，或手動下限 */
+const LOGMAX=.25; const toY=v=>Math.min(1,Math.sqrt(v/LOGMAX));
+function placeTh(){ $('th').style.top=(1-toY(thr()))*100+'%' }
+async function calibrate(ms=500){
+  if(!an) return; const end=performance.now()+ms; let mx=0,sum=0,k=0;
+  await new Promise(r=>{(function f(){const v=rms();sum+=v;k++;mx=Math.max(mx,v);performance.now()<end?requestAnimationFrame(f):r()})()});
+  S.floor=Math.max(.002,(sum/k+mx)/2); placeTh();
+}
+$('cal').onclick=async()=>{if(await openMic()){setState('安靜 0.5 秒，量環境噪音…');await calibrate();setState('門檻已更新')}};
+
+/* ---------- 波形畫布 ---------- */
+const cv=$('cv'),cx=cv.getContext('2d'); const hist=[];
+function draw(v){
+  const w=cv.clientWidth,h=cv.clientHeight; if(cv.width!==w*devicePixelRatio){cv.width=w*devicePixelRatio;cv.height=h*devicePixelRatio}
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); hist.push(v); while(hist.length>w/5) hist.shift();
+  cx.clearRect(0,0,w,h); const t=thr();
+  hist.forEach((x,i)=>{const y=toY(x)*h;cx.fillStyle=x>t?'#FE9CB6':'rgba(255,255,255,.3)';cx.fillRect(i*5,h-y,3,y)});
+}
+
+/* ---------- 語音辨識 ---------- */
+let rec,recOn=false;
+function srInit(){
+  if(!S.srOK){pill('st-sr','語音辨識：此瀏覽器不支援','off');return}
+  pill('st-sr','語音辨識：待命','');
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition; rec=new R(); rec.lang='zh-TW'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+  rec.onresult=e=>{ let fin='',tmp=''; for(let i=0;i<e.results.length;i++){const r=e.results[i];(r.isFinal?(fin+=r[0].transcript):(tmp+=r[0].transcript))}
+    S.final=fin; S.raw=tmp; pill('st-sr','語音辨識：運作中','on'); pill('st-net','網路：正常','on'); showMatch(); };
+  rec.onerror=e=>{ if(e.error==='network'){pill('st-sr','語音辨識：連不上（已改純碼表）','off');pill('st-net','網路：辨識伺服器連不上','off');setMode('sw')}
+    else if(e.error==='not-allowed'||e.error==='service-not-allowed'){pill('st-sr','語音辨識：沒有權限','off');setMode('sw')}
+    else if(e.error!=='no-speech'&&e.error!=='aborted') pill('st-sr','語音辨識：'+e.error,'off'); };
+  rec.onend=()=>{ recOn=false; if(S.mode==='sr'&&(S.phase==='armed'||S.phase==='talk')) srStart(); };
+}
+function srStart(){ if(!rec||recOn) return; try{rec.start();recOn=true}catch(e){} }
+function srStop(){ if(rec&&recOn){try{rec.stop()}catch(e){}} }
+
+/* ---------- 流程 ---------- */
+function pill(id,t,c){const p=$(id);p.textContent=t;p.className='pill'+(c?' '+c:'')}
+function setState(t){$('state').textContent=t}
+function setMode(m){S.mode=m;$('mode-sr').setAttribute('aria-pressed',m==='sr');$('mode-sw').setAttribute('aria-pressed',m==='sw');
+  chars.style.opacity=m==='sr'?1:.35; if(S.phase==='idle') setState(m==='sr'?'按「開始」或空白鍵，然後開口唸':'純碼表：空白鍵開始，再按一次停止')}
+function showTime(sec){const s=Math.max(0,sec);$('time').innerHTML=s.toFixed(2)+'<small>秒</small>';
+  const p=Math.min(1,s/S.target);$('bar').firstElementChild.style.width=(p*100)+'%';$('bar').classList.toggle('over',s>S.target)}
+function resetView(){S.final='';S.raw='';showMatch();showTime(0);$('result').className='result'}
+async function start(){
+  if(S.phase==='armed'||S.phase==='talk'){ if(S.mode==='sw') finish(); return }
+  if(S.phase==='judge') return;
+  if(!await openMic()) { setMode('sw'); }
+  resetView();
+  if(S.mode==='sw'){ S.phase='talk'; S.onset=performance.now(); S.last=S.onset; SFX.start(); setState('碼表計時中…再按空白鍵停止'); return }
+  S.phase='cal'; setState('安靜一下，量環境噪音…'); srStart(); await calibrate();
+  S.phase='armed'; SFX.start(); setState('請開始唸！（開口才開始計時）');
+}
+function finish(manual){
+  if(!(S.phase==='talk'||S.phase==='armed')) return;
+  const end=S.mode==='sw'||manual?performance.now():S.last;
+  S.frozen=S.phase==='talk'?(end-S.onset)/1000:0; showTime(S.frozen);
+  if(S.mode==='sw'){ S.phase='done'; showResult(null); return }
+  S.phase='judge'; setState('判定中…（等辨識結果 1 秒）');
+  setTimeout(()=>{ srStop(); const n=showMatch(); S.phase='done'; showResult(n); },1000);
+}
+function showResult(n){
+  const sec=S.frozen, inTime=sec>0&&sec<=S.target, cov=n==null?null:Math.round(n/20*100);
+  const pass=inTime&&(cov==null||cov>=set.pct);
+  $('result').className='result show '+(pass?'pass':'fail');
+  $('rtext').innerHTML=`<b>${pass?'過關':'未過關'}</b>　耗時 ${sec.toFixed(2)} 秒${cov==null?'（純碼表）':'　覆蓋率 '+cov+'%'}`+
+    (!pass?`<br><span style="font-size:16px;color:var(--muted)">${!inTime?'超過 '+S.target+' 秒':''}${!inTime&&cov!=null&&cov<set.pct?'、':''}${cov!=null&&cov<set.pct?'字數未達 '+set.pct+'%':''}</span>`:'');
+  (pass?SFX.pass:SFX.fail)(); setState('按 R 重來，或直接再按空白鍵');
+  const tr=document.createElement('tr'); S.n++;
+  tr.innerHTML=`<td>${S.n}</td><td>${sec.toFixed(2)}</td><td>${cov==null?'—':cov+'%'}</td><td class="${pass?'ok':'ng'}">${pass?'過關':'未過'}</td><td>${(S.final+S.raw).replace(/[<>&]/g,'')||'—'}</td>`;
+  $('log').prepend(tr); S.phase='idle';
+}
+function loop(){
+  if(an){ const v=rms(); draw(v); const now=performance.now(), t=thr();
+    if(S.phase==='armed'&&v>t){ S.phase='talk'; S.onset=now; S.last=now; setState('計時中…'); }
+    if(S.phase==='talk'){
+      if(S.mode==='sr'){ if(v>t) S.last=now; showTime((now-S.onset)/1000); if(now-S.last>set.sil) finish(); }
+      else showTime((now-S.onset)/1000);
+    }
+  }
+  requestAnimationFrame(loop);
+}
+$('go').onclick=start; $('stop').onclick=()=>finish(true);
+$('reset').onclick=()=>{srStop();S.phase='idle';resetView();setMode(S.mode)};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTarget(+b.dataset.t));
+function setTarget(t){S.target=t;$('tgt').textContent=t.toFixed(2);document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t))}
+$('mode-sr').onclick=()=>{ if(!S.srOK){alert('這個瀏覽器不支援語音辨識，請用 Chrome 或 Edge');return} setMode('sr') };
+$('mode-sw').onclick=()=>setMode('sw');
+addEventListener('keydown',e=>{ if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT') return;
+  const k=e.key; if(k===' '){e.preventDefault();start()} else if(k==='Enter'){e.preventDefault();finish(true)}
+  else if(k==='r'||k==='R') $('reset').click(); else if(k==='1') setTarget(3.33); else if(k==='2') setTarget(6.66); else if(k==='3') setTarget(9.99);
+  else if(k==='t'||k==='T') setMode(S.mode==='sr'?'sw':'sr'); });
+document.querySelectorAll('button').forEach(b=>b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.preventDefault()}));
+pill('st-net',navigator.onLine?'網路：已連線':'網路：離線',navigator.onLine?'':'off');
+addEventListener('offline',()=>{pill('st-net','網路：離線','off');if(S.mode==='sr')setMode('sw')});
+showSet(); srInit(); if(!S.srOK) setMode('sw'); else setMode('sr'); requestAnimationFrame(loop);
+window.__vt={match,S};   /* 測試用 */
+</script>
+</body>
+</html>
