@@ -171,7 +171,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 #s-q.lt.h1 .lt,#s-q.lt.reveal .lt{top:311px}
 #s-q.lt.h1 .qtext,#s-q.lt.reveal .qtext{font-size:72px;margin-top:40px}
 #q-lt{width:1680px;height:640px}
-.lt .main{position:absolute;left:583px;top:0;width:515px;height:620px;border-radius:24px;overflow:hidden;transform-origin:0 0;transition:left 1s,top 1s,width 1.1s,height 1.1s,transform 1.1s,border-radius 1.1s,box-shadow 1.1s;box-shadow:inset 0 0 0 2px rgba(255,196,216,.55),0 0 60px rgba(255,170,205,.25);z-index:1}
+.lt .main{position:absolute;left:583px;top:0;width:515px;height:620px;border-radius:24px;overflow:hidden;transform-origin:0 0;transition:left 1s,top 1s,width 1.1s,height 1.1s,transform 1.1s,border-radius 1.1s,box-shadow 1.1s;box-shadow:inset 0 0 0 2px rgba(255,236,200,.5),0 0 60px rgba(255,200,110,.22);z-index:1}
 .lt .main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lt .main .light{transition:opacity 2.8s ease-in-out,object-position 1.1s;animation:ltb 3.2s ease-in-out infinite}
 @keyframes ltb{50%{filter:brightness(1.12) drop-shadow(0 0 30px rgba(255,180,210,.8))}}
@@ -185,17 +185,18 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .lt .main{box-sizing:border-box;border:0 solid #F8F4FA;transition-property:left,top,width,height,transform,border-radius,box-shadow,border-width}
 .lt .mcap{position:absolute;left:0;top:20px;width:384px;height:492px;transform:rotate(2deg);display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;box-sizing:border-box;font-family:var(--serif);font-weight:700;font-size:24px;line-height:40px;color:#4A3A28;opacity:0;transition:opacity .6s;z-index:2;pointer-events:none}
 #s-q.reveal .lt .mcap{opacity:1;transition-delay:3.4s}
-.lt .pt{opacity:0;transition:opacity 1s;filter:drop-shadow(0 0 6px #FFD3E2) drop-shadow(0 0 14px rgba(255,170,205,.9))}
+/* 12/19 Sinya：師尊光影頁光暈統一成師尊的金黃光，連線與圓點改白 */
+.lt .pt{opacity:0;transition:opacity 1s;filter:drop-shadow(0 0 6px #FFE9B8) drop-shadow(0 0 14px rgba(255,200,110,.9))}
 .lt svg.ld{position:absolute;left:0;top:0;width:1680px;height:640px;overflow:visible;pointer-events:none;z-index:2}
 .lt svg.ld g{opacity:0;transition:opacity .3s 1.1s}
-.lt svg.ld circle{fill:#FFD3E2;filter:drop-shadow(0 0 8px rgba(255,170,205,.9))}
-.lt svg.ld line{stroke:#FFD3E2;stroke-width:3;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .8s 1.3s ease-out}
+.lt svg.ld circle{fill:#FFFFFF;filter:drop-shadow(0 0 8px rgba(255,214,140,.9))}
+.lt svg.ld line{stroke:#FFFFFF;stroke-width:3;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .8s 1.3s ease-out}
 #s-q.h1 .lt .g1,#s-q.h2 .lt .g2{opacity:1}
 #s-q.h1 .lt .g1 line,#s-q.h2 .lt .g2 line{stroke-dashoffset:0}
 .lt .hint{position:absolute;opacity:0;transform:scale(.85);transition:opacity .6s 2s,transform .6s 2s cubic-bezier(.3,1.5,.5,1)}
-.lt .hint img{display:block;filter:drop-shadow(0 0 2px #FFEAF2) drop-shadow(0 0 18px rgba(255,170,205,.85))}
-.lt .hint b{display:block;font-family:var(--serif);font-weight:900;font-size:60px;color:var(--cream);white-space:nowrap;text-shadow:0 0 30px rgba(255,170,205,.6)}
-.lt .hint small{display:block;font-family:var(--sans);font-weight:500;font-size:30px;color:var(--glow);letter-spacing:.15em}
+.lt .hint img{display:block;filter:drop-shadow(0 0 2px #FFF3D6) drop-shadow(0 0 18px rgba(255,200,110,.85))}
+.lt .hint b{display:block;font-family:var(--serif);font-weight:900;font-size:60px;color:var(--cream);white-space:nowrap;text-shadow:0 0 30px rgba(255,200,110,.55)}
+.lt .hint small{display:block;font-family:var(--sans);font-weight:500;font-size:30px;color:#FFE2A6;letter-spacing:.15em}
 .lt .hint.k1{left:1170px;top:30px}
 .lt .hint.k1 img{width:300px;margin-bottom:22px}
 .lt .hint.k2{right:1110px;top:250px;display:flex;align-items:center;gap:34px;text-align:right}
@@ -1002,7 +1003,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @keyframes cellCall{0%{transform:none}28%{transform:scale(1.035);box-shadow:inset 0 0 0 2.5px #FFD9E6,0 0 18px rgba(254,156,182,.35)}100%{transform:none}}   /* 格寬 540、間距 26：放大 1.035 每邊約 9px，碰不到旁邊的格子 */
 </style>
 
-<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/19 20:54</div>
+<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/19 21:01</div>
 <div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)"><div class="cmprow">九宮格輪次<button data-k="gr" data-v="ac">A＋C 本輪亮＋點名</button><button data-k="gr" data-v="a">A 本輪亮</button><button data-k="gr" data-v="b">B 每格標輪次</button><button data-k="gr" data-v="ab">A＋B</button></div></div>
 <style>#cmpbar .cmprow{display:flex;gap:4px;align-items:center}#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
 <script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage'),D={"gr": "ac"};
