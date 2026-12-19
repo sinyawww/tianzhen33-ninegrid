@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>壓軸語音題・試做</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+:root{--night:#0F1A55;--hz:#24359A;--pink:#FE9CB6;--ui:#DF5A85;--text:#F4F1FA;--muted:rgba(244,241,250,.6);--gold:#FFE3A3;--ok:#7FE0B0;
+ --sans:"Noto Sans TC",system-ui,sans-serif;--serif:"Noto Serif TC",serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050a2a;overflow:hidden}
+body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;user-select:none}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center;overflow:hidden;
+ background:radial-gradient(90% 60% at 70% 110%,#2B3FA8 0%,var(--hz) 25%,var(--night) 62%,#0A1240 100%)}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+/* 共用頁首（比照內頁：左 120、頂 76） */
+.head{position:absolute;left:120px;top:76px}
+.kick{font-family:var(--serif);font-size:30px;letter-spacing:.28em;color:var(--pink)}
+.ttl{margin-top:10px;font-family:var(--serif);font-weight:900;font-size:76px;line-height:1.1;letter-spacing:.08em}
+.grp{position:absolute;left:120px;top:300px;display:flex;align-items:center;gap:18px;font-size:40px;font-weight:700;letter-spacing:.08em}
+.grp i{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.85)}
+.clock{position:absolute;left:120px;top:366px;font-weight:900;font-size:150px;line-height:1;font-variant-numeric:tabular-nums}
+.clock small{font-size:56px;font-weight:700;margin-left:8px;color:var(--muted)}
+.hint{position:absolute;left:120px;top:540px;font-size:32px;color:var(--pink);letter-spacing:.06em;min-height:46px}
+.ops{position:absolute;left:120px;right:120px;bottom:40px;display:flex;gap:28px;font-size:20px;color:rgba(244,241,250,.45);letter-spacing:.06em}
+.ops kbd{font-family:inherit;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:0 8px;margin-right:6px;color:rgba(255,255,255,.7)}
+.mode{position:absolute;right:120px;bottom:34px;display:flex;gap:10px}
+.pill{font-size:18px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:var(--muted)}
+.pill.on{border-color:var(--ok);color:#fff}.pill.off{border-color:#ff8a8a;color:#fff}
+/* 排行榜 */
+.board{position:absolute;right:120px;top:76px;width:430px;padding:26px 30px;border-radius:24px;background:rgba(10,16,64,.62);border:1px solid rgba(255,255,255,.12)}
+.board h3{margin:0 0 14px;font-size:24px;font-weight:500;letter-spacing:.2em;color:var(--muted)}
+.board .row{display:flex;align-items:center;gap:14px;height:52px;font-size:30px;border-radius:12px;padding:0 12px}
+.board .row i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.8);flex:none}
+.board .row b{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.board .row.cur{background:rgba(254,156,182,.16)}
+.board .row.best b{color:var(--gold)}
+.board .row .rk{width:36px;font-size:22px;color:var(--muted)}
+/* 接力點燈 */
+#relay svg{position:absolute;inset:0}
+.lamp circle.body{fill:rgba(20,28,90,.85);stroke:rgba(254,156,182,.45);stroke-width:3;transition:fill .25s,stroke .25s}
+.lamp text{font-family:var(--serif);font-weight:900;font-size:28px;fill:rgba(255,255,255,.4);transition:fill .25s}
+.lamp .halo{fill:url(#gHalo);opacity:0;transition:opacity .35s}
+.lamp.lit circle.body{fill:#FFE3A3;stroke:#FFF3D6}
+.lamp.lit text{fill:#5A2A3E}
+.lamp.lit .halo{opacity:1}
+.lamp.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.leg{font-size:22px;fill:rgba(244,241,250,.5);letter-spacing:.2em;font-family:var(--sans)}
+.leg.now{fill:var(--pink)}
+#temple .glow{opacity:0;transition:opacity 1.2s}
+#temple.lit .glow{opacity:1}
+#temple path.b{fill:#121a55;stroke:rgba(254,156,182,.5);stroke-width:3;transition:fill 1.2s}
+#temple.lit path.b{fill:#3a2a6e;stroke:#FFE3A3}
+#temple rect.win{fill:#1a2266;transition:fill 1s}
+#temple.lit rect.win{fill:#FFE3A3}
+.done-msg{position:absolute;left:0;right:0;top:560px;text-align:center;font-family:var(--serif);font-weight:900;font-size:64px;letter-spacing:.12em;color:var(--gold);opacity:0;transition:opacity .5s}
+.done-msg.on{opacity:1}
+/* 光門 */
+#gate .arch{position:absolute;left:760px;top:250px;width:400px;height:600px}
+#gate .meter{position:absolute;left:1250px;top:300px;width:34px;height:500px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+#gate .meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,var(--ui),var(--pink),#FFF3D6)}
+#gate .pct{position:absolute;left:1310px;top:690px;font-weight:900;font-size:110px;line-height:1;font-variant-numeric:tabular-nums}
+#gate .pct small{font-size:40px;color:var(--muted);margin-left:6px}
+#gate .cap{position:absolute;left:1316px;top:640px;font-size:26px;letter-spacing:.2em;color:var(--muted)}
+#gate .say{position:absolute;left:0;right:0;top:900px;text-align:center;font-family:var(--serif);font-weight:900;font-size:56px;letter-spacing:.2em;opacity:.35}
+#gate .cd{position:absolute;left:760px;width:400px;top:470px;text-align:center;font-weight:900;font-size:180px;color:#fff;text-shadow:0 0 40px var(--pink)}
+/* 精準加賽 */
+#tie .big{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:900;font-size:300px;line-height:1;font-variant-numeric:tabular-nums}
+#tie .big small{font-size:90px;color:var(--muted);margin-left:10px}
+#tie .big.hide{color:transparent;text-shadow:0 0 0 rgba(255,255,255,.0)}
+#tie .q{position:absolute;left:0;right:0;top:360px;text-align:center;font-weight:900;font-size:240px;color:rgba(255,255,255,.85);letter-spacing:.1em;display:none}
+#tie .q.on{display:block;animation:breath 1.2s ease-in-out infinite}
+@keyframes breath{50%{opacity:.4}}
+#tie .diff{position:absolute;left:0;right:0;top:680px;text-align:center;font-size:56px;font-weight:700;color:var(--gold);min-height:80px}
+#tie .goal{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:36px;letter-spacing:.2em;color:var(--muted)}
+#tie .goal b{color:var(--pink)}
+/* 草稿控制（不出現在投影上：只在左上小字） */
+#dbar{position:fixed;left:8px;top:6px;z-index:99;display:flex;gap:6px;font:13px/1 sans-serif;background:rgba(0,0,0,.45);padding:5px 6px;border-radius:8px;color:rgba(255,255,255,.6);align-items:center}
+#dbar button{font:inherit;color:rgba(255,255,255,.75);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}
+#dbar button[aria-pressed=true]{color:#fff;border-color:#FE9CB6;background:rgba(254,156,182,.25)}
+#panel{position:fixed;right:12px;top:44px;z-index:99;width:340px;display:none;font:14px/1.6 sans-serif;background:rgba(8,12,48,.96);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 16px;color:#fff}
+#panel.on{display:block}
+#panel label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0}
+#panel input[type=range]{width:150px;accent-color:#FE9CB6}
+#panel select,#panel button{font:inherit;color:#fff;background:#18235f;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 8px}
+#panel .v{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+#panel small{color:rgba(255,255,255,.55)}
+</style>
+</head>
+<body>
+<div id="dbar">試做
+  <button data-sc="relay" aria-pressed="true">接力點燈</button>
+  <button data-sc="gate">齊聲點亮光門</button>
+  <button data-sc="tie">同分加賽</button>
+  <button id="btn-set">G 設定</button>
+</div>
+<div id="panel">
+  <b>設定</b> <small>（存在這台電腦）</small>
+  <label>組數 <select id="s-groups"><option>5</option><option>6</option><option>7</option></select></label>
+  <label>麥克風 <select id="s-dev" style="max-width:190px"><option>（開始後列出）</option></select></label>
+  <label>辨識 <select id="s-eng"><option value="vk">Vosk 限定 20 字（本機）</option><option value="sr">Chrome／Edge（要網路）</option><option value="voice">只聽聲音（保底）</option></select></label>
+  <label>開口門檻 <input type="range" id="s-sens" min="-70" max="-15" value="-50"><span class="v" id="v-sens"></span></label>
+  <label>麥克風放大 <input type="range" id="s-boost" min="1" max="10" step=".5" value="1"><span class="v" id="v-boost"></span></label>
+  <label>接力：安靜多久停錶 <input type="range" id="s-gap" min="1" max="5" step=".5" value="2.5"><span class="v" id="v-gap"></span></label>
+  <label>光門：收音秒數 <input type="range" id="s-win" min="2" max="6" step=".5" value="3"><span class="v" id="v-win"></span></label>
+  <label>加賽目標秒數 <select id="s-goal"><option>3.33</option><option>6.66</option><option>9.99</option></select></label>
+  <label><button id="s-clear">清除全部成績</button><small>目前音量 <span id="v-lv">—</span></small></label>
+</div>
+
+<div id="vp"><div id="stage">
+
+<!-- ===== 接力點燈 ===== -->
+<section class="screen on" id="relay">
+  <svg viewBox="0 0 1920 1080" id="rsvg">
+    <defs>
+      <radialGradient id="gHalo"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".75"/><stop offset=".45" stop-color="#FE9CB6" stop-opacity=".28"/><stop offset="1" stop-color="#FE9CB6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gTemple"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".7"/><stop offset=".5" stop-color="#FE9CB6" stop-opacity=".25"/><stop offset="1" stop-color="#FE9CB6" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path id="road" d="" fill="none" stroke="rgba(254,156,182,.22)" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/>
+    <g id="lamps"></g>
+    <g id="temple" transform="translate(1680 790)">
+      <circle class="glow" cx="40" cy="-40" r="260" fill="url(#gTemple)"/>
+      <path class="b" d="M -110 -60 Q -40 -80 40 -128 Q 120 -80 190 -60 L 168 -52 L 150 -52 L 150 40 L -70 40 L -70 -52 L -88 -52 Z"/>
+      <path class="b" d="M -60 -120 Q 0 -134 40 -170 Q 80 -134 140 -120 L 120 -112 L -40 -112 Z"/>
+      <rect class="win" x="10" y="-30" width="60" height="70" rx="4"/>
+      <text x="40" y="96" text-anchor="middle" font-family="Noto Serif TC" font-weight="900" font-size="34" fill="rgba(255,255,255,.75)" letter-spacing="6">天鎮堂</text>
+    </g>
+  </svg>
+  <div class="head"><div class="kick">壓軸・廿字真言</div><div class="ttl">接力點燈</div></div>
+  <div class="mode"><span class="pill" id="r-mic">麥克風</span><span class="pill" id="r-eng">辨識</span></div>
+  <div class="grp"><i></i><span></span></div>
+  <div class="clock"><span>0.00</span><small>秒</small></div>
+  <div class="hint"></div>
+  <div class="done-msg">天鎮堂 點亮！</div>
+  <div class="board"><h3>各組成績</h3><div class="rows"></div></div>
+  <div class="ops"><span><kbd>空白</kbd>開始</span><span><kbd>→</kbd>下一組</span><span><kbd>←</kbd>上一組</span><span><kbd>R</kbd>這組重來</span><span><kbd>Enter</kbd>手動停錶</span><span><kbd>L</kbd>手動點亮一句</span></div>
+</section>
+
+<!-- ===== 齊聲點亮光門 ===== -->
+<section class="screen" id="gate">
+  <div class="head"><div class="kick">壓軸・齊聲挑戰</div><div class="ttl">點亮光門</div></div>
+  <div class="mode"><span class="pill" id="g-mic">麥克風</span></div>
+  <div class="grp"><i></i><span></span></div>
+  <svg class="arch" viewBox="0 0 400 600">
+    <defs>
+      <linearGradient id="gFill" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#DF5A85"/><stop offset=".6" stop-color="#FE9CB6"/><stop offset="1" stop-color="#FFF3D6"/></linearGradient>
+      <clipPath id="cArch"><path d="M 40 600 L 40 200 A 160 160 0 0 1 360 200 L 360 600 Z"/></clipPath>
+      <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <path d="M 40 600 L 40 200 A 160 160 0 0 1 360 200 L 360 600 Z" fill="rgba(10,16,64,.7)" stroke="rgba(254,156,182,.5)" stroke-width="4"/>
+    <g clip-path="url(#cArch)"><rect id="g-fill" x="0" y="600" width="400" height="600" fill="url(#gFill)"/></g>
+    <path id="g-rim" d="M 40 600 L 40 200 A 160 160 0 0 1 360 200 L 360 600" fill="none" stroke="#FFE3A3" stroke-width="10" opacity="0" filter="url(#fGlow)"/>
+  </svg>
+  <div class="cd" id="g-cd"></div>
+  <div class="meter"><i id="g-bar"></i></div>
+  <div class="cap">亮度</div>
+  <div class="pct"><span id="g-pct">0</span><small>%</small></div>
+  <div class="say">天鎮 33，桃源光影</div>
+  <div class="hint" id="g-hint" style="top:430px"></div>
+  <div class="board"><h3>亮度排名</h3><div class="rows"></div></div>
+  <div class="ops"><span><kbd>空白</kbd>開始（3、2、1 後收音）</span><span><kbd>→</kbd>下一組</span><span><kbd>←</kbd>上一組</span><span><kbd>R</kbd>這組重來</span></div>
+</section>
+
+<!-- ===== 同分加賽：精準 3.33 秒 ===== -->
+<section class="screen" id="tie">
+  <div class="head"><div class="kick">同分加賽</div><div class="ttl">精準 <span id="t-goal-t">3.33</span> 秒</div></div>
+  <div class="mode"><span class="pill" id="t-mic">麥克風</span></div>
+  <div class="grp"><i></i><span></span></div>
+  <div class="goal">唸完廿字真言，最接近 <b id="t-goal">3.33</b> 秒的組獲勝</div>
+  <div class="big" id="t-big">0.00<small>秒</small></div>
+  <div class="q" id="t-q">？.？？</div>
+  <div class="diff" id="t-diff"></div>
+  <div class="board"><h3>誤差排名</h3><div class="rows"></div></div>
+  <div class="ops"><span><kbd>空白</kbd>開始</span><span><kbd>→</kbd>下一組</span><span><kbd>←</kbd>上一組</span><span><kbd>R</kbd>這組重來</span><span><kbd>Enter</kbd>手動停錶</span></div>
+</section>
+
+</div></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const TEXT='忠恕廉明德正義信忍公博孝仁慈覺節儉真禮和';
+const LINES=['忠恕廉明德','正義信忍公','博孝仁慈覺','節儉真禮和'];
+const GCOL=['#1E3A6E','#B01C1C','#F2C200','#5A6070','#7FA3D9','#3E8E6B','#8A4FB0'];   /* 組色依企劃書；6、7 組暫定 */
+/* 每個字可接受的同音字（嚴格：只算同音；含台灣口音 zh/z、ing/in） */
+const SOUND={忠:'忠中終鐘衷盅鍾種重眾仲宗綜總縱',恕:'恕數書樹術輸束舒叔熟屬述暑署庶速宿訴素俗蘇',廉:'廉連蓮聯憐臉練鍊戀斂簾鏈',明:'明名鳴命銘冥民敏',德:'德的得',正:'正政證整爭征蒸鄭症怎增',義:'義一以已意議藝億易益譯翼異依衣醫宜移疑儀',信:'信心新辛欣薪馨星形興行性醒刑型幸姓',忍:'忍人仁任認刃韌',公:'公工功攻宮共供恭弓貢',博:'博播撥波伯柏薄勃脖玻剝',孝:'孝小笑校效曉消銷肖嘯簫蕭',仁:'仁人忍任認刃韌',慈:'慈詞次此刺磁辭瓷雌賜',覺:'覺絕決爵掘訣',節:'節接街姐解界結借潔階介屆戒捷截',儉:'儉見檢減件建間簡健劍尖堅剪撿',真:'真針珍鎮陣震診枕偵振',禮:'禮裡理李力利立里麗例歷離',和:'和河合何喝荷盒賀核禾'};
+const SIMP='忠恕廉明德正义信忍公博孝仁慈觉节俭真礼和', S2T={}; [...SIMP].forEach((c,i)=>S2T[c]=TEXT[i]);
+
+/* ---------- 設定 ---------- */
+const CFG={groups:5,eng:'vk',sens:-50,boost:1,gap:2.5,win:3,goal:3.33,dev:''};
+try{Object.assign(CFG,JSON.parse(localStorage.getItem('vg-cfg')||'{}'))}catch(e){}
+const saveCfg=()=>localStorage.setItem('vg-cfg',JSON.stringify(CFG));
+function bindCfg(){
+  $('#s-groups').value=CFG.groups; $('#s-eng').value=CFG.eng; $('#s-goal').value=CFG.goal.toFixed(2);
+  [['sens',v=>v+' dB'],['boost',v=>v+'×'],['gap',v=>v+' 秒'],['win',v=>v+' 秒']].forEach(([k,f])=>{const el=$('#s-'+k);el.value=CFG[k];$('#v-'+k).textContent=f(CFG[k]);
+    el.oninput=()=>{CFG[k]=+el.value;$('#v-'+k).textContent=f(CFG[k]);saveCfg()}});
+  $('#s-groups').onchange=()=>{CFG.groups=+$('#s-groups').value;saveCfg();G.cur=Math.min(G.cur,CFG.groups-1);renderAll()};
+  $('#s-eng').onchange=()=>{CFG.eng=$('#s-eng').value;saveCfg();engPill();if(CFG.eng==='vk')vkLoad().catch(()=>{})};
+  $('#s-goal').onchange=()=>{CFG.goal=+$('#s-goal').value;saveCfg();renderAll()};
+  $('#s-clear').onclick=()=>{if(confirm('清除三個遊戲的全部成績？')){R={relay:{},gate:{},tie:{}};saveRes();resetAttempt();renderAll()}};
+  $('#s-dev').onchange=async()=>{CFG.dev=$('#s-dev').value;saveCfg();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}await openMic()};
+}
+let R={relay:{},gate:{},tie:{}}; try{Object.assign(R,JSON.parse(localStorage.getItem('vg-res')||'{}'))}catch(e){}
+const saveRes=()=>localStorage.setItem('vg-res',JSON.stringify(R));
+
+/* ---------- 版面縮放 ---------- */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${s})`}
+addEventListener('resize',fit); fit();
+
+/* ---------- 音訊引擎 ---------- */
+let AC,stream,src,an,buf,floor=.001;
+const dB=v=>20*Math.log10(Math.max(v,1e-5));
+async function openMic(){
+  if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended') await AC.resume();
+  if(stream) return true;
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:CFG.dev?{exact:CFG.dev}:undefined,echoCancellation:false,noiseSuppression:true,autoGainControl:false}}) }
+  catch(e){ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){micPill('麥克風：找不到或被拒絕','off');return false} }
+  src=AC.createMediaStreamSource(stream); an=AC.createAnalyser(); an.fftSize=1024; buf=new Float32Array(an.fftSize); src.connect(an); if(vkProc) src.connect(vkProc);
+  micPill('麥克風：'+(stream.getAudioTracks()[0].label||'已開啟'),'on');
+  const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'), cur=stream.getAudioTracks()[0].getSettings().deviceId;
+  $('#s-dev').innerHTML=ds.map(d=>`<option value="${d.deviceId}" ${d.deviceId===cur?'selected':''}>${(d.label||'麥克風').replace(/[<>&]/g,'')}</option>`).join('');
+  return true;
+}
+function rms(){an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;return Math.sqrt(s/buf.length)*CFG.boost}
+const thr=()=>Math.max(floor*2,Math.pow(10,CFG.sens/20));
+async function calibrate(ms=500){const end=performance.now()+ms;let sum=0,k=0,mx=0;
+  await new Promise(r=>{(function f(){const v=rms();sum+=v;k++;mx=Math.max(mx,v);performance.now()<end?requestAnimationFrame(f):r()})()});
+  floor=Math.max(.0003,(sum/k+mx)/2)}
+function micPill(t,c){['#r-mic','#g-mic','#t-mic'].forEach(id=>{const p=$(id);p.textContent=t;p.className='pill '+(c||'')})}
+
+/* ---------- 辨識：Vosk（只允許 20 字）／Chrome／只聽聲音 ---------- */
+const VK_BASE='../../vosk/', VK_MODEL=VK_BASE+'vosk-model-small-cn-0.22.tar.gz', VK_CACHE='ng-vosk-cn-0.22', GRAM=JSON.stringify([...SIMP,'[unk]']);
+let vkModel=null,vkLoading=null,vkRec=null,vkProc=null,vkOn=false;
+const txtFix=t=>[...(t||'').replace(/\[unk\]/g,'').replace(/\s+/g,'')].map(c=>S2T[c]||c).join('');
+function loadScript(u){return new Promise((ok,ng)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ng;document.head.appendChild(e)})}
+function engPill(t,c){const p=$('#r-eng');p.textContent=t||({vk:'Vosk 限定 20 字',sr:'Chrome 辨識',voice:'只聽聲音（保底）'}[CFG.eng]);p.className='pill '+(c||'')}
+function vkLoad(){
+  if(vkModel) return Promise.resolve(vkModel); if(vkLoading) return vkLoading;
+  vkLoading=(async()=>{
+    engPill('Vosk：載入中…');
+    if(!window.Vosk) await loadScript(VK_BASE+'vosk.js');
+    let res,cache=null; try{cache=await caches.open(VK_CACHE);res=await cache.match(VK_MODEL)}catch(e){}
+    if(!res){ const r=await fetch(VK_MODEL); if(!r.ok) throw new Error(r.status);
+      const total=+r.headers.get('content-length')||44e6,rd=r.body.getReader(),parts=[];let got=0;
+      for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;engPill('Vosk：下載 '+Math.min(99,Math.round(got/total*100))+'%')}
+      const blob=new Blob(parts,{type:'application/gzip'}); res=new Response(blob); try{if(cache)await cache.put(VK_MODEL,new Response(blob))}catch(e){} }
+    engPill('Vosk：解開模型…');
+    vkModel=await Vosk.createModel(URL.createObjectURL(await res.blob())); engPill('Vosk 限定 20 字','on'); return vkModel;
+  })().catch(e=>{vkLoading=null;engPill('Vosk 載入失敗 → 改只聽聲音','off');CFG.eng='voice';$('#s-eng').value='voice';throw e});
+  return vkLoading;
+}
+let srRec=null,srOn=false;
+function recStart(onText){
+  if(CFG.eng==='vk'&&vkModel&&src){
+    if(vkRec){try{vkRec.remove()}catch(e){}}
+    let fin=''; vkRec=new vkModel.KaldiRecognizer(AC.sampleRate,GRAM);
+    vkRec.on('result',m=>{fin+=txtFix(m.result.text);onText(fin)}); vkRec.on('partialresult',m=>onText(fin+txtFix(m.result.partial)));
+    if(!vkProc){vkProc=AC.createScriptProcessor(4096,1,1);const z=AC.createGain();z.gain.value=0;vkProc.connect(z).connect(AC.destination);src.connect(vkProc);
+      vkProc.onaudioprocess=e=>{if(vkOn&&vkRec)vkRec.acceptWaveformFloat(e.inputBuffer.getChannelData(0).slice(),AC.sampleRate)}}
+    vkOn=true; return;
+  }
+  if(CFG.eng==='sr'){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){engPill('此瀏覽器不支援 → 只聽聲音','off');CFG.eng='voice';return}
+    srRec=new SR(); srRec.lang='zh-TW'; srRec.continuous=true; srRec.interimResults=true;
+    srRec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;onText(t)};
+    srRec.onerror=e=>{if(e.error==='network'||e.error==='not-allowed'){engPill('辨識連不上 → 只聽聲音','off');CFG.eng='voice'}};
+    srRec.onend=()=>{srOn=false;if(G.phase==='armed'||G.phase==='talk'){try{srRec.start();srOn=true}catch(e){}}};
+    try{srRec.start();srOn=true}catch(e){} }
+}
+function recStop(){ if(vkOn){vkOn=false;try{vkRec.retrieveFinalResult()}catch(e){}} if(srRec&&srOn){try{srRec.stop()}catch(e){}} }
+/* 照順序比對：回傳命中的字位置（只算同音） */
+function match(str){
+  const s=[...str.replace(/[^\u4e00-\u9fff]/g,'')],n=s.length,m=20,ok=(i,j)=>s[i]===TEXT[j]||SOUND[TEXT[j]].includes(s[i]);
+  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)dp[i][j]=ok(i-1,j-1)?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const hit=new Set();let i=n,j=m;
+  while(i>0&&j>0){if(ok(i-1,j-1)&&dp[i][j]===dp[i-1][j-1]+1){hit.add(j-1);i--;j--}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--}
+  return hit;
+}
+
+/* ---------- 音效 ---------- */
+function tone(seq){if(!AC)return;const t=AC.currentTime;seq.forEach(([f,d,st,type,vol])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t+st);g.gain.linearRampToValueAtTime(vol||.2,t+st+.02);g.gain.exponentialRampToValueAtTime(.001,t+st+d);o.connect(g).connect(AC.destination);o.start(t+st);o.stop(t+st+d+.05)})}
+const SFX={go:()=>tone([[880,.15,0]]),lamp:k=>tone([[660+k*22,.18,0,'sine',.08]]),cd:()=>tone([[520,.12,0]]),
+  win:()=>tone([[784,.25,0],[988,.25,.12],[1175,.25,.24],[1568,.7,.36]]),end:()=>tone([[440,.3,0],[660,.4,.12]])};
+
+/* ---------- 遊戲狀態 ---------- */
+const G={sc:'relay',cur:0,phase:'idle',onset:0,last:0,lit:new Set(),manualLines:0,segs:0,inSeg:false,silSince:0,pk:0,acc:0,accN:0,res:null,f:0};
+const name=i=>'第 '+(i+1)+' 組';
+function setGrp(){ $$('.grp').forEach(g=>{g.querySelector('i').style.background=GCOL[G.cur];g.querySelector('span').textContent=name(G.cur)}) }
+function setHint(t){ ({relay:$('#relay .hint'),gate:$('#g-hint'),tie:$('#tie .hint')||$('#t-diff')})[G.sc].textContent=t }
+
+/* 排行榜 */
+function renderBoard(sc){
+  const box=$('#'+sc+' .rows'), data=R[sc], rows=[];
+  for(let i=0;i<CFG.groups;i++) rows.push({i,v:data[i]});
+  const val=r=>sc==='gate'?(r.v==null?-1:r.v):sc==='tie'?(r.v==null?1e9:Math.abs(r.v-CFG.goal)):(r.v==null?1e9:r.v);
+  const done=rows.filter(r=>r.v!=null).sort((a,b)=>sc==='gate'?val(b)-val(a):val(a)-val(b));
+  const best=done[0]&&done[0].i;
+  box.innerHTML=rows.map(r=>{const rk=done.indexOf(r);const v=r.v==null?'—':sc==='gate'?r.v+'%':sc==='tie'?r.v.toFixed(2)+'<span style="font-size:20px;color:var(--muted);font-weight:500"> 差 '+Math.abs(r.v-CFG.goal).toFixed(2)+'</span>':r.v.toFixed(2)+' 秒';
+    return `<div class="row ${r.i===G.cur?'cur':''} ${r.i===best&&done.length>1?'best':''}"><span class="rk">${rk>=0?rk+1:''}</span><i style="background:${GCOL[r.i]}"></i>${name(r.i)}<b>${v}</b></div>`}).join('');
+}
+function renderAll(){ setGrp(); ['relay','gate','tie'].forEach(renderBoard); $('#t-goal').textContent=CFG.goal.toFixed(2); $('#t-goal-t').textContent=CFG.goal.toFixed(2); }
+
+/* ===== 接力點燈：畫燈 ===== */
+const LAMPS=[];
+(function buildLamps(){
+  const road=$('#road'); let d=''; for(let i=0;i<=120;i++){const x=190+1360*i/120, y=845-125*Math.sin(i/120*Math.PI*2.25+0.35); d+=(i?' L ':'M ')+x.toFixed(1)+' '+y.toFixed(1)} road.setAttribute('d',d);
+  const L=road.getTotalLength(), g=$('#lamps'), NS='http://www.w3.org/2000/svg';
+  const gapW=.9, total=19+3*gapW, a=.015, b=.985;   /* 每棒之間多留一點空 */
+  [...TEXT].forEach((c,k)=>{ const line=Math.floor(k/5), t=a+(b-a)*((k+line*gapW)/total), p=road.getPointAtLength(t*L);
+    const el=document.createElementNS(NS,'g'); el.setAttribute('class','lamp'); el.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    el.innerHTML=`<circle class="halo" r="80"/><g class="in" style="transform-box:fill-box;transform-origin:center"><circle class="body" r="28"/><text text-anchor="middle" dy="10">${c}</text></g>`;
+    g.appendChild(el); LAMPS.push(el); });
+  /* 每棒標籤 */
+  for(let line=0;line<4;line++){ const p0=LAMPS[line*5+2].transform.baseVal[0].matrix, t=document.createElementNS(NS,'text');
+    t.setAttribute('class','leg'); t.setAttribute('text-anchor','middle'); t.setAttribute('x',p0.e); t.setAttribute('y',p0.f-(line%2?-78:62)); t.textContent='第 '+(line+1)+' 棒'; t.id='leg'+line; g.appendChild(t) }
+})();
+function showLamps(){
+  /* 顯示規則：辨識命中的字亮；同一棒裡後面的字亮了，前面漏掉的也一起亮（讓燈路順順往前）；手動點亮的整棒亮 */
+  const show=new Set();
+  for(let line=0;line<4;line++){ let far=-1; for(let k=4;k>=0;k--) if(G.lit.has(line*5+k)){far=k;break}
+    if(line<G.manualLines) far=4; for(let k=0;k<=far;k++) show.add(line*5+k) }
+  LAMPS.forEach((el,k)=>{ const on=show.has(k); if(on&&!el.classList.contains('lit')){el.classList.add('lit');const inn=el.querySelector('.in');inn.classList.remove('pop');void inn.offsetWidth;inn.classList.add('pop');SFX.lamp(k)} if(!on) el.classList.remove('lit') });
+  let now=0; for(let line=0;line<4;line++) if([0,1,2,3,4].some(k=>show.has(line*5+k))) now=line;
+  for(let line=0;line<4;line++) $('#leg'+line).classList.toggle('now',G.phase==='talk'&&line===Math.min(3,show.size?now+(show.has(now*5+4)?1:0):0));
+  return show;
+}
+function relayLightAll(){ /* 結束時：剩下的燈依序亮起，最後天鎮堂亮 */
+  let k=0; const step=()=>{ while(k<20&&LAMPS[k].classList.contains('lit')) k++; if(k<20){LAMPS[k].classList.add('lit');SFX.lamp(k);k++;setTimeout(step,70)} else {$('#temple').classList.add('lit');$('#relay .done-msg').classList.add('on')} }; step();
+}
+function relayReset(){ G.lit=new Set(); G.manualLines=0; G.segs=0; LAMPS.forEach(e=>e.classList.remove('lit')); $('#temple').classList.remove('lit'); $('#relay .done-msg').classList.remove('on'); showLamps() }
+
+/* ===== 共用：時鐘 ===== */
+function clock(sec){ const s=Math.max(0,sec).toFixed(2); if(G.sc==='relay') $('#relay .clock span').textContent=s; if(G.sc==='tie') $('#t-big').innerHTML=s+'<small>秒</small>'; }
+
+/* ===== 開始／結束 ===== */
+async function start(){
+  if(G.phase==='armed'||G.phase==='talk'||G.phase==='count'||G.phase==='rec') return;
+  if(G.phase==='done') resetAttempt();
+  if(!await openMic()){ setHint('找不到麥克風，請檢查設定'); return }
+  if(G.sc==='relay'&&CFG.eng==='vk'){ setHint('辨識模型準備中…'); try{await vkLoad()}catch(e){} }
+  G.phase='cal'; setHint('請安靜一下…'); await calibrate();
+  if(G.sc==='gate') return gateCount();
+  G.phase='armed'; G.armAt=performance.now(); G.pk=0; SFX.go();
+  if(G.sc==='relay'){ setHint('第 1 棒，開口就開始計時！'); if(CFG.eng!=='voice') recStart(t=>{ if(G.phase!=='armed'&&G.phase!=='talk'&&G.phase!=='judge') return; match(t).forEach(k=>G.lit.add(k)); showLamps() }) }
+  if(G.sc==='tie'){ setHint(''); $('#t-diff').textContent='開口就開始計時'; }
+}
+function finish(manual){
+  if(G.phase!=='talk'&&G.phase!=='armed') return;
+  const sec=G.phase==='talk'?(G.last-G.onset)/1000:0;   /* 秒數一律算到最後一次有聲音（不受晚按影響） */
+  G.phase='judge'; recStop(); clock(sec);
+  if(G.sc==='relay'){ setHint('');
+    setTimeout(()=>{ G.phase='done'; showLamps(); if(sec>0){R.relay[G.cur]=+sec.toFixed(2);saveRes()} relayLightAll(); SFX.win(); renderBoard('relay'); setHint(sec>0?'完成！按 → 換下一組':'沒有收到聲音，按 R 重來'); },600);
+  }
+  if(G.sc==='tie'){ $('#t-q').classList.remove('on'); $('#t-big').classList.remove('hide');
+    G.phase='done'; if(sec>0){R.tie[G.cur]=+sec.toFixed(2);saveRes();const d=sec-CFG.goal;$('#t-diff').textContent=(Math.abs(d)<.005?'剛剛好！':(d>0?'慢了 ':'快了 ')+Math.abs(d).toFixed(2)+' 秒');SFX.win()}
+    else $('#t-diff').textContent='沒有收到聲音，按 R 重來'; renderBoard('tie') }
+}
+function resetAttempt(){ recStop(); G.phase='idle'; clock(0); relayReset(); gateView(0,true); $('#t-diff').textContent=''; $('#t-q').classList.remove('on'); $('#t-big').classList.remove('hide');
+  setHint(G.sc==='gate'?'按空白鍵開始，3、2、1 之後一起喊！':'按空白鍵開始'); $('#g-cd').textContent=''; }
+
+/* ===== 光門 ===== */
+function gateView(p,reset){ const h=600*p; const f=$('#g-fill'); f.setAttribute('y',600-h); $('#g-bar').style.height=(p*100)+'%'; $('#g-rim').setAttribute('opacity',Math.max(0,(p-.5)*2)); if(reset) $('#g-pct').textContent='0' }
+const lvl=v=>Math.max(0,Math.min(1,(dB(v)-dB(thr()))/30));   /* 門檻以上 30 dB＝滿 */
+function gateCount(){ G.phase='count'; let n=3; const cd=$('#g-cd'); setHint('');
+  const tick=()=>{ if(n>0){cd.textContent=n;SFX.cd();n--;setTimeout(tick,800)} else {cd.textContent='';G.phase='rec';G.acc=0;G.accN=0;G.t0=0;G.cdEnd=performance.now();SFX.go();setHint('喊！')} }; tick(); }
+function gateEnd(){ G.phase='done'; const score=Math.round(G.acc/Math.max(1,G.accN)*100); $('#g-pct').textContent=score; gateView(score/100);
+  R.gate[G.cur]=score; saveRes(); renderBoard('gate'); SFX.end(); setHint('亮度 '+score+'%！按 → 換下一組') }
+
+/* ===== 主迴圈 ===== */
+function loop(){
+  if(an){ const v=rms(), now=performance.now(), t=thr();
+    if(++G.f%8===0) $('#v-lv').textContent=dB(v).toFixed(0)+' dB';
+    if((G.sc==='relay'||G.sc==='tie')&&(G.phase==='armed'||G.phase==='talk')){
+      if(G.phase==='armed'&&v>t){ G.phase='talk'; G.onset=now; G.dbg={armedFor:now-G.armAt,v:dB(v),t:dB(t)}; G.last=now; G.inSeg=true; G.segs=1; if(G.sc==='tie'){$('#t-big').classList.add('hide');$('#t-q').classList.add('on');$('#t-diff').textContent=''} else setHint(''); }
+      if(G.phase==='talk'){
+        if(v>t){ if(!G.inSeg&&now-G.last>600){ G.segs++; } G.inSeg=true; G.last=now; } else if(now-G.last>150) G.inSeg=false;
+        if(G.sc==='relay'){
+          clock((now-G.onset)/1000);
+          /* 每一段新的聲音（停頓超過 0.6 秒＝傳麥）＝下一棒，前一棒整棒點亮；辨識沒抓到字，燈路也會往前走 */
+          G.manualLines=Math.max(G.manualLines,Math.min(4,G.segs-1));
+          showLamps();
+          const lastLine=[15,16,17,18,19].filter(k=>G.lit.has(k)).length;
+          if((lastLine>=3||(CFG.eng==='voice'&&G.segs>=4))&&now-G.last>700) finish();
+          else if(now-G.last>CFG.gap*1000) finish();
+        } else { if(now-G.last>700) finish(); }
+      }
+    }
+    if(G.sc==='gate'&&G.phase==='rec'&&!G.t0&&(v>t||now-G.cdEnd>4000)) G.t0=now;   /* 從開口那一刻才開始收音，反應慢不吃虧 */
+    if(G.sc==='gate'&&G.phase==='rec'&&G.t0){ const p=lvl(v); G.acc+=p; G.accN++; G.sm=(G.sm||0)*.8+p*.2; gateView(G.sm); $('#g-pct').textContent=Math.round(G.acc/G.accN*100);
+      if(now-G.t0>CFG.win*1000) gateEnd(); }
+    if(G.sc==='gate'&&G.phase==='idle'){ const p=lvl(v); G.sm=(G.sm||0)*.85+p*.15; gateView(G.sm*.35) }
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ===== 切換 ===== */
+function setScreen(sc){ if(G.phase!=='idle'&&G.phase!=='done') return; G.sc=sc; $$('.screen').forEach(s=>s.classList.toggle('on',s.id===sc)); $$('#dbar [data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===sc)); resetAttempt(); renderAll() }
+function moveGrp(d){ if(G.phase!=='idle'&&G.phase!=='done') return; G.cur=(G.cur+d+CFG.groups)%CFG.groups; resetAttempt(); renderAll() }
+$$('#dbar [data-sc]').forEach(b=>b.onclick=()=>{setScreen(b.dataset.sc);b.blur()});
+$('#btn-set').onclick=()=>{$('#panel').classList.toggle('on');openMic()};
+['click','keydown','pointerdown'].forEach(t=>$('#panel').addEventListener(t,e=>e.stopPropagation()));
+let lastKey=0;
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('#panel')) return;
+  const k=e.key, now=performance.now(); if(now-lastKey<260&&(k===' '||k==='ArrowRight'||k==='ArrowLeft'||k==='PageDown'||k==='PageUp')) return; lastKey=now;   /* 簡報筆連按只算一次 */
+  if(k===' '){e.preventDefault();start()}
+  else if(k==='Enter'){e.preventDefault();finish(true)}
+  else if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();moveGrp(1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();moveGrp(-1)}
+  else if(k==='r'||k==='R'){ delete R[G.sc][G.cur]; saveRes(); resetAttempt(); renderAll() }
+  else if((k==='l'||k==='L')&&G.sc==='relay'&&(G.phase==='talk'||G.phase==='armed')){ G.manualLines=Math.min(4,G.manualLines+1); showLamps() }
+  else if(k==='g'||k==='G'){ $('#btn-set').click() }
+  else if(k==='f'||k==='F'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen() }
+});
+bindCfg(); engPill(); renderAll(); resetAttempt(); requestAnimationFrame(loop);
+window.__vg={G,R,CFG,match,setScreen};
+</script>
+</body>
+</html>
