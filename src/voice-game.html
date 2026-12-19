@@ -209,8 +209,8 @@ body.scr:not(.fs) #scr-hint{display:block}
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const SCR=new URLSearchParams(location.search).has('screen');   /* ?screen=1＝投影視窗：只顯示遊戲畫面，由操控視窗同步 */
-document.body.classList.add(SCR?'scr':'ctl');
+const Q=new URLSearchParams(location.search), SCR=Q.has('screen'), SOLO=Q.has('solo');   /* ?screen=1＝投影視窗（由操控視窗同步）；?solo=1＝單一畫面（像現在的九宮格簡報，直接在這個畫面按鍵操作） */
+document.body.classList.add(SCR||SOLO?'scr':'ctl');
 const TEXT='忠恕廉明德正義信忍公博孝仁慈覺節儉真禮和';
 const LINES=['忠恕廉明德','正義信忍公','博孝仁慈覺','節儉真禮和'];
 const GCOL=['#1E3A6E','#B01C1C','#F2C200','#5A6070','#7FA3D9','#3E8E6B','#8A4FB0'];   /* 組色依企劃書；6、7 組暫定 */
@@ -236,7 +236,7 @@ let R={relay:{},gate:{},tie:{}}; try{Object.assign(R,JSON.parse(localStorage.get
 const saveRes=()=>localStorage.setItem('vg-res',JSON.stringify(R));
 
 /* ---------- 版面縮放 ---------- */
-function fit(){const vp=$('#vp'),w=vp.clientWidth-(SCR?0:24),h=vp.clientHeight-(SCR?0:12);const s=Math.min(w/1920,h/1080);$('#stage').style.transform=`scale(${s})`}
+function fit(){const full=SCR||SOLO,vp=$('#vp'),w=vp.clientWidth-(full?0:24),h=vp.clientHeight-(full?0:12);const s=Math.min(w/1920,h/1080);$('#stage').style.transform=`scale(${s})`}
 addEventListener('resize',fit); fit();
 
 /* ---------- 音訊引擎 ---------- */
@@ -443,6 +443,7 @@ $$('#ctl button').forEach(b=>b.addEventListener('keydown',e=>{if(e.key===' '||e.
 let lastKey=0;
 addEventListener('keydown',e=>{
   if(SCR){ if(e.key==='f'||e.key==='F') toggleFS(); return }
+  if(SOLO&&(e.key==='f'||e.key==='F')){ toggleFS(); return }
   if(e.target.closest&&e.target.closest('#ctl select,#ctl input')) return;
   if([' ','Enter','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key)) e.preventDefault();
   keyAct(e.key);
@@ -473,6 +474,7 @@ if(SCR){
   addEventListener('dblclick',toggleFS);
   renderAll(); fit();
 } else {
+  if(SOLO){ const fsUpd=()=>document.body.classList.toggle('fs',!!document.fullscreenElement); document.addEventListener('fullscreenchange',fsUpd); addEventListener('dblclick',toggleFS) }
   let pend=new Map(), lastPing=0;
   const mo=new MutationObserver(list=>{ for(const m of list){
       if(m.type==='attributes'){ if(m.target===ST) continue; const p=pathOf(m.target); pend.set(p.join('.')+'@'+m.attributeName,{p,a:m.attributeName,v:m.target.getAttribute(m.attributeName)}) }
