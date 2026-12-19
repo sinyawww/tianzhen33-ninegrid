@@ -334,6 +334,11 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @keyframes cyc{0%{box-shadow:inset 0 0 0 1.5px var(--edge),0 0 0 rgba(254,156,182,0)}20%{box-shadow:inset 0 0 0 2px rgba(255,196,216,.9),0 0 34px rgba(254,156,182,.38)}55%,100%{box-shadow:inset 0 0 0 1.5px var(--edge),0 0 0 rgba(254,156,182,0)}}
 #s-q.suspense.answering:not(.reveal) #q-opts:not(:has(.pick)) .opt:not(.wrong){animation:cyc 2.4s ease-in-out var(--cd,0s) infinite}
 #q-opts .opt:nth-child(2){--cd:.8s}#q-opts .opt:nth-child(3){--cd:1.6s}
+/* emoji 看圖題：倒數完等待作答時五張卡輪流亮（同客語題），公布時逐張跳出名稱 */
+#s-q.answering:not(.reveal) #q-icons .icon.in:not(.flip){animation:cyc 3s ease-in-out var(--cd,0s) infinite}
+#q-icons .icon:nth-child(2){--cd:.6s}#q-icons .icon:nth-child(3){--cd:1.2s}#q-icons .icon:nth-child(4){--cd:1.8s}#q-icons .icon:nth-child(5){--cd:2.4s}
+@keyframes ihop{0%{transform:none}35%{transform:translateY(-34px) scale(1.08)}65%{transform:translateY(4px) scale(.98)}100%{transform:none}}
+#q-icons .icon.hop{animation:ihop .55s cubic-bezier(.3,.9,.4,1)}
 #hint .h-p,#hint .h-s{display:none}
 #stage[data-view="q"] #hint .h-s{display:inline-block}
 #stage[data-view="q"][data-aud="1"] #hint .h-p{display:inline-block}
@@ -1614,8 +1619,9 @@ function revealOpen(scored){
   if(qType()==='sing'){ $('q-sing').classList.add('flip'); [0,2,4,7].forEach((k,i)=>tone(KEYS[k],.6,'triangle',.12,i*.08)); done(500); return; }
   if(qType()==='emoji'){
     const ds=[...document.querySelectorAll('#q-icons .icon')];
-    ds.forEach(d=>d.classList.add('flip')); [0,2,4,7].forEach((k,i)=>tone(KEYS[k],.6,'triangle',.12,i*.03));   // 五張一次翻開
-    done(300);
+    ds.forEach((d,i)=>later(()=>{ d.classList.add('flip','hop'); tone(KEYS[[0,2,4,5,7][i%5]],.35,'triangle',.12); },i*420));   // 從第一張往後逐張跳出名稱
+    later(()=>[0,2,4,7].forEach((k,i)=>tone(KEYS[k],.6,'triangle',.1,i*.03)),ds.length*420+150);
+    done(ds.length*420+300);
   } else {
     const ph=$('q-photo'); ph.classList.remove('zoom'); ph.classList.add('full'); if(curQ().img2) $('q-img').src=curQ().img2; SFX.shimmer();
     later(()=>ph.classList.add('capon'),2500); done(2700);
