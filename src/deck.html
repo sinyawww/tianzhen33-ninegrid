@@ -1669,12 +1669,16 @@ function judge(ok){
 }
 // 波浪：浪頭從第一張往右移動，每張的放大量依和浪頭的距離遞減（像 Dock 放大），前後張一起被帶動
 function emoWave(ds,step){ if(RM) return;
-  const A=.13, W=1.6, t0=performance.now(), T=(ds.length+1.2)*step;
+  // 12/19 Sinya：加彈簧（spring）。浪頭只決定每張的「目標大小」，卡片用彈簧去追，會過衝、回彈再停
+  const A=.14, W=1.6, K=260, C=13, t0=performance.now(), T=(ds.length+1.2)*step;
+  const st=ds.map(()=>({x:0,v:0})); let last=t0;
   ds.forEach(d=>{ d.style.transition='opacity .45s,background .5s,box-shadow .5s'; });
-  const f=()=>{ const t=performance.now()-t0, p=t/step - .2;   // 浪頭位置（第幾張）
-    ds.forEach((d,i)=>{ const x=Math.abs(i-p)/W, k=x<1?(1+Math.cos(Math.PI*x))/2:0;
-      d.style.transform=`translateY(${(-10*k).toFixed(1)}px) scale(${(1+A*k).toFixed(3)})`; d.style.zIndex=k>.5?2:''; });
-    if(t<T&&S.view==='q') requestAnimationFrame(f);
+  const f=now=>{ const t=now-t0, dt=Math.min(.033,(now-last)/1000); last=now; const p=t/step-.2; let moving=t<T;
+    ds.forEach((d,i)=>{ const x=Math.abs(i-p)/W, g=t<T&&x<1?A*(1+Math.cos(Math.PI*x))/2:0, s0=st[i];
+      for(let n=0;n<4;n++){ const h=dt/4, a=K*(g-s0.x)-C*s0.v; s0.v+=a*h; s0.x+=s0.v*h; }
+      if(Math.abs(s0.x)>.0008||Math.abs(s0.v)>.004) moving=true;
+      d.style.transform=`translateY(${(-75*s0.x).toFixed(1)}px) scale(${(1+s0.x).toFixed(3)})`; d.style.zIndex=s0.x>A*.5?2:''; });
+    if(moving&&S.view==='q') requestAnimationFrame(f);
     else ds.forEach(d=>{ d.style.transform=''; d.style.transition=''; d.style.zIndex=''; }); };
   requestAnimationFrame(f); }
 function revealOpen(scored){
