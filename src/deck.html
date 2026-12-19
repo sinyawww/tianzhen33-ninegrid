@@ -299,7 +299,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .icon .a-breathe .e-sit{position:relative;height:.9em;animation:ea-breathe 4.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes ea-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes ea-glow{0%,100%{opacity:0;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
-.icon .a-think .e-mr{height:.82em}.icon .a-think .e-th{height:.61em;margin-bottom:.06em}
+.icon .a-think{align-items:center}.icon .a-think .e-mr{height:.82em}.icon .a-think .e-th{height:.5em}
 .icon .a-write{width:1em}
 .icon .a-write .e-pg{height:.95em}
 .icon .a-write .e-ln{position:absolute;left:0.245em;height:0.024em;background:rgb(176,190,197);transform-origin:0 50%}
@@ -319,8 +319,8 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .icon .a-scroll img{position:absolute;left:.04em;width:.97em}
 .icon .a-scroll .e-sb{top:.04em;animation:ea-sbody 3.6s ease-in-out infinite}
 .icon .a-scroll .e-sr{top:.745em;animation:ea-sroll 3.6s ease-in-out infinite}
-@keyframes ea-sbody{0%,10%{clip-path:inset(0 0 72% 0)}42%,82%{clip-path:inset(0 0 0 0)}96%,100%{clip-path:inset(0 0 72% 0)}}
-@keyframes ea-sroll{0%,10%{transform:translateY(-.55em)}42%,82%{transform:none}96%,100%{transform:translateY(-.55em)}}
+@keyframes ea-sbody{0%,10%{clip-path:inset(0 0 72% 0);transform:translateY(.33em)}42%,82%{clip-path:inset(0 0 0 0);transform:none}96%,100%{clip-path:inset(0 0 72% 0);transform:translateY(.33em)}}
+@keyframes ea-sroll{0%,10%{transform:translateY(-.22em)}42%,82%{transform:none}96%,100%{transform:translateY(-.22em)}}
 .icons{display:flex;justify-content:center;gap:34px;margin-top:70px}
 .icon{width:270px;height:300px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
   background:linear-gradient(180deg,rgba(250,240,255,.10),rgba(250,240,255,.03));box-shadow:inset 0 0 0 1.5px var(--edge);
@@ -1253,7 +1253,7 @@ function emoArt(src,kind){ const E=EMO2, I=(k,c)=>`<img class="${c}" src="${E[k]
   return `<img src="${src}" alt="">`; }
 const QUESTIONS = {
   1:[{type:'bonus',q:'今天第一位到場的來賓是誰？',tag:'開場送分題',note:'限工作人員以外的受邀來賓'},   // 送分題：影音組按 E 輸入姓名與組別
-     {type:'emoji',q:'天帝教的「五門功課」是哪五門？',icons:[[EMO.chant,'誦誥','kneel'],[EMO.sit,'靜坐','breathe'],[EMO.repent,'省懺','think'],[EMO.memo,'填記奮鬥卡','write'],[EMO.rule,'守則']]},   // 問答題：字先模糊，答對再變清楚
+     {type:'emoji',q:'天帝教的「五門功課」是哪五門？',icons:[[EMO.chant,'誦誥','kneel'],[EMO.sit,'靜坐','breathe'],[EMO.repent,'省懺','think'],[EMO.memo,'填記奮鬥卡','write'],[EMO.rule,'守則','scroll']]},   // 問答題：字先模糊，答對再變清楚
      ],
   2:[
      // 試做：天鎮堂外觀排序（1994 老照片解析度低，放在模糊底上不硬放大）
