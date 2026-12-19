@@ -361,12 +361,14 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 .photo .cap small{display:block;margin-top:8px;font-size:28px;color:var(--muted)}
 .photo.capon .cap{opacity:1;transform:none}
 .photo.zoom{animation:breathe2 3s ease-in-out infinite}
-/* 書法題（12/19）：墨跡層＝透明底黑字遮罩，由右往左寫出；金色濕墨在前、乾成墨色在後 */
-.photo .ink{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--ink) 0 0/100% 100% no-repeat,linear-gradient(to left,#000 44%,transparent 56%) 100% 0/230% 100% no-repeat;-webkit-mask-composite:source-in;mask:var(--ink) 0 0/100% 100% no-repeat,linear-gradient(to left,#000 44%,transparent 56%) 100% 0/230% 100% no-repeat;mask-composite:intersect;animation:inkW 6s cubic-bezier(.3,0,.6,1) .6s both}
-.photo .ink.w{background:#E39A2C;filter:drop-shadow(0 0 5px rgba(255,190,90,.95));animation-name:inkW,inkDry;animation-duration:6s,1.6s;animation-delay:.6s,6.8s;animation-timing-function:cubic-bezier(.3,0,.6,1),ease-in;animation-fill-mode:both}
-.photo .ink.d{background:#1C1812;animation-delay:1.5s}
-@keyframes inkW{from{-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}to{-webkit-mask-position:0 0,100% 0;mask-position:0 0,100% 0}}
-@keyframes inkDry{to{opacity:0}}
+/* 書法題（12/19 Sinya 改）：字一開始就全部顯示（墨色層），金光帶由右往左循環掃過（金色層＝墨跡遮罩 ∩ 移動光帶） */
+.photo .ink{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--ink) 0 0/100% 100% no-repeat;mask:var(--ink) 0 0/100% 100% no-repeat}
+.photo .ink.d{background:#1C1812}
+.photo .ink.w{background:#E8A436;filter:drop-shadow(0 0 4px rgba(255,200,100,.95)) drop-shadow(0 0 12px rgba(255,180,80,.6));
+  -webkit-mask:var(--ink) 0 0/100% 100% no-repeat,linear-gradient(to left,transparent 43%,#000 49%,#000 51%,transparent 57%) 0 0/300% 100% no-repeat;-webkit-mask-composite:source-in;
+  mask:var(--ink) 0 0/100% 100% no-repeat,linear-gradient(to left,transparent 43%,#000 49%,#000 51%,transparent 57%) 0 0/300% 100% no-repeat;mask-composite:intersect;
+  animation:inkSweep 7s cubic-bezier(.45,0,.55,1) .8s infinite}
+@keyframes inkSweep{0%{-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}80%,100%{-webkit-mask-position:0 0,100% 0;mask-position:0 0,100% 0}}
 .photo img.sl{opacity:0;transform:none!important;animation:slFade 10.5s linear infinite}
 @keyframes slFade{0%{opacity:0}6%,33%{opacity:1}39%,100%{opacity:0}}
 @keyframes breathe2{50%{box-shadow:inset 0 0 0 2px rgba(255,196,216,.9),0 0 90px rgba(255,170,205,.45)}}
@@ -1557,7 +1559,7 @@ function openQ(n,qi=0,answered=false){
   const ph=$('q-photo'); ph.hidden=q.type!=='photo'; ph.classList.remove('full','capon','zoom');
   if(q.type==='photo'){ const im=$('q-img'); im.style.transition='none'; im.src=q.img; im.style.transformOrigin=q.focus; im.style.transform=`scale(${q.zoom})`; im.offsetWidth; im.style.transition='';
     ph.querySelectorAll('.ink,.sl').forEach(e=>e.remove()); if(q.slides) q.slides.forEach((src,i)=>{ const im=document.createElement('img'); im.className='sl'; im.src=src; im.alt=''; im.style.animationDelay=(i+1)*3.5+'s'; ph.insertBefore(im,$('q-cap')); });   /* 多張照片輪播（12/19 第 3 格）：#q-img 是第一張，後面幾張輪流淡入 */
-ph.querySelectorAll('.ink').forEach(e=>e.remove()); if(q.ink) ['w','d'].forEach(k=>{ const d=document.createElement('div'); d.className='ink '+k; d.style.setProperty('--ink',`url(${q.ink})`); ph.insertBefore(d,$('q-cap')); });
+ph.querySelectorAll('.ink').forEach(e=>e.remove()); if(q.ink) ['d','w'].forEach(k=>{ const d=document.createElement('div'); d.className='ink '+k; d.style.setProperty('--ink',`url(${q.ink})`); ph.insertBefore(d,$('q-cap')); });
     $('q-cap').innerHTML=q.capHtml||`<b>沒錯！這裡就是 ${q.place||q.ans}</b>${q.note?`<small>${q.note}</small>`:''}`; ph.classList.add('zoom'); }
   (q.opts||q.people||[]).forEach((t,i)=>{ const li=document.createElement('li'); li.className='opt'+(i===q.ans?' ok':'')+(i===q.tiny?' tiny':'');
     li.innerHTML=`<span class="L">${LET[i]}</span>${q.people?`<img class="face" src="${answered&&t[2]?(i===q.ans?t[2]:t[3]):t[0]}" alt="">`:''}<span class="txt"${q.sizes?` style="font-size:${q.sizes[i]}px"`:''}></span><span class="badge"></span><span class="judge"></span>`;
