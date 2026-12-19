@@ -1905,7 +1905,7 @@ function prev(){
       if(had&&st!==1){ S.cvt=true; openQ(S.cell,S.qi); S.step=1; showOptions(); return; }   // 回到選項：讀秒條重新跑（11/25 Sinya）
       openQ(S.cell,S.qi); if(had||st!==1){ S.step=1; showOptions(); } return; }
     if(qType()==='light'&&$('s-q').classList.contains('pan')){ $('s-q').classList.remove('pan'); return; }
-    if(qType()==='light'&&S.step>0&&!S.review){ const st=S.step; openQ(S.cell,S.qi); if(st===3) next(); return; }
+    if(qType()==='light'&&S.step>0&&!S.review){ const st=S.step; openQ(S.cell,S.qi); if(st===3){ void $('s-q').offsetWidth; requestAnimationFrame(()=>requestAnimationFrame(()=>next())); } return; }   // 12/20 Sinya：從公布退回時，提示一、二的動畫和音效一起重跑
     if(S.step===0||S.review){ stopAud(); if(!popHist()) goGrid(); return; } const tgt=S.step>=2&&((qType()!=='photo'&&qType()!=='sing')||hasOpts())?1:0;   /* 舉手時按 ←：有選項就回到選項＋讀秒（12/13 Sinya） */ openQ(S.cell,S.qi); if(tgt===1){ S.step=1; showOptions(); } }   // 回到選項：讀秒條重新跑（11/25 Sinya）
 }
 let lastNav=0;
