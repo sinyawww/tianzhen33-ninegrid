@@ -222,7 +222,9 @@ async function openMic(){
   if(stream) return true;
   try{ stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:CFG.dev?{exact:CFG.dev}:undefined,echoCancellation:false,noiseSuppression:true,autoGainControl:false}}) }
   catch(e){ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){micPill('麥克風：找不到或被拒絕','off');return false} }
-  src=AC.createMediaStreamSource(stream); an=AC.createAnalyser(); an.fftSize=1024; buf=new Float32Array(an.fftSize); src.connect(an); if(vkProc) src.connect(vkProc);
+  src=AC.createMediaStreamSource(stream); an=AC.createAnalyser(); an.fftSize=1024; buf=new Float32Array(an.fftSize);
+  /* 只聽人聲頻段（250～3500 Hz）：碰撞的悶響、低頻嗡嗡聲比較不會被當成講話 */
+  const hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=250; const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3500; src.connect(hp).connect(lp).connect(an); if(vkProc) src.connect(vkProc);
   micPill('麥克風：'+(stream.getAudioTracks()[0].label||'已開啟'),'on');
   const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'), cur=stream.getAudioTracks()[0].getSettings().deviceId;
   $('#s-dev').innerHTML=ds.map(d=>`<option value="${d.deviceId}" ${d.deviceId===cur?'selected':''}>${(d.label||'麥克風').replace(/[<>&]/g,'')}</option>`).join('');
@@ -378,14 +380,17 @@ function gateEnd(){ G.phase='done'; const score=Math.round(G.acc/Math.max(1,G.ac
 function loop(){
   if(an){ const v=rms(), now=performance.now(), t=thr();
     if(++G.f%8===0) $('#v-lv').textContent=dB(v).toFixed(0)+' dB';
+    /* 「持續有聲」才算講話：碰撞、拍麥這種短促的聲音（不到 0.25 秒）不算；字與字之間 0.12 秒內的小停頓不打斷 */
+    const loud=v>t; if(loud){ if(!G.runStart||now-G.lastLoud>120) G.runStart=now; G.lastLoud=now }
+    const voiced=loud&&now-G.runStart>=(G.phase==='armed'?250:200);
     if((G.sc==='relay'||G.sc==='tie')&&(G.phase==='armed'||G.phase==='talk')){
-      if(G.phase==='armed'&&v>t){ G.phase='talk'; G.onset=now; G.dbg={armedFor:now-G.armAt,v:dB(v),t:dB(t)}; G.last=now; G.inSeg=true; G.segs=1; if(G.sc==='tie'){$('#t-big').classList.add('hide');$('#t-q').classList.add('on');$('#t-diff').textContent=''} else setHint(''); }
+      if(G.phase==='armed'&&voiced){ G.phase='talk'; G.onset=G.runStart; G.dbg={armedFor:now-G.armAt,v:dB(v),t:dB(t)}; G.last=now; G.inSeg=true; G.segs=1; if(G.sc==='tie'){$('#t-big').classList.add('hide');$('#t-q').classList.add('on');$('#t-diff').textContent=''} else setHint(''); }
       if(G.phase==='talk'){
-        if(v>t){ if(!G.inSeg&&now-G.last>600){ G.segs++; } G.inSeg=true; G.last=now; } else if(now-G.last>150) G.inSeg=false;
+        if(voiced){ if(!G.inSeg&&G.runStart-G.last>600){ G.segs++; } G.inSeg=true; G.last=now; } else if(now-G.last>150) G.inSeg=false;
         if(G.sc==='relay'){
           clock((now-G.onset)/1000);
-          /* 每一段新的聲音（停頓超過 0.6 秒＝傳麥）＝下一棒，前一棒整棒點亮；辨識沒抓到字，燈路也會往前走 */
-          G.manualLines=Math.max(G.manualLines,Math.min(4,G.segs-1));
+          /* 保底模式：每一段新的聲音（停頓超過 0.6 秒＝傳麥）＝下一棒，前一棒整棒點亮 */
+          if(CFG.eng==='voice') G.manualLines=Math.max(G.manualLines,Math.min(4,G.segs-1));   /* 只在保底模式用；有辨識時燈只跟著唸對的字亮 */
           showLamps();
           const lastLine=[15,16,17,18,19].filter(k=>G.lit.has(k)).length;
           if((lastLine>=3||(CFG.eng==='voice'&&G.segs>=4))&&now-G.last>700) finish();
