@@ -1667,6 +1667,16 @@ function judge(ok){
   S.tries++; SFX.miss(); const m=$('miss'); m.classList.remove('out'); m.hidden=false;
   later(()=>m.classList.add('out'),1400); later(()=>{ m.hidden=true; m.classList.remove('out'); },1900);
 }
+// 波浪：浪頭從第一張往右移動，每張的放大量依和浪頭的距離遞減（像 Dock 放大），前後張一起被帶動
+function emoWave(ds,step){ if(RM) return;
+  const A=.13, W=1.6, t0=performance.now(), T=(ds.length+1.2)*step;
+  ds.forEach(d=>{ d.style.transition='opacity .45s,background .5s,box-shadow .5s'; });
+  const f=()=>{ const t=performance.now()-t0, p=t/step - .2;   // 浪頭位置（第幾張）
+    ds.forEach((d,i)=>{ const x=Math.abs(i-p)/W, k=x<1?(1+Math.cos(Math.PI*x))/2:0;
+      d.style.transform=`translateY(${(-10*k).toFixed(1)}px) scale(${(1+A*k).toFixed(3)})`; d.style.zIndex=k>.5?2:''; });
+    if(t<T&&S.view==='q') requestAnimationFrame(f);
+    else ds.forEach(d=>{ d.style.transform=''; d.style.transition=''; d.style.zIndex=''; }); };
+  requestAnimationFrame(f); }
 function revealOpen(scored){
   clearTimers(); hideCount(); finishOptions(); $('miss').hidden=true;
   const sq=$('s-q'), c=CELLS.find(x=>x.n===S.cell); S.busy=true; S.step=3; sq.classList.remove('answering');
@@ -1676,7 +1686,8 @@ function revealOpen(scored){
   if(qType()==='sing'){ $('q-sing').classList.add('flip'); [0,2,4,7].forEach((k,i)=>tone(KEYS[k],.6,'triangle',.12,i*.08)); done(500); return; }
   if(qType()==='emoji'){
     const ds=[...document.querySelectorAll('#q-icons .icon')];
-    ds.forEach((d,i)=>later(()=>{ d.classList.add('flip','hop'); tone(KEYS[[0,2,4,5,7][i%5]],.3,'triangle',.12); },i*200));   // 12/19 Sinya：加快（420→200ms）   // 從第一張往後逐張跳出名稱
+    ds.forEach((d,i)=>later(()=>{ d.classList.add('flip'); tone(KEYS[[0,2,4,5,7][i%5]],.3,'triangle',.12); },i*200));   // 12/19 Sinya：加快（420→200ms）
+    emoWave(ds,200);   // 12/19 Sinya：波浪傳遞（浪頭那張最大、左右鄰居跟著放大一級）   // 從第一張往後逐張跳出名稱
     later(()=>[0,2,4,7].forEach((k,i)=>tone(KEYS[k],.6,'triangle',.1,i*.03)),ds.length*200+250);
     done(ds.length*200+400);
   } else {
