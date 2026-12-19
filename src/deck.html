@@ -1605,8 +1605,15 @@ function pick(i){
   clearTimers(); hideCount(); finishOptions();
   const sq=$('s-q'), li=items[i]; S.busy=true; sq.classList.remove('answering');
   li.classList.add('pick'); SFX.lock();
-  [0,1,2].forEach(k=>later(()=>tone([880,988,1175][k],.08,'triangle',.08),300+k*300));
-  later(()=>{ li.classList.remove('pick');
+  // 12/19 Sinya：選答案也跑琴鍵掃過 A→C（跟自動公布一樣有戲劇感），最後停在「該組選的」那一個，再揭曉對錯（不會洩漏正解）
+  const live=[...Array(items.length).keys()].filter(k=>!S.wrong.has(k)), seq=[];
+  for(let lap=0;lap<2;lap++) live.forEach(k=>seq.push(k));
+  live.filter(k=>k<=i).forEach(k=>seq.push(k));
+  let t=450; const m=live.length;
+  later(()=>{ li.classList.remove('pick'); sq.classList.add('scanning'); },t);
+  seq.forEach((idx,k)=>{ const gap = k<m ? 95 : k<2*m ? 130 : 200+(k-2*m)*110;
+    later(()=>{ items.forEach(x=>x.classList.toggle('hit',x===items[idx])); tone(KEYS[k%KEYS.length],.22,'triangle',.12); },t); t+=gap; });
+  later(()=>{ items.forEach(x=>x.classList.remove('hit')); sq.classList.remove('scanning');
     if(i===q.ans){                         // 答對：沿用揭曉的金光
       sq.classList.add('reveal'); SFX.correct(); S.step=3; S.busy=false; if(q.revealAudio) later(playAud,900); if(q.video){ showReact('ok'); later(()=>playVid(true),2400); } revealMedia();
       const c=CELLS.find(x=>x.n===S.cell); 
@@ -1617,7 +1624,7 @@ function pick(i){
       S.busy=false;
       S.step=2; sq.classList.add('answering');   // 別組搶答：主持人現場喊 3・2・1，畫面不再倒數，直接按 A／B／C；一直到有人答對都算分（沒人舉手才按 → 公布）
     }
-  },1250);
+  },t+250);
 }
 // 排序題公布後，照片依正解滑到正確位置（正解選項文字如「2 → 3 → 1」）
 function sortOrder(instant){ const q=curQ(); if(q.type!=='order') return;
