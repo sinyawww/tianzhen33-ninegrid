@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#050a2a;overflow:hidden}
 body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;user-select:none}
-#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center;overflow:hidden;
  background:radial-gradient(90% 60% at 70% 110%,#2B3FA8 0%,var(--hz) 25%,var(--night) 62%,#0A1240 100%)}
 .screen{position:absolute;inset:0;display:none}
@@ -80,38 +80,68 @@ body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiase
 #tie .diff{position:absolute;left:0;right:0;top:680px;text-align:center;font-size:56px;font-weight:700;color:var(--gold);min-height:80px}
 #tie .goal{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:36px;letter-spacing:.2em;color:var(--muted)}
 #tie .goal b{color:var(--pink)}
-/* 草稿控制（不出現在投影上：只在左上小字） */
-#dbar{position:fixed;left:8px;top:6px;z-index:99;display:flex;gap:6px;font:13px/1 sans-serif;background:rgba(0,0,0,.45);padding:5px 6px;border-radius:8px;color:rgba(255,255,255,.6);align-items:center}
-#dbar button{font:inherit;color:rgba(255,255,255,.75);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}
-#dbar button[aria-pressed=true]{color:#fff;border-color:#FE9CB6;background:rgba(254,156,182,.25)}
-#panel{position:fixed;right:12px;top:44px;z-index:99;width:340px;display:none;font:14px/1.6 sans-serif;background:rgba(8,12,48,.96);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 16px;color:#fff}
-#panel.on{display:block}
-#panel label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0}
-#panel input[type=range]{width:150px;accent-color:#FE9CB6}
-#panel select,#panel button{font:inherit;color:#fff;background:#18235f;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 8px}
-#panel .v{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
-#panel small{color:rgba(255,255,255,.55)}
+/* ===== 影音組操控畫面（投影視窗看不到） ===== */
+body.ctl{background:#060a2c}
+body.ctl #vp{bottom:auto;height:58vh;padding:12px 12px 0}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:42vh;overflow:auto;display:grid;grid-template-columns:1.25fr 1fr 1.05fr;gap:14px;padding:12px 16px 16px;font:15px/1.5 var(--sans);color:#fff;background:#070c33;border-top:1px solid rgba(255,255,255,.15)}
+body.scr #ctl{display:none}
+#ctl .box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 14px}
+#ctl h4{margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.55)}
+#ctl button,#ctl select{font:inherit;color:#fff;background:#18235f;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 10px;cursor:pointer}
+#ctl button[aria-pressed=true]{border-color:#FE9CB6;background:rgba(254,156,182,.28)}
+#ctl .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#ctl .keys button{padding:9px 6px}
+#ctl .keys button.main{background:#DF5A85;border-color:#DF5A85;font-weight:700}
+#ctl kbd{font-family:inherit;font-size:11px;opacity:.75;border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:0 4px;margin-right:5px}
+#op-msg{font-size:20px;font-weight:700;color:#FFE3A3;min-height:30px;margin:6px 0 2px}
+#ctl .tabs{display:flex;gap:6px;flex-wrap:wrap}
+#ctl label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0}
+#ctl input[type=range]{width:130px;accent-color:#FE9CB6}
+#ctl .v{min-width:50px;text-align:right;font-variant-numeric:tabular-nums}
+#ctl small{color:rgba(255,255,255,.55)}
+#ctl .pill{font-size:13px;padding:3px 10px;display:inline-block;margin:0 4px 4px 0}
+.lvl{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0}
+.lvl i{position:absolute;left:0;top:0;bottom:0;width:0;background:#FE9CB6}
+.lvl b{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
+#op-raw{min-height:44px;background:rgba(0,0,0,.25);border-radius:8px;padding:6px 10px;word-break:break-all}
+#scr-hint{position:fixed;inset:auto 0 24px 0;text-align:center;font:18px sans-serif;color:rgba(255,255,255,.6);display:none;z-index:9}
+body.scr:not(.fs) #scr-hint{display:block}
 </style>
 </head>
 <body>
-<div id="dbar">試做
-  <button data-sc="relay" aria-pressed="true">接力點燈</button>
-  <button data-sc="gate">齊聲點亮光門</button>
-  <button data-sc="tie">同分加賽</button>
-  <button id="btn-set">G 設定</button>
+<div id="ctl">
+  <div class="box">
+    <h4>遊戲</h4>
+    <div class="tabs"><button data-sc="relay" aria-pressed="true">接力點燈</button><button data-sc="gate">齊聲點亮光門</button><button data-sc="tie">同分加賽</button>
+      <span style="flex:1"></span><button id="btn-proj">投影到第二螢幕</button></div>
+    <div id="op-msg"></div><small id="op-scr">投影畫面：未開啟</small>
+    <div class="keys">
+      <button class="main" data-k=" "><kbd>空白</kbd>開始</button><button data-k="Enter"><kbd>Enter</kbd>停錶</button><button data-k="r"><kbd>R</kbd>這組重來</button>
+      <button data-k="ArrowLeft"><kbd>←</kbd>上一組</button><button data-k="ArrowRight"><kbd>→</kbd>下一組</button><button data-k="l"><kbd>L</kbd>手動點亮一句</button>
+    </div>
+  </div>
+  <div class="box">
+    <h4>收音與辨識</h4>
+    <span class="pill" id="c-mic">麥克風：未開啟</span><span class="pill" id="c-eng">辨識</span>
+    <div class="lvl"><i id="c-lv"></i><b id="c-th"></b></div>
+    <small>目前 <span id="v-lv">—</span>　門檻 <span id="v-th">—</span>（粉色超過白線＝算在講話）</small>
+    <h4 style="margin-top:10px">辨識到的字　<span id="op-cov"></span></h4>
+    <div id="op-raw"></div>
+  </div>
+  <div class="box">
+    <h4>設定（存在這台電腦）</h4>
+    <label>組數 <select id="s-groups"><option>5</option><option>6</option><option>7</option></select></label>
+    <label>麥克風 <select id="s-dev" style="max-width:170px"><option>（開始後列出）</option></select></label>
+    <label>辨識 <select id="s-eng"><option value="vk">Vosk 限定 20 字（本機）</option><option value="sr">Chrome／Edge（要網路）</option><option value="voice">只聽聲音（保底）</option></select></label>
+    <label>開口門檻 <input type="range" id="s-sens" min="-70" max="-15" value="-50"><span class="v" id="v-sens"></span></label>
+    <label>麥克風放大 <input type="range" id="s-boost" min="1" max="10" step=".5" value="1"><span class="v" id="v-boost"></span></label>
+    <label>接力：安靜多久停錶 <input type="range" id="s-gap" min="1" max="5" step=".5" value="2.5"><span class="v" id="v-gap"></span></label>
+    <label>光門：收音秒數 <input type="range" id="s-win" min="2" max="6" step=".5" value="3"><span class="v" id="v-win"></span></label>
+    <label>加賽目標秒數 <select id="s-goal"><option>3.33</option><option>6.66</option><option>9.99</option></select></label>
+    <label><button id="s-clear">清除全部成績</button></label>
+  </div>
 </div>
-<div id="panel">
-  <b>設定</b> <small>（存在這台電腦）</small>
-  <label>組數 <select id="s-groups"><option>5</option><option>6</option><option>7</option></select></label>
-  <label>麥克風 <select id="s-dev" style="max-width:190px"><option>（開始後列出）</option></select></label>
-  <label>辨識 <select id="s-eng"><option value="vk">Vosk 限定 20 字（本機）</option><option value="sr">Chrome／Edge（要網路）</option><option value="voice">只聽聲音（保底）</option></select></label>
-  <label>開口門檻 <input type="range" id="s-sens" min="-70" max="-15" value="-50"><span class="v" id="v-sens"></span></label>
-  <label>麥克風放大 <input type="range" id="s-boost" min="1" max="10" step=".5" value="1"><span class="v" id="v-boost"></span></label>
-  <label>接力：安靜多久停錶 <input type="range" id="s-gap" min="1" max="5" step=".5" value="2.5"><span class="v" id="v-gap"></span></label>
-  <label>光門：收音秒數 <input type="range" id="s-win" min="2" max="6" step=".5" value="3"><span class="v" id="v-win"></span></label>
-  <label>加賽目標秒數 <select id="s-goal"><option>3.33</option><option>6.66</option><option>9.99</option></select></label>
-  <label><button id="s-clear">清除全部成績</button><small>目前音量 <span id="v-lv">—</span></small></label>
-</div>
+<div id="scr-hint">在這個畫面點兩下，或按 F 進入全螢幕</div>
 
 <div id="vp"><div id="stage">
 
@@ -133,19 +163,16 @@ body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiase
     </g>
   </svg>
   <div class="head"><div class="kick">壓軸・廿字真言</div><div class="ttl">接力點燈</div></div>
-  <div class="mode"><span class="pill" id="r-mic">麥克風</span><span class="pill" id="r-eng">辨識</span></div>
   <div class="grp"><i></i><span></span></div>
   <div class="clock"><span>0.00</span><small>秒</small></div>
   <div class="hint"></div>
   <div class="done-msg">天鎮堂 點亮！</div>
   <div class="board"><h3>各組成績</h3><div class="rows"></div></div>
-  <div class="ops"><span><kbd>空白</kbd>開始</span><span><kbd>→</kbd>下一組</span><span><kbd>←</kbd>上一組</span><span><kbd>R</kbd>這組重來</span><span><kbd>Enter</kbd>手動停錶</span><span><kbd>L</kbd>手動點亮一句</span></div>
 </section>
 
 <!-- ===== 齊聲點亮光門 ===== -->
 <section class="screen" id="gate">
   <div class="head"><div class="kick">壓軸・齊聲挑戰</div><div class="ttl">點亮光門</div></div>
-  <div class="mode"><span class="pill" id="g-mic">麥克風</span></div>
   <div class="grp"><i></i><span></span></div>
   <svg class="arch" viewBox="0 0 400 600">
     <defs>
@@ -164,20 +191,17 @@ body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiase
   <div class="say">天鎮 33，桃源光影</div>
   <div class="hint" id="g-hint" style="top:430px"></div>
   <div class="board"><h3>亮度排名</h3><div class="rows"></div></div>
-  <div class="ops"><span><kbd>空白</kbd>開始（3、2、1 後收音）</span><span><kbd>→</kbd>下一組</span><span><kbd>←</kbd>上一組</span><span><kbd>R</kbd>這組重來</span></div>
 </section>
 
 <!-- ===== 同分加賽：精準 3.33 秒 ===== -->
 <section class="screen" id="tie">
   <div class="head"><div class="kick">同分加賽</div><div class="ttl">精準 <span id="t-goal-t">3.33</span> 秒</div></div>
-  <div class="mode"><span class="pill" id="t-mic">麥克風</span></div>
   <div class="grp"><i></i><span></span></div>
   <div class="goal">唸完廿字真言，最接近 <b id="t-goal">3.33</b> 秒的組獲勝</div>
   <div class="big" id="t-big">0.00<small>秒</small></div>
   <div class="q" id="t-q">？.？？</div>
   <div class="diff" id="t-diff"></div>
   <div class="board"><h3>誤差排名</h3><div class="rows"></div></div>
-  <div class="ops"><span><kbd>空白</kbd>開始</span><span><kbd>→</kbd>下一組</span><span><kbd>←</kbd>上一組</span><span><kbd>R</kbd>這組重來</span><span><kbd>Enter</kbd>手動停錶</span></div>
 </section>
 
 </div></div>
@@ -185,6 +209,8 @@ body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiase
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const SCR=new URLSearchParams(location.search).has('screen');   /* ?screen=1＝投影視窗：只顯示遊戲畫面，由操控視窗同步 */
+document.body.classList.add(SCR?'scr':'ctl');
 const TEXT='忠恕廉明德正義信忍公博孝仁慈覺節儉真禮和';
 const LINES=['忠恕廉明德','正義信忍公','博孝仁慈覺','節儉真禮和'];
 const GCOL=['#1E3A6E','#B01C1C','#F2C200','#5A6070','#7FA3D9','#3E8E6B','#8A4FB0'];   /* 組色依企劃書；6、7 組暫定 */
@@ -210,7 +236,7 @@ let R={relay:{},gate:{},tie:{}}; try{Object.assign(R,JSON.parse(localStorage.get
 const saveRes=()=>localStorage.setItem('vg-res',JSON.stringify(R));
 
 /* ---------- 版面縮放 ---------- */
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${s})`}
+function fit(){const vp=$('#vp'),w=vp.clientWidth-(SCR?0:24),h=vp.clientHeight-(SCR?0:12);const s=Math.min(w/1920,h/1080);$('#stage').style.transform=`scale(${s})`}
 addEventListener('resize',fit); fit();
 
 /* ---------- 音訊引擎 ---------- */
@@ -235,14 +261,14 @@ const thr=()=>Math.max(floor*2,Math.pow(10,CFG.sens/20));
 async function calibrate(ms=500){const end=performance.now()+ms;let sum=0,k=0,mx=0;
   await new Promise(r=>{(function f(){const v=rms();sum+=v;k++;mx=Math.max(mx,v);performance.now()<end?requestAnimationFrame(f):r()})()});
   floor=Math.max(.0003,(sum/k+mx)/2)}
-function micPill(t,c){['#r-mic','#g-mic','#t-mic'].forEach(id=>{const p=$(id);p.textContent=t;p.className='pill '+(c||'')})}
+function micPill(t,c){const p=$('#c-mic');p.textContent=t;p.className='pill '+(c||'')}
 
 /* ---------- 辨識：Vosk（只允許 20 字）／Chrome／只聽聲音 ---------- */
 const VK_BASE='../../vosk/', VK_MODEL=VK_BASE+'vosk-model-small-cn-0.22.tar.gz', VK_CACHE='ng-vosk-cn-0.22', GRAM=JSON.stringify([...SIMP,'[unk]']);
 let vkModel=null,vkLoading=null,vkRec=null,vkProc=null,vkOn=false;
 const txtFix=t=>[...(t||'').replace(/\[unk\]/g,'').replace(/\s+/g,'')].map(c=>S2T[c]||c).join('');
 function loadScript(u){return new Promise((ok,ng)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ng;document.head.appendChild(e)})}
-function engPill(t,c){const p=$('#r-eng');p.textContent=t||({vk:'Vosk 限定 20 字',sr:'Chrome 辨識',voice:'只聽聲音（保底）'}[CFG.eng]);p.className='pill '+(c||'')}
+function engPill(t,c){const p=$('#c-eng');p.textContent=t||({vk:'Vosk 限定 20 字',sr:'Chrome 辨識',voice:'只聽聲音（保底）'}[CFG.eng]);p.className='pill '+(c||'')}
 function vkLoad(){
   if(vkModel) return Promise.resolve(vkModel); if(vkLoading) return vkLoading;
   vkLoading=(async()=>{
@@ -296,6 +322,7 @@ const SFX={go:()=>tone([[880,.15,0]]),lamp:k=>tone([[660+k*22,.18,0,'sine',.08]]
 const G={sc:'relay',cur:0,phase:'idle',onset:0,last:0,lit:new Set(),manualLines:0,segs:0,inSeg:false,silSince:0,pk:0,acc:0,accN:0,res:null,f:0};
 const name=i=>'第 '+(i+1)+' 組';
 function setGrp(){ $$('.grp').forEach(g=>{g.querySelector('i').style.background=GCOL[G.cur];g.querySelector('span').textContent=name(G.cur)}) }
+function opMsg(t){ $('#op-msg').textContent=t }
 function setHint(t){ ({relay:$('#relay .hint'),gate:$('#g-hint'),tie:$('#tie .hint')||$('#t-diff')})[G.sc].textContent=t }
 
 /* 排行榜 */
@@ -346,12 +373,13 @@ function clock(sec){ const s=Math.max(0,sec).toFixed(2); if(G.sc==='relay') $('#
 async function start(){
   if(G.phase==='armed'||G.phase==='talk'||G.phase==='count'||G.phase==='rec') return;
   if(G.phase==='done') resetAttempt();
-  if(!await openMic()){ setHint('找不到麥克風，請檢查設定'); return }
-  if(G.sc==='relay'&&CFG.eng==='vk'){ setHint('辨識模型準備中…'); try{await vkLoad()}catch(e){} }
+  if(!await openMic()){ opMsg('找不到麥克風，請檢查設定'); return }
+  if(G.sc==='relay'&&CFG.eng==='vk'){ opMsg('辨識模型準備中…'); try{await vkLoad()}catch(e){} }
+  opMsg('進行中…（Enter 可手動停錶）');
   G.phase='cal'; setHint('請安靜一下…'); await calibrate();
   if(G.sc==='gate') return gateCount();
   G.phase='armed'; G.armAt=performance.now(); G.pk=0; SFX.go();
-  if(G.sc==='relay'){ setHint('第 1 棒，開口就開始計時！'); if(CFG.eng!=='voice') recStart(t=>{ if(G.phase!=='armed'&&G.phase!=='talk'&&G.phase!=='judge') return; match(t).forEach(k=>G.lit.add(k)); showLamps() }) }
+  if(G.sc==='relay'){ setHint('第 1 棒，開口就開始計時！'); if(CFG.eng!=='voice') recStart(t=>{ if(G.phase!=='armed'&&G.phase!=='talk'&&G.phase!=='judge') return; $('#op-raw').textContent=t; match(t).forEach(k=>G.lit.add(k)); $('#op-cov').textContent='命中 '+G.lit.size+'／20'; showLamps() }) }
   if(G.sc==='tie'){ setHint(''); $('#t-diff').textContent='開口就開始計時'; }
 }
 function finish(manual){
@@ -359,14 +387,14 @@ function finish(manual){
   const sec=G.phase==='talk'?(G.last-G.onset)/1000:0;   /* 秒數一律算到最後一次有聲音（不受晚按影響） */
   G.phase='judge'; recStop(); clock(sec);
   if(G.sc==='relay'){ setHint('');
-    setTimeout(()=>{ G.phase='done'; showLamps(); if(sec>0){R.relay[G.cur]=+sec.toFixed(2);saveRes()} relayLightAll(); SFX.win(); renderBoard('relay'); setHint(sec>0?'完成！按 → 換下一組':'沒有收到聲音，按 R 重來'); },600);
+    setTimeout(()=>{ G.phase='done'; showLamps(); if(sec>0){R.relay[G.cur]=+sec.toFixed(2);saveRes()} relayLightAll(); SFX.win(); renderBoard('relay'); setHint(sec>0?'完成！':''); opMsg(sec>0?'完成，按 → 換下一組':'沒有收到聲音，按 R 重來'); },600);
   }
   if(G.sc==='tie'){ $('#t-q').classList.remove('on'); $('#t-big').classList.remove('hide');
     G.phase='done'; if(sec>0){R.tie[G.cur]=+sec.toFixed(2);saveRes();const d=sec-CFG.goal;$('#t-diff').textContent=(Math.abs(d)<.005?'剛剛好！':(d>0?'慢了 ':'快了 ')+Math.abs(d).toFixed(2)+' 秒');SFX.win()}
-    else $('#t-diff').textContent='沒有收到聲音，按 R 重來'; renderBoard('tie') }
+    else opMsg('沒有收到聲音，按 R 重來'); if(sec>0) opMsg('按 → 換下一組'); renderBoard('tie') }
 }
 function resetAttempt(){ recStop(); G.phase='idle'; clock(0); relayReset(); gateView(0,true); $('#t-diff').textContent=''; $('#t-q').classList.remove('on'); $('#t-big').classList.remove('hide');
-  setHint(G.sc==='gate'?'按空白鍵開始，3、2、1 之後一起喊！':'按空白鍵開始'); $('#g-cd').textContent=''; }
+  setHint(G.sc==='gate'?'3、2、1 之後，全組一起喊！':''); opMsg('按空白鍵開始（'+name(G.cur)+'）'); $('#op-raw').textContent=''; $('#op-cov').textContent=''; $('#g-cd').textContent=''; }
 
 /* ===== 光門 ===== */
 function gateView(p,reset){ const h=600*p; const f=$('#g-fill'); f.setAttribute('y',600-h); $('#g-bar').style.height=(p*100)+'%'; $('#g-rim').setAttribute('opacity',Math.max(0,(p-.5)*2)); if(reset) $('#g-pct').textContent='0' }
@@ -374,12 +402,12 @@ const lvl=v=>Math.max(0,Math.min(1,(dB(v)-dB(thr()))/30));   /* 門檻以上 30 
 function gateCount(){ G.phase='count'; let n=3; const cd=$('#g-cd'); setHint('');
   const tick=()=>{ if(n>0){cd.textContent=n;SFX.cd();n--;setTimeout(tick,800)} else {cd.textContent='';G.phase='rec';G.acc=0;G.accN=0;G.t0=0;G.cdEnd=performance.now();SFX.go();setHint('喊！')} }; tick(); }
 function gateEnd(){ G.phase='done'; const score=Math.round(G.acc/Math.max(1,G.accN)*100); $('#g-pct').textContent=score; gateView(score/100);
-  R.gate[G.cur]=score; saveRes(); renderBoard('gate'); SFX.end(); setHint('亮度 '+score+'%！按 → 換下一組') }
+  R.gate[G.cur]=score; saveRes(); renderBoard('gate'); SFX.end(); setHint('亮度 '+score+'%！'); opMsg('按 → 換下一組') }
 
 /* ===== 主迴圈 ===== */
 function loop(){
   if(an){ const v=rms(), now=performance.now(), t=thr();
-    if(++G.f%8===0) $('#v-lv').textContent=dB(v).toFixed(0)+' dB';
+    if(++G.f%3===0){ const toP=x=>Math.max(0,Math.min(100,(dB(x)+70)/70*100)); $('#c-lv').style.width=toP(v)+'%'; $('#c-lv').style.background=v>t?'#FE9CB6':'rgba(255,255,255,.35)'; $('#c-th').style.left=toP(t)+'%'; $('#v-lv').textContent=dB(v).toFixed(0)+' dB'; $('#v-th').textContent=dB(t).toFixed(0)+' dB' }
     /* 「持續有聲」才算講話：碰撞、拍麥這種短促的聲音（不到 0.25 秒）不算；字與字之間 0.12 秒內的小停頓不打斷 */
     const loud=v>t; if(loud){ if(!G.runStart||now-G.lastLoud>120) G.runStart=now; G.lastLoud=now }
     const voiced=loud&&now-G.runStart>=(G.phase==='armed'?250:200);
@@ -407,25 +435,59 @@ function loop(){
 }
 
 /* ===== 切換 ===== */
-function setScreen(sc){ if(G.phase!=='idle'&&G.phase!=='done') return; G.sc=sc; $$('.screen').forEach(s=>s.classList.toggle('on',s.id===sc)); $$('#dbar [data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===sc)); resetAttempt(); renderAll() }
+function setScreen(sc){ if(G.phase!=='idle'&&G.phase!=='done') return; G.sc=sc; $$('.screen').forEach(s=>s.classList.toggle('on',s.id===sc)); $$('#ctl [data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===sc)); resetAttempt(); renderAll() }
 function moveGrp(d){ if(G.phase!=='idle'&&G.phase!=='done') return; G.cur=(G.cur+d+CFG.groups)%CFG.groups; resetAttempt(); renderAll() }
-$$('#dbar [data-sc]').forEach(b=>b.onclick=()=>{setScreen(b.dataset.sc);b.blur()});
-$('#btn-set').onclick=()=>{$('#panel').classList.toggle('on');openMic()};
-['click','keydown','pointerdown'].forEach(t=>$('#panel').addEventListener(t,e=>e.stopPropagation()));
+$$('#ctl [data-sc]').forEach(b=>b.onclick=()=>{setScreen(b.dataset.sc);b.blur()});
+$$('#ctl [data-k]').forEach(b=>b.onclick=()=>{b.blur();keyAct(b.dataset.k)});
+$$('#ctl button').forEach(b=>b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.preventDefault()}));
 let lastKey=0;
 addEventListener('keydown',e=>{
-  if(e.target.closest&&e.target.closest('#panel')) return;
-  const k=e.key, now=performance.now(); if(now-lastKey<260&&(k===' '||k==='ArrowRight'||k==='ArrowLeft'||k==='PageDown'||k==='PageUp')) return; lastKey=now;   /* 簡報筆連按只算一次 */
-  if(k===' '){e.preventDefault();start()}
-  else if(k==='Enter'){e.preventDefault();finish(true)}
-  else if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();moveGrp(1)}
-  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();moveGrp(-1)}
+  if(SCR){ if(e.key==='f'||e.key==='F') toggleFS(); return }
+  if(e.target.closest&&e.target.closest('#ctl select,#ctl input')) return;
+  if([' ','Enter','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key)) e.preventDefault();
+  keyAct(e.key);
+});
+function toggleFS(){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen() }
+function keyAct(k){
+  const now=performance.now(); if(now-lastKey<260&&(k===' '||k==='ArrowRight'||k==='ArrowLeft'||k==='PageDown'||k==='PageUp')) return; lastKey=now;   /* 簡報筆連按只算一次 */
+  if(k===' ') start()
+  else if(k==='Enter') finish(true)
+  else if(k==='ArrowRight'||k==='PageDown') moveGrp(1)
+  else if(k==='ArrowLeft'||k==='PageUp') moveGrp(-1)
   else if(k==='r'||k==='R'){ delete R[G.sc][G.cur]; saveRes(); resetAttempt(); renderAll() }
   else if((k==='l'||k==='L')&&G.sc==='relay'&&(G.phase==='talk'||G.phase==='armed')){ G.manualLines=Math.min(4,G.manualLines+1); showLamps() }
-  else if(k==='g'||k==='G'){ $('#btn-set').click() }
-  else if(k==='f'||k==='F'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen() }
-});
-bindCfg(); engPill(); renderAll(); resetAttempt(); requestAnimationFrame(loop);
+  else if(k==='f'||k==='F') toggleFS();
+}
+/* ===== 雙畫面同步：操控視窗把舞台的變化傳給投影視窗 ===== */
+const CH=('BroadcastChannel' in window)?new BroadcastChannel('ng-voice-game'):null, ST=$('#stage');
+function pathOf(n){const p=[];while(n&&n!==ST){p.unshift([...n.parentNode.childNodes].indexOf(n));n=n.parentNode}return p}
+function byPath(p){let n=ST;for(const i of p){n=n&&n.childNodes[i]}return n}
+if(SCR){
+  CH&&CH.postMessage({hello:1});
+  setInterval(()=>CH&&CH.postMessage({ping:1}),2000);
+  CH&&(CH.onmessage=e=>{const m=e.data;
+    if(m.full!=null){ ST.innerHTML=m.full; return }
+    if(m.ops) m.ops.forEach(o=>{const n=byPath(o.p); if(!n) return; if(o.h!=null) n.innerHTML=o.h; else if(o.v==null) n.removeAttribute(o.a); else n.setAttribute(o.a,o.v)});
+  });
+  const fsUpd=()=>document.body.classList.toggle('fs',!!document.fullscreenElement); document.addEventListener('fullscreenchange',fsUpd);
+  addEventListener('dblclick',toggleFS);
+  renderAll(); fit();
+} else {
+  let pend=new Map(), lastPing=0;
+  const mo=new MutationObserver(list=>{ for(const m of list){
+      if(m.type==='attributes'){ if(m.target===ST) continue; const p=pathOf(m.target); pend.set(p.join('.')+'@'+m.attributeName,{p,a:m.attributeName,v:m.target.getAttribute(m.attributeName)}) }
+      else { const t=m.target.nodeType===3?m.target.parentNode:m.target; if(t===ST) continue; const p=pathOf(t); pend.set(p.join('.')+'#',{p,el:t}) } }
+    if(pend.size&&!pend.t) pend.t=requestAnimationFrame(flush) });
+  function flush(){ const ops=[]; pend.forEach(o=>ops.push(o.el?{p:o.p,h:o.el.innerHTML}:o)); pend=new Map(); CH&&CH.postMessage({ops}) }
+  mo.observe(ST,{subtree:true,attributes:true,childList:true,characterData:true});
+  CH&&(CH.onmessage=e=>{ if(e.data.hello) CH.postMessage({full:ST.innerHTML}); lastPing=performance.now() });
+  setInterval(()=>{ $('#op-scr').textContent=performance.now()-lastPing<4500?'投影畫面：已連線 ✓':'投影畫面：未開啟（按右上「投影到第二螢幕」）' },1000);
+  $('#btn-proj').onclick=async()=>{ let feat='popup,width=1280,height=720';
+    try{ if('getScreenDetails' in window){ const sd=await getScreenDetails(); const o=sd.screens.find(x=>x!==sd.currentScreen); if(o) feat=`popup,left=${o.availLeft},top=${o.availTop},width=${o.availWidth},height=${o.availHeight}` } }catch(e){}
+    window.open(location.pathname+'?screen=1','ng-voice-screen',feat); $('#btn-proj').blur() };
+  bindCfg(); engPill(); renderAll(); resetAttempt(); requestAnimationFrame(loop);
+}
+addEventListener('resize',fit); fit();
 window.__vg={G,R,CFG,match,setScreen};
 </script>
 </body>
