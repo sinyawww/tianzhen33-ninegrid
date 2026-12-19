@@ -302,13 +302,16 @@ function recStart(onText){
     try{srRec.start();srOn=true}catch(e){} }
 }
 function recStop(){ if(vkOn){vkOn=false;try{vkRec.retrieveFinalResult()}catch(e){}} if(srRec&&srOn){try{srRec.stop()}catch(e){}} }
-/* 照順序比對：回傳命中的字位置（只算同音） */
-function match(str){
-  const s=[...str.replace(/[^\u4e00-\u9fff]/g,'')],n=s.length,m=20,ok=(i,j)=>s[i]===TEXT[j]||SOUND[TEXT[j]].includes(s[i]);
-  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
-  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)dp[i][j]=ok(i-1,j-1)?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
-  const hit=new Set();let i=n,j=m;
-  while(i>0&&j>0){if(ok(i-1,j-1)&&dp[i][j]===dp[i-1][j-1]+1){hit.add(j-1);i--;j--}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--}
+/* 照順序跟讀（12/20 修「燈提早亮」）：
+   舊版拿整串辨識字去對全部 20 字，辨識器亂吐一個「禮」「和」就會跳到第 4 棒、整棒亮起。
+   新版像手指跟讀：只認「下一個字」或往後最多跳 2 字（容許漏字），不會跳到後面的句子；
+   而且依開口後經過的時間設上限（每秒最多 8 字），還沒唸到的地方不可能先亮。 */
+const SKIP=2, CPS=8;
+function capNow(){ return G.phase==='talk'||G.phase==='judge'?Math.min(20,Math.floor(((G.phase==='judge'?G.last:performance.now())-G.onset)/1000*CPS)+2):0 }
+function match(str,cap=20){
+  const s=[...str.replace(/[^\u4e00-\u9fff]/g,'')], hit=new Set(); let p=0;
+  for(const ch of s){ if(p>=cap) break;
+    for(let j=p;j<=Math.min(p+SKIP,cap-1);j++) if(ch===TEXT[j]||SOUND[TEXT[j]].includes(ch)){hit.add(j);p=j+1;break} }
   return hit;
 }
 
@@ -352,17 +355,18 @@ const LAMPS=[];
     t.setAttribute('class','leg'); t.setAttribute('text-anchor','middle'); t.setAttribute('x',p0.e); t.setAttribute('y',p0.f-(line%2?-78:62)); t.textContent='第 '+(line+1)+' 棒'; t.id='leg'+line; g.appendChild(t) }
 })();
 function showLamps(){
-  /* 顯示規則：辨識命中的字亮；同一棒裡後面的字亮了，前面漏掉的也一起亮（讓燈路順順往前）；手動點亮的整棒亮 */
-  const show=new Set();
-  for(let line=0;line<4;line++){ let far=-1; for(let k=4;k>=0;k--) if(G.lit.has(line*5+k)){far=k;break}
-    if(line<G.manualLines) far=4; for(let k=0;k<=far;k++) show.add(line*5+k) }
+  /* 顯示規則：只亮辨識真的唸到的字（漏掉的維持暗，不補亮）；保底模式手動／換棒點亮的整棒亮 */
+  const show=new Set(G.lit);
+  for(let line=0;line<G.manualLines;line++) for(let k=0;k<5;k++) show.add(line*5+k);
   LAMPS.forEach((el,k)=>{ const on=show.has(k); if(on&&!el.classList.contains('lit')){el.classList.add('lit');const inn=el.querySelector('.in');inn.classList.remove('pop');void inn.offsetWidth;inn.classList.add('pop');SFX.lamp(k)} if(!on) el.classList.remove('lit') });
   let now=0; for(let line=0;line<4;line++) if([0,1,2,3,4].some(k=>show.has(line*5+k))) now=line;
   for(let line=0;line<4;line++) $('#leg'+line).classList.toggle('now',G.phase==='talk'&&line===Math.min(3,show.size?now+(show.has(now*5+4)?1:0):0));
   return show;
 }
-function relayLightAll(){ /* 結束時：剩下的燈依序亮起，最後天鎮堂亮 */
-  let k=0; const step=()=>{ while(k<20&&LAMPS[k].classList.contains('lit')) k++; if(k<20){LAMPS[k].classList.add('lit');SFX.lamp(k);k++;setTimeout(step,70)} else {$('#temple').classList.add('lit');$('#relay .done-msg').classList.add('on')} }; step();
+function relayLightAll(){ /* 結束時：沒唸到的燈維持暗（12/20 不再自動補亮），天鎮堂亮起＋顯示點亮幾盞 */
+  const n=LAMPS.filter(e=>e.classList.contains('lit')).length;
+  $('#relay .done-msg').textContent=CFG.eng==='voice'||n===20?'天鎮堂 點亮！':'點亮 '+n+'／20 盞';
+  $('#temple').classList.add('lit'); $('#relay .done-msg').classList.add('on');
 }
 function relayReset(){ G.lit=new Set(); G.manualLines=0; G.segs=0; LAMPS.forEach(e=>e.classList.remove('lit')); $('#temple').classList.remove('lit'); $('#relay .done-msg').classList.remove('on'); showLamps() }
 
@@ -379,7 +383,7 @@ async function start(){
   G.phase='cal'; setHint('請安靜一下…'); await calibrate();
   if(G.sc==='gate') return gateCount();
   G.phase='armed'; G.armAt=performance.now(); G.pk=0; SFX.go();
-  if(G.sc==='relay'){ setHint('第 1 棒，開口就開始計時！'); if(CFG.eng!=='voice') recStart(t=>{ if(G.phase!=='armed'&&G.phase!=='talk'&&G.phase!=='judge') return; $('#op-raw').textContent=t; match(t).forEach(k=>G.lit.add(k)); $('#op-cov').textContent='命中 '+G.lit.size+'／20'; showLamps() }) }
+  if(G.sc==='relay'){ setHint('第 1 棒，開口就開始計時！'); if(CFG.eng!=='voice') recStart(t=>{ if(G.phase!=='talk'&&G.phase!=='judge') return; $('#op-raw').textContent=t; match(t,capNow()).forEach(k=>G.lit.add(k)); $('#op-cov').textContent='命中 '+G.lit.size+'／20'; showLamps() }) }
   if(G.sc==='tie'){ setHint(''); $('#t-diff').textContent='開口就開始計時'; }
 }
 function finish(manual){
@@ -387,7 +391,7 @@ function finish(manual){
   const sec=G.phase==='talk'?(G.last-G.onset)/1000:0;   /* 秒數一律算到最後一次有聲音（不受晚按影響） */
   G.phase='judge'; recStop(); clock(sec);
   if(G.sc==='relay'){ setHint('');
-    setTimeout(()=>{ G.phase='done'; showLamps(); if(sec>0){R.relay[G.cur]=+sec.toFixed(2);saveRes()} relayLightAll(); SFX.win(); renderBoard('relay'); setHint(sec>0?'完成！':''); opMsg(sec>0?'完成，按 → 換下一組':'沒有收到聲音，按 R 重來'); },600);
+    setTimeout(()=>{ G.phase='done'; if(CFG.eng==='voice') G.manualLines=Math.min(4,G.segs); /* 保底模式：最後一棒唸完才亮 */ showLamps(); if(sec>0){R.relay[G.cur]=+sec.toFixed(2);saveRes()} relayLightAll(); SFX.win(); renderBoard('relay'); setHint(sec>0?'完成！':''); opMsg(sec>0?'完成，按 → 換下一組':'沒有收到聲音，按 R 重來'); },600);
   }
   if(G.sc==='tie'){ $('#t-q').classList.remove('on'); $('#t-big').classList.remove('hide');
     G.phase='done'; if(sec>0){R.tie[G.cur]=+sec.toFixed(2);saveRes();const d=sec-CFG.goal;$('#t-diff').textContent=(Math.abs(d)<.005?'剛剛好！':(d>0?'慢了 ':'快了 ')+Math.abs(d).toFixed(2)+' 秒');SFX.win()}
@@ -414,15 +418,16 @@ function loop(){
     if((G.sc==='relay'||G.sc==='tie')&&(G.phase==='armed'||G.phase==='talk')){
       if(G.phase==='armed'&&voiced){ G.phase='talk'; G.onset=G.runStart; G.dbg={armedFor:now-G.armAt,v:dB(v),t:dB(t)}; G.last=now; G.inSeg=true; G.segs=1; if(G.sc==='tie'){$('#t-big').classList.add('hide');$('#t-q').classList.add('on');$('#t-diff').textContent=''} else setHint(''); }
       if(G.phase==='talk'){
-        if(voiced){ if(!G.inSeg&&G.runStart-G.last>600){ G.segs++; } G.inSeg=true; G.last=now; } else if(now-G.last>150) G.inSeg=false;
+        if(voiced){ if(!G.inSeg&&G.runStart-G.last>1000){ G.segs++; } G.inSeg=true; G.last=now; } else if(now-G.last>150) G.inSeg=false;
         if(G.sc==='relay'){
           clock((now-G.onset)/1000);
-          /* 保底模式：每一段新的聲音（停頓超過 0.6 秒＝傳麥）＝下一棒，前一棒整棒點亮 */
+          /* 保底模式：每一段新的聲音（停頓超過 1 秒＝傳麥）＝下一棒，前一棒整棒點亮 */
           if(CFG.eng==='voice') G.manualLines=Math.max(G.manualLines,Math.min(4,G.segs-1));   /* 只在保底模式用；有辨識時燈只跟著唸對的字亮 */
           showLamps();
-          const lastLine=[15,16,17,18,19].filter(k=>G.lit.has(k)).length;
-          if((lastLine>=3||(CFG.eng==='voice'&&G.segs>=4))&&now-G.last>700) finish();
-          else if(now-G.last>CFG.gap*1000) finish();
+          const lastLine=[15,16,17,18,19].filter(k=>G.lit.has(k)).length, quiet=now-G.last;
+          if(G.lit.has(19)&&quiet>500) finish();                                   /* 唸到最後一字 */
+          else if((lastLine>=3||(CFG.eng==='voice'&&G.segs>=4))&&quiet>1500) finish();
+          else if(quiet>(lastLine||(CFG.eng==='voice'&&G.segs>=4)?CFG.gap:Math.max(CFG.gap,6))*1000) finish();   /* 還在前三棒：傳麥再慢也等 6 秒 */
         } else { if(now-G.last>700) finish(); }
       }
     }

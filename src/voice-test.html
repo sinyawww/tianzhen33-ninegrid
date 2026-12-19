@@ -202,20 +202,22 @@ const TP=[...TEXT].map(c=>norm(split(PY[c])));
 /* 分數：同音 3、聲母相同或韻母相同 1（音近）、其他 0 */
 function score(ch,j){ if(ch===TEXT[j]||SOUND[TEXT[j]].includes(ch)) return 3; const p=PY[ch]; if(!p) return 0;
   const [i,f]=norm(split(p)), [ti,tf]=TP[j]; if(i===ti&&f===tf) return 3; if(set.strict) return 0; if((i&&i===ti)||f===tf) return 1; return 0 }
-/* 照順序對齊（加權最長共同子序列），回傳 {位置: 3 同音 / 1 音近} */
-function match(str){
-  const s=[...str.replace(/[^\u4e00-\u9fff]/g,'')], n=s.length, m=TEXT.length;
-  const sc=s.map(ch=>[...TEXT].map((_,j)=>score(ch,j)));
-  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
-  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const w=sc[i-1][j-1];dp[i][j]=Math.max(dp[i-1][j],dp[i][j-1],w?dp[i-1][j-1]+w:-1)}
-  const hit=new Map();let i=n,j=m;
-  while(i>0&&j>0){ const w=sc[i-1][j-1]; if(w&&dp[i][j]===dp[i-1][j-1]+w){hit.set(j-1,w);i--;j--} else if(dp[i-1][j]>=dp[i][j-1])i--; else j--; }
+/* 照順序跟讀（12/20 修「後面的字提早亮」），回傳 {位置: 3 同音 / 1 音近}
+   舊版拿整串辨識字對全部 20 字，辨識器亂吐一個「禮」「和」，後面那句就先亮。
+   新版只認「下一個字」或往後最多跳 2 字（容許漏字），並依開口後經過的時間設上限（每秒最多 8 字）。 */
+const SKIP=2, CPS=8;
+function capNow(){ if(!(S.phase==='talk'||S.phase==='judge'||S.phase==='done')) return 0; const end=S.phase==='talk'?performance.now():S.last; return Math.min(20,Math.floor((end-S.onset)/1000*CPS)+2) }
+function match(str,cap=20){
+  const s=[...str.replace(/[^\u4e00-\u9fff]/g,'')], hit=new Map(); let p=0;
+  for(const ch of s){ if(p>=cap) break;
+    let best=-1,bw=0; for(let j=p;j<=Math.min(p+SKIP,cap-1);j++){ const w=score(ch,j); if(w>bw){bw=w;best=j} if(w===3) break }
+    if(best>=0){hit.set(best,bw);p=best+1} }
   return hit;
 }
 /* 亮過的字就一直亮著（辨識器中途改字也不會熄） */
 let STICK=new Map();
 function showMatch(){
-  const txt=S.final+S.raw, hit=match(txt);
+  const txt=S.final+S.raw, hit=match(txt,capNow());
   hit.forEach((w,k)=>{ if((STICK.get(k)||0)<w) STICK.set(k,w) });
   [...chars.children].forEach((d,k)=>{const w=STICK.get(k)||0;d.classList.toggle('hit',w===3);d.classList.toggle('near',w===1)});
   $('hitn').textContent=STICK.size; $('covp').textContent=Math.round(STICK.size/20*100)+'%';
