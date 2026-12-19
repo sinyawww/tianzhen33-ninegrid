@@ -373,8 +373,13 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 /* emoji 看圖題：倒數完等待作答時五張卡輪流亮（同客語題），公布時逐張跳出名稱 */
 /* 12/19 Sinya：emoji 已有動畫，等待作答不再輪流亮框 */
 #q-icons .icon:nth-child(2){--cd:.6s}#q-icons .icon:nth-child(3){--cd:1.2s}#q-icons .icon:nth-child(4){--cd:1.8s}#q-icons .icon:nth-child(5){--cd:2.4s}
-@keyframes ihop{0%{transform:none}35%{transform:translateY(-34px) scale(1.08)}65%{transform:translateY(4px) scale(.98)}100%{transform:none}}
-#q-icons .icon.hop{animation:ihop .55s cubic-bezier(.3,.9,.4,1)}
+/* 12/19 Sinya：公布改成骨牌波浪（幅度小、前後張重疊），往右傾再回彈 */
+@keyframes ihop{0%{transform:none;filter:none}
+ 22%{transform:translateY(-14px) rotate(2.5deg) scale(1.03);filter:brightness(1.12)}
+ 48%{transform:translateY(3px) rotate(-1.2deg) scale(.995)}
+ 72%{transform:translateY(-3px) rotate(.4deg)}
+ 100%{transform:none;filter:none}}
+#q-icons .icon.hop{animation:ihop .95s ease-in-out;transform-origin:50% 100%}
 #hint .h-p,#hint .h-s{display:none}
 #stage[data-view="q"] #hint .h-s{display:inline-block}
 #stage[data-view="q"][data-aud="1"] #hint .h-p{display:inline-block}
