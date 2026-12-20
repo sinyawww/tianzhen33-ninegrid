@@ -1041,7 +1041,7 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
 @keyframes cellCall{0%{transform:none}28%{transform:scale(1.035);box-shadow:inset 0 0 0 2.5px #FFD9E6,0 0 18px rgba(254,156,182,.35)}100%{transform:none}}   /* 格寬 540、間距 26：放大 1.035 每邊約 9px，碰不到旁邊的格子 */
 </style>
 
-<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/20 14:07</div>
+<div id="draft-tag" style="position:fixed;left:8px;top:6px;z-index:9999;font:12px/1.4 sans-serif;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;pointer-events:none">草稿 12/20 14:39</div>
 <div id="cmpbar" style="position:fixed;left:8px;top:30px;z-index:9999;font:13px/1 sans-serif;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.4);padding:4px 6px;border-radius:8px;color:rgba(255,255,255,.6)"><div class="cmprow">九宮格輪次<button data-k="gr" data-v="ac">A＋C 本輪亮＋點名</button><button data-k="gr" data-v="a">A 本輪亮</button><button data-k="gr" data-v="b">B 每格標輪次</button><button data-k="gr" data-v="ab">A＋B</button></div></div>
 <style>#cmpbar .cmprow{display:flex;gap:4px;align-items:center}#cmpbar button{font:inherit;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 8px;cursor:pointer}#cmpbar button[aria-pressed=true]{color:#fff;border-color:#FF9EC4;background:rgba(255,158,196,.25)}</style>
 <script>(function(){const bar=document.getElementById('cmpbar'),st=()=>document.getElementById('stage'),D={"gr": "ac"};
@@ -1989,9 +1989,9 @@ function showVid(i){ const f=FLOW[i], fv=$('fv'); S.fi=i; clearTimeout(vidArm); 
 $('fv').addEventListener('ended',()=>vidTip('影片結束　按 → 繼續'));
 const roundStart=r=>FLOW.findIndex(f=>f.round===r);
 /* ---------- 現場輔助畫面：闖關地圖、中場休息（依電腦時鐘倒數） ---------- */
-const STATIONS={1:{t:'客家飲食',fl:'2F',d:'到體驗區，完成客家飲食體驗'},2:{t:'影片問答',fl:'2F',d:'看成果影片，掃 QR Code 答題'},
+const STATIONS={1:{t:'客家飲食',fl:'2F',d:'到體驗區，完成客家飲食體驗'},2:{t:'三年成果影片問答',fl:'2F',d:'看近三年成果影片，掃 QR Code 答題'},
   3:{t:'星光行動・新春祈福',fl:'2F',d:'行動卡簽名掛上樹，寫新春祈福文'},4:{t:'桃源映心籤',fl:'2F',d:'抽一支桃源映心籤'},
-  5:{t:'看板問答',fl:'4F',d:'看傳承看板，掃 QR Code 答題'},6:{t:'好友簽名',fl:'跨樓層',d:'邀請現場 9 位來賓簽名'},   // 12/13 Sinya 彩排定：依樓層編號
+  5:{t:'傳承看板問答',fl:'4F',d:'看傳承看板，掃 QR Code 答題'},6:{t:'好友簽名',fl:'跨樓層',d:'邀請現場 9 位來賓簽名'},   // 12/13 Sinya 彩排定：依樓層編號
   g:{t:'領取紀念禮',fl:'1F',d:'集滿 4 章，到 1F 禮物設置區找樓主領取紀念禮'}};
 const FLOORS=[{f:'1F',d:'主舞台・報到處',st:['g'],cls:'gift'},{f:'2F',d:'成果影片・休息區',st:[1,2,3,4],cls:'two'},{f:'4F',d:'三十三載傳承看板<br>安親 DIY 區',st:[5]}];
 const SPOT=[1,2,3,4,5,6,'g'], CN='〇一二三四五六';
